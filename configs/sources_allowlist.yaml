@@ -1,0 +1,10 @@
+# Domains that count as official sources for gold answers and for the citation checks.
+# Add a domain only when it is the publisher of record. News sites are never on this list.
+patterns:
+  - "*.go.id"          # Indonesian government and agencies: bps.go.id, bmkg.go.id, bnpb.go.id, kemenkeu.go.id, ...
+  - "bi.go.id"         # Bank Indonesia (also covered by *.go.id; listed for clarity)
+  - "ojk.go.id"        # Financial Services Authority (also covered by *.go.id)
+  - "idx.co.id"        # Indonesia Stock Exchange filings
+company_ir:
+  ISAT: ["ioh.co.id"]  # Indosat Ooredoo Hutchison
+  # Add each company's own investor-relations domain when you add its report to configs/corpus.yaml.

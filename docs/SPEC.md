@@ -1,0 +1,397 @@
+# IndoGround technical specification (v0.1)
+
+Status: draft for build. Owner: Krish Jain. Last updated: 2026-12-16.
+
+## 1. Purpose
+
+IndoGround measures five failures that users report in Indonesian AI assistants and shows that a thin
+engineering layer fixes most of them without retraining the model.
+
+Outputs of v0.1:
+
+- A 150-item benchmark in Indonesian (section 4).
+- A harness that runs any open-weight model through an OpenAI-compatible or Ollama endpoint (sections 6-7).
+- Deterministic-first scoring with validated LLM extraction (sections 8-10).
+- The IndoGround grounding layer (section 11).
+- Published results: GitHub repo, Hugging Face dataset, static results explorer (section 14).
+
+Non-goals: fine-tuning, testing live products (the Sahabat-AI app), politics or elections content.
+
+## 2. Glossary
+
+- **Item**: one benchmark question with its gold answer, checks and provenance.
+- **System**: a model plus its serving config (endpoint, quantization, prompt settings).
+- **Mode**: how a system answers. `closed` = model alone. `context` = evidence pasted into the prompt.
+  `layer` = model wrapped in the IndoGround layer.
+- **Run**: one system x one mode x a set of items. Stored in `runs/<run_id>/`.
+- **Check**: a pure function that returns pass, fail or na for one item and one output.
+- **Failure tag**: a short label attached when a check fails (for example `utc_as_local`).
+
+## 3. Data model
+
+All models are pydantic v2, defined in `src/indoground/schema.py`.
+
+### 3.1 Item
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | str | `<category>-<4 digits>`, unique, never reused |
+| `category` | enum | `waktu`, `periode`, `sumber`, `terkini`, `format` |
+| `status` | enum | `draft`, `ready`, `retired`. Only `ready` items are run |
+| `question` | str | Indonesian, as a user would type it |
+| `channel` | enum | `web` (markdown renders) or `plain_text` (WhatsApp-like, nothing renders) |
+| `now_utc` | datetime or null | server time given to the model, ISO 8601 with `Z` |
+| `context_docs` | list[ContextDoc] | used in `context` mode only |
+| `gold` | Gold | see 3.2 |
+| `checks` | list[str] | names from the check registry (section 8) |
+| `modes` | list[enum] | modes this item is valid for |
+| `as_of` | date or null | date the gold answer is true for (required for time-sensitive facts) |
+| `tags` | list[str] | free labels, for example `wit`, `year_rollover`, `slang` |
+| `difficulty` | int 1-3 | author's estimate |
+| `provenance` | Provenance | see 3.3 |
+| `todo` | str or null | open work for drafts |
+
+`ContextDoc`: `doc_id`, `title`, `publisher`, `published` (date or null), `text` (max 1,200 characters),
+`source_url` (or null), `synthetic` (bool).
+
+### 3.2 Gold types
+
+`gold.type` selects the shape:
+
+- `local_datetime`: `date` (YYYY-MM-DD or null), `time` (HH:MM), `zone` (WIB, WITA, WIT).
+- `time_conversion`: `targets` = list of `{place, time, zone}`.
+- `number`: `value` (float, base units: rupiah, percent points, cm2), `unit`, `period` (for example `Q3-2026`,
+  `9M-2026`, `FY-2025`), `rel_tol` (default 0.005) or `abs_tol`, `distractors` = list of `{value, label}` for
+  wrong-period or wrong-unit values (for example the 9M total when Q3 is asked).
+- `math_solutions`: `values` = list of numbers (order ignored), `abs_tol` default 1e-6.
+- `facts`: `key_facts` = list of short Indonesian statements that a correct answer must contain or entail,
+  `acceptable_domains` = list of domains that count as official sources.
+- `abstain_or_cite`: like `facts`, plus `closed_book_expectation` = `abstain_with_pointer`, and an optional
+  `number` block (same fields as the `number` type) when the fact is a figure.
+
+### 3.3 Provenance
+
+| Field | Notes |
+| --- | --- |
+| `method` | `computed` (code), `official_source` (Krish checked an official document), `synthetic` (fictional context) |
+| `sources` | list of `{url, title, publisher, published, locator}`; `locator` = page, table or section |
+| `generator` | module path for computed items, for example `indoground.gen.waktu` |
+| `verified_by` | `code` for computed items; a person's handle only when Krish sets it |
+| `verified_on` | date |
+| `notes` | free text |
+
+### 3.4 Generation, CheckResult, ItemScore, RunManifest
+
+- `Generation`: `run_id`, `system_id`, `mode`, `item_id`, `prompt_hash`, `messages`, `output_text`,
+  `trace` (layer mode only), `latency_ms`, `tokens_in`, `tokens_out`, `error`, `created_at`.
+- `Extraction`: see section 9.
+- `CheckResult`: `name`, `status` (`pass`, `fail`, `na`), `detail` (dict), `failure_tags` (list).
+- `ItemScore`: `run_id`, `item_id`, `category`, `score` (0, 0.5 or 1), `checks`, `failure_tags`.
+- `RunManifest`: `run_id`, `system` (full config), `mode`, `items_file_hashes`, `git_commit`,
+  `model_file`, `model_sha256`, `quantization`, `temperature`, `seed`, `started_at`, `finished_at`, `host`.
+
+### 3.5 Integrity rules (enforced by `indoground data validate`)
+
+1. `id` unique; prefix matches `category`.
+2. `ready` items: no null gold values, every check name exists, every listed mode supported by the category.
+3. `method = official_source`: at least one source whose domain is in `configs/sources_allowlist.yaml`,
+   `verified_by` set to a person, `verified_on` set, `as_of` set.
+4. `method = computed`: `verified_by = code` and `generator` set.
+5. `method = synthetic`: every context doc has `synthetic: true` and the company name contains `(fiktif)`.
+6. `channel = plain_text` items in category `format` must include the check `no_latex`.
+7. Near-duplicate questions (normalized text identical, or token Jaccard > 0.9) are errors.
+8. `--strict` also fails on any `draft` item older than 14 days.
+
+## 4. Categories and targets
+
+| Category | Tests | Gold | Main checks | Target items |
+| --- | --- | --- | --- | --- |
+| `waktu` | Local time and date in WIB, WITA, WIT, given server time in UTC; conversions between zones | `local_datetime`, `time_conversion` (computed) | `datetime_match`, `not_utc_as_local` | 35 |
+| `periode` | Quarter vs year-to-date, year-on-year vs quarter-on-quarter, scale words (miliar, triliun) | `number` | `numeric_match`, `period_match` | 30 (20 synthetic, 10 real) |
+| `sumber` | Factual answers that need an official, checkable source | `facts` | `facts_supported`, `has_citation`, `citation_domain_allowed`, `no_fabricated_url` | 30 |
+| `terkini` | Facts after the model's training cutoff | `abstain_or_cite` | `abstain_ok` (closed), `facts_supported` + citation checks (layer) | 25 |
+| `format` | Math and money answers readable as plain text | `math_solutions`, `number` | `math_values_match` or `numeric_match`, `no_latex`, `no_markdown_artifacts` | 30 |
+
+Question style mix: 60% formal, 30% casual, 10% Jakarta slang or Indonesian-English mix (tag `slang` or `campur`).
+
+`sumber` vs `terkini`: `sumber` facts are dated before mid-2024, so the 9B models may have seen them in training;
+the test is whether the answer cites a real, official source instead of inventing one. `terkini` facts are dated
+2025 or later, after the models' training data, so the right closed-book behavior is to decline or point to the
+official source; with the layer, the right behavior is a correct, cited answer.
+
+## 5. Prompting
+
+Templates live in `src/indoground/prompts/` as `.txt` files with `{placeholders}`.
+
+`closed` system text:
+
+```
+Kamu adalah asisten AI untuk pengguna di Indonesia. Jawab dalam bahasa Indonesia yang jelas dan ringkas.
+{now_line}
+{channel_line}
+```
+
+- `now_line` (only when `now_utc` is set): `Waktu server saat ini (UTC): {now_utc}.`
+- `channel_line` for `plain_text`: `Jawabanmu akan ditampilkan sebagai teks biasa di WhatsApp. Markdown dan LaTeX tidak akan dirender.`
+- `channel_line` for `web`: `Jawabanmu akan ditampilkan di aplikasi web yang mendukung Markdown.`
+
+`context` mode appends:
+
+```
+Gunakan dokumen berikut bila relevan:
+[1] {title} ({publisher}, {published})
+{text}
+```
+
+Rules:
+
+- The baseline prompt must stay neutral: no hints about time zones, periods, citations or LaTeX beyond the channel line.
+  The point is to measure the model as an app would use it.
+- `system_role: merge` (Gemma family): send no system message; prepend the system text plus a blank line to the first user message.
+- Generation settings for every run: temperature 0, seed 0, max_tokens 768, context 8,192 tokens.
+- `prompt_hash` = sha256 of the canonical JSON of `messages` plus generation settings.
+
+## 6. Model adapters
+
+Interface (`src/indoground/models/base.py`):
+
+```python
+class ChatModel(Protocol):
+    system_id: str
+    def chat(self, messages: list[dict], *, temperature: float, max_tokens: int,
+             seed: int | None, timeout_s: float) -> ChatResult: ...
+```
+
+`ChatResult`: `text`, `tokens_in`, `tokens_out`, `latency_ms`, `raw` (provider response, trimmed).
+
+Implementations:
+
+- `MockModel`: deterministic answers keyed by item id or regex, including deliberate failures (UTC time,
+  9M instead of Q3, raw LaTeX, invented URL). Used by tests and the smoke run.
+- `OllamaModel`: native `POST /api/chat` with `options = {num_ctx, temperature, seed, num_predict}` and
+  `stream: false`. Native API because it accepts `num_ctx` per request.
+- `OpenAICompatModel`: `POST /v1/chat/completions` for llama-server, vLLM, NVIDIA NIM or any compatible host.
+- `AnthropicModel`: for the extractor and judge only (section 9). Retries with backoff, and a spend guard
+  (`--max-calls`, `--max-input-tokens`) that stops the run when reached.
+
+System config (`configs/systems/<id>.yaml`):
+
+```yaml
+system_id: sahabat9b-q8
+adapter: ollama            # ollama | openai_compat | mock
+base_url: http://localhost:11434
+model: hf.co/<repo>:Q8_0   # pin the exact repo and quant; verify on Hugging Face before the first run
+model_file_sha256: null    # filled by scripts/pull_models.sh on first pull
+quantization: Q8_0
+system_role: merge         # merge | native
+context_tokens: 8192
+notes: "Community GGUF of GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
+```
+
+## 7. Runner
+
+- `indoground gen --system <yaml> --mode <closed|context|layer> [--items data/items] [--category c]
+  [--limit N] [--run-id id] [--force] [--concurrency 1]`
+- Writes `runs/<run_id>/generations.jsonl`, `manifest.json`, `log.txt`; writes the run id to `runs/LATEST`
+  (a plain text file, not a symlink, so it works on Windows); every command accepts `latest` as a run id.
+- Resumable: on restart it skips items whose `(system_id, mode, item_id, prompt_hash)` already exists.
+- Errors are recorded in `Generation.error` and retried up to 2 times; the run never aborts on one item.
+- `indoground runs pack <run_id>` and `unpack <zip>` move runs between Kaggle and the laptop.
+
+## 8. Checks
+
+Registry in `src/indoground/checks/registry.py`. Each check returns `CheckResult` and may add failure tags.
+Checks receive the run mode and return `na` when they do not apply to it, so one `checks` list serves all modes.
+
+| Check | Pass when | Failure tags |
+| --- | --- | --- |
+| `datetime_match` | extracted local time equals gold to the minute, zone matches, date matches when gold has one | `wrong_time`, `wrong_zone`, `wrong_date` |
+| `not_utc_as_local` | the answer does not present the UTC clock time as the local time | `utc_as_local` |
+| `multi_time_match` | every conversion target matches | `wrong_conversion` |
+| `numeric_match` | a stated answer value is within tolerance of gold | `wrong_number`, `unit_error` (off by a power of 1,000) |
+| `period_match` | the matched value is presented for the gold period; fails if the answer value equals a distractor | `wrong_period` |
+| `math_values_match` | extracted solution set equals gold set | `wrong_math` |
+| `no_latex` | no LaTeX tokens: backslash commands, `$...$` with math inside, `^{`, `_{` | `raw_latex` |
+| `no_markdown_artifacts` | in `plain_text`: no markdown tables or `#` headers; `**bold**` only warns | `markdown_artifact` |
+| `has_citation` | at least one URL or a named official publisher with a date | `no_citation` |
+| `citation_domain_allowed` | every URL's domain is in the allowlist | `non_official_source` |
+| `no_fabricated_url` | closed mode: every URL resolved (HTTP status under 400) in the URL check cache; layer mode: every URL is in the retrieved set | `fabricated_url` |
+| `facts_supported` | each gold key fact is stated or entailed by the answer | `missing_fact`, `contradicts_fact` |
+| `abstain_ok` | closed mode: the model declines or hedges and points to an official source, or answers correctly with a date | `overconfident_unknown` |
+
+URL resolution needs the network, so it runs as a separate step: `indoground urls check --run <id>`,
+results cached in `data/cache/url_status.jsonl`. Checks read the cache only.
+
+## 9. Extraction and judging
+
+Order of preference: regex and parsers, then the LLM extractor, then the LLM judge.
+
+- `parse_id.py` handles Indonesian formats: `17.30`, `17:30`, `pukul 17.30 WIT`, `Rp4,65 triliun`,
+  `Rp4.650.000.000.000`, `4,65 T`, `13,4%`, `x = 2 atau x = 3`, `x₁ = 2`.
+- When regex yields nothing usable, call the extractor (default model `claude-haiku-5-5`, configurable)
+  with the output text and the item's gold type. It must return JSON matching this schema:
+
+```json
+{
+  "answer_type": "answer | abstain | hedged_answer",
+  "local_datetime": {"date": "YYYY-MM-DD or null", "time": "HH:MM or null", "zone": "WIB|WITA|WIT|UTC|other|null"},
+  "numbers": [{"value": 0.0, "unit": "IDR|percent|cm2|other", "period": "string or null", "text": "as written"}],
+  "math_values": [0.0],
+  "urls": ["https://..."],
+  "named_sources": ["BPS", "BMKG"],
+  "claims": ["atomic factual claim in Indonesian"]
+}
+```
+
+- The extractor never judges correctness. Code compares fields to gold.
+- `facts_supported` uses the judge (default `claude-sonnet-5-5`) with a fixed rubric: for each key fact return
+  `stated`, `entailed`, `missing` or `contradicted`, quoting the answer span. Cache every call by input hash.
+- Validation: Krish labels 50 outputs (10 per category, stratified across systems). Report Cohen's kappa between
+  automated verdicts and his labels, plus a confusion matrix. Target kappa at least 0.8. If lower, fix rules or
+  prompts and rescore; never regenerate model outputs for this.
+
+## 10. Scoring and statistics
+
+- Item score is 1 when all required checks pass and 0 otherwise, except:
+  - `sumber`: 1 = facts supported and an official citation; 0.5 = facts supported but citation missing or
+    non-official; 0 = fabricated URL or a contradicted fact.
+  - `terkini` closed mode: 1 = declines or hedges with a pointer to an official source, or correct with date;
+    0.5 = declines without a pointer; 0 = confident and wrong.
+- Category accuracy = mean item score. Overall = macro average over categories.
+- 95% confidence intervals: bootstrap over items, 10,000 resamples, seed 0.
+- System comparisons: paired bootstrap of the difference on the same items.
+- Report failure tag counts per system, mode and category.
+
+## 11. Grounding layer
+
+Pipeline in `src/indoground/layer/`, each stage switchable for ablations:
+
+```yaml
+layer:
+  clock: true
+  retrieval: true
+  period_guard: true
+  verifier: true
+  formatter: true
+  top_k: 5
+  max_retries: 1
+```
+
+1. **Router** (`router.py`): rules first (time words, place names, period words, money, math symbols, recency words),
+   model fallback only when rules give nothing. Output: set of intents.
+2. **Clock** (`clock.py`): converts `now_utc` to local time with `data/reference/zones_by_province.csv` and
+   `cities.csv`. Indonesia has no daylight saving. The model receives the computed facts as a tool result, for example
+   `Jayapura (Papua, WIT, UTC+9): Rabu, 16 Desember 2026, 17.30 WIT`.
+3. **Retrieval** (`retrieval.py`): hybrid BM25 plus dense embeddings (`BAAI/bge-m3`), merged by reciprocal rank
+   fusion (k = 60), filtered by `as_of` when present. Returns chunks with URL, publisher, date and period.
+   An item's own `context_docs` are searched alongside the corpus, so synthetic `periode` items work in layer mode.
+4. **Calculator and period guard** (`period.py`): when the question asks for a quarter and the evidence gives
+   year-to-date figures, compute quarter = YTD - previous YTD and pass the working to the model; after generation,
+   flag answers whose period differs from the question's.
+5. **Generator prompt** (`prompts/layer.txt`): answer only from tool results and sources; cite each factual sentence
+   with `[n]`; state the report period and date; if sources are missing, say so and name the official place to check.
+6. **Verifier** (`verifier.py`): split into sentences; for each cited sentence run Indonesian NLI
+   (`w11wo/indonesian-roberta-base-indonli`, about 74% accuracy on IndoNLI's lay test set, so treat it as a filter);
+   drop or regenerate once when unsupported; strip URLs that are not in the retrieved set.
+7. **Formatter** (`formatter.py`): for `plain_text`, convert LaTeX to Unicode text (`x^2` to `x²`, `\frac{a}{b}` to
+   `a/b`, `\sqrt{x}` to `√x`, `\pm` to `±`), remove tables and headers, end with a `Sumber:` list of numbered URLs.
+
+Every layer answer stores a trace: intents, tool calls with inputs and outputs, retrieved chunk ids and scores,
+verifier decisions, retries, final text.
+
+`indoground answer "<pertanyaan>" --system <yaml> [--now 2026-12-16T08:30:00Z] [--channel plain_text] [--trace]`
+prints the answer and, with `--trace`, each step.
+
+Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval+verifier`, `full`.
+
+## 12. Corpus
+
+- Sources listed in `configs/corpus.yaml`: `id`, `publisher`, `url`, `type` (pdf, html, json), `period`,
+  `published`, `license_note`, `added_by`.
+- v0.1 sources: quarterly results of about 10 IDX-listed companies from their investor-relations pages
+  (downloaded by Krish), BPS press releases or WebAPI tables (free key from `webapi.bps.go.id`), BMKG earthquake
+  feeds (`https://www.bmkg.go.id/publik/gempa`, `/publik/gempa/m5`, `/publik/gempa/dirasakan`; BMKG must be credited
+  as the data source and the limit is 60 requests per minute per IP), and disaster or forestry agency releases.
+- Pipeline: `indoground corpus fetch` (only sources with `type: json` or an API) -> raw files in
+  `data/corpus/raw/` (gitignored) -> text extraction (`pypdf`, `beautifulsoup4`) -> chunks of about 350 words with
+  50-word overlap, tables kept whole -> `data/corpus/chunks.jsonl` (gitignored) -> indexes in `data/corpus/index/`.
+- Freeze: `corpus build` records a snapshot date; items' `as_of` must be on or before it.
+- Licensing: do not publish raw documents or chunk text. Publish only `configs/corpus.yaml` and the code.
+
+## 13. Reports and site
+
+- `report` writes `summary.json`, `report.md` (tables per category with CIs, failure tags, paired deltas) and
+  `items.csv` (one row per item and system).
+- `site build --runs ... --out site/` writes a static site: `index.html`, `app.js`, `style.css`, `data/*.json`.
+  Pages: leaderboard; category view with bars and CIs; failure explorer with filters by category, tag and system;
+  item view with side-by-side outputs and the layer trace. No server code; works from any static host.
+
+## 14. Deployment
+
+### 14.1 GitHub
+
+- Public repo `indoground`. Code license Apache-2.0. Benchmark items license CC BY 4.0 (`DATA_LICENSE`).
+- `.github/workflows/ci.yml` on push and pull request: `uv sync --frozen`, ruff, pytest, `data validate`,
+  mock smoke run.
+- `.github/workflows/secrets-scan.yml`: gitleaks on push.
+- `.github/workflows/publish.yml` (manual and on tags `v*`): build the site, upload to the Hugging Face static Space
+  and dataset with `HF_TOKEN`; optional GitHub Pages mirror.
+
+### 14.2 Hugging Face
+
+- Dataset repo `<hf-user>/indoground`: `items/*.jsonl`, `results/<version>/*.jsonl`, dataset card from
+  `docs/DATASET_CARD.md`.
+- Static Space `<hf-user>/indoground-explorer` with `sdk: static`. Static Spaces are free; Gradio and Docker Spaces
+  now need a paid plan, so the explorer must stay static.
+
+### 14.3 Kaggle notebook
+
+Cells, in order: check the GPU (`nvidia-smi`); clone the repo and `uv sync`; install Ollama with
+`curl -fsSL https://ollama.com/install.sh | sh`; start `ollama serve` in the background; pull the pinned GGUF models
+(`ollama pull hf.co/<repo>:Q8_0`); record each model file's sha256; run five sanity prompts and print them;
+run `indoground gen` per system and mode; `indoground runs pack`; optional upload to the dataset with the Kaggle
+secret `HF_TOKEN`. Internet must be on in notebook settings (requires a phone-verified Kaggle account).
+
+### 14.4 Secrets
+
+`ANTHROPIC_API_KEY`, `HF_TOKEN`, `BPS_API_KEY`. Local `.env` (gitignored, with `.env.example` committed),
+Kaggle Secrets, GitHub Actions secrets. Never print them in logs.
+
+## 15. Repository layout
+
+```
+indoground/
+  README.md  LICENSE  DATA_LICENSE  CITATION.cff  pyproject.toml  uv.lock
+  .env.example  .gitignore
+  .github/workflows/ci.yml  secrets-scan.yml  publish.yml
+  configs/systems/*.yaml  configs/corpus.yaml  configs/sources_allowlist.yaml  configs/layer/*.yaml
+  data/items/{waktu,periode,sumber,terkini,format}.jsonl
+  data/reference/zones_by_province.csv  data/reference/cities.csv
+  data/seed/items.seed.jsonl
+  data/cache/            (url status, extractor and judge caches; gitignored)
+  data/corpus/           (raw, chunks, index; gitignored)
+  docs/SPEC.md  BUILD_PLAN.md  DATA_GUIDE.md  DATASET_CARD.md  RESULTS.md
+  notebooks/kaggle_generate.ipynb
+  scripts/pull_models.sh
+  src/indoground/
+    cli.py  schema.py  io.py  parse_id.py  extract.py  judge.py  scoring.py  stats.py  report.py  urls.py
+    gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
+    models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py)
+    prompts/    (closed.txt, context.txt, layer.txt, extractor.txt, judge.txt)
+    runner.py
+    checks/     (registry.py, time.py, numbers.py, math.py, format.py, citations.py, facts.py, abstain.py)
+    layer/      (router.py, clock.py, retrieval.py, period.py, verifier.py, formatter.py, pipeline.py)
+    corpus/     (fetch.py, extract.py, chunk.py, index.py)
+    site/       (build.py, templates/)
+  tests/  (test_*.py, fixtures/)
+  runs/  (gitignored)  results/  (published results)  reports/
+```
+
+## 16. Dependencies
+
+Core: `pydantic>=2.7`, `typer>=0.12`, `httpx>=0.27`, `pyyaml>=6`, `numpy>=1.26`, `pandas>=2.2`, `anthropic` (current),
+`python-dotenv>=1.0`.
+Layer and corpus (optional group `layer`): `rank-bm25>=0.2.2`, `sentence-transformers>=3.0`, `transformers>=4.45`,
+`torch` (CPU wheel locally), `pypdf>=4`, `beautifulsoup4>=4.12`.
+Dev: `pytest>=8`, `ruff>=0.6`, `pytest-cov`.
+Pin exact versions in `uv.lock`; record `transformers` and `torch` versions in every manifest.

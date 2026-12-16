@@ -1,0 +1,11 @@
+system_id: sealion3-9b-q8
+adapter: ollama
+base_url: http://localhost:11434
+# VERIFY before the first run: official GGUF from AI Singapore (repo was renamed; check the Q8_0 file name).
+model: hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q8_0
+model_file_sha256: null
+quantization: Q8_0
+system_role: merge
+context_tokens: 8192
+upstream: https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT
+license: Gemma Terms of Use

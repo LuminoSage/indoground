@@ -1,0 +1,12 @@
+system_id: sahabat9b-q8
+adapter: ollama
+base_url: http://localhost:11434
+# VERIFY before the first run: no official GGUF exists, so this is a community conversion of
+# GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct. Check the repo still has the Q8_0 file (about 9.8 GB).
+model: hf.co/mradermacher/gemma2-9b-cpt-sahabatai-v1-instruct-GGUF:Q8_0
+model_file_sha256: null   # filled by scripts/pull_models.sh
+quantization: Q8_0
+system_role: merge        # Gemma 2 chat template has no system role
+context_tokens: 8192
+upstream: https://huggingface.co/GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct
+license: Gemma Terms of Use

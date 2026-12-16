@@ -1,0 +1,12 @@
+system_id: gemma2-9b-q8
+adapter: ollama
+base_url: http://localhost:11434
+# VERIFY before the first run: pick a Q8_0 build of google/gemma-2-9b-it (Ollama library tag or a GGUF repo)
+# and pin it here. It must be the instruct model, not the base model.
+model: TODO
+model_file_sha256: null
+quantization: Q8_0
+system_role: merge
+context_tokens: 8192
+upstream: https://huggingface.co/google/gemma-2-9b-it
+license: Gemma Terms of Use

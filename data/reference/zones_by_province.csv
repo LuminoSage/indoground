@@ -1,0 +1,39 @@
+province,zone,utc_offset_hours,aliases
+Aceh,WIB,7,
+Sumatera Utara,WIB,7,Sumut
+Sumatera Barat,WIB,7,Sumbar
+Riau,WIB,7,
+Kepulauan Riau,WIB,7,Kepri
+Jambi,WIB,7,
+Bengkulu,WIB,7,
+Sumatera Selatan,WIB,7,Sumsel
+Kepulauan Bangka Belitung,WIB,7,Babel|Bangka Belitung
+Lampung,WIB,7,
+Banten,WIB,7,
+DKI Jakarta,WIB,7,Jakarta|Daerah Khusus Jakarta
+Jawa Barat,WIB,7,Jabar
+Jawa Tengah,WIB,7,Jateng
+DI Yogyakarta,WIB,7,Yogyakarta|DIY|Jogja
+Jawa Timur,WIB,7,Jatim
+Kalimantan Barat,WIB,7,Kalbar
+Kalimantan Tengah,WIB,7,Kalteng
+Bali,WITA,8,
+Nusa Tenggara Barat,WITA,8,NTB
+Nusa Tenggara Timur,WITA,8,NTT
+Kalimantan Selatan,WITA,8,Kalsel
+Kalimantan Timur,WITA,8,Kaltim
+Kalimantan Utara,WITA,8,Kaltara
+Sulawesi Utara,WITA,8,Sulut
+Gorontalo,WITA,8,
+Sulawesi Tengah,WITA,8,Sulteng
+Sulawesi Barat,WITA,8,Sulbar
+Sulawesi Selatan,WITA,8,Sulsel
+Sulawesi Tenggara,WITA,8,Sultra
+Maluku,WIT,9,
+Maluku Utara,WIT,9,Malut
+Papua,WIT,9,
+Papua Barat,WIT,9,
+Papua Barat Daya,WIT,9,
+Papua Selatan,WIT,9,
+Papua Tengah,WIT,9,
+Papua Pegunungan,WIT,9,
