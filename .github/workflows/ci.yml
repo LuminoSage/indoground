@@ -31,6 +31,8 @@ jobs:
       - name: Tests
         run: uv run pytest -q
 
+      - name: Validate benchmark data
+        run: uv run indoground data validate
+
       # Added when the commands exist:
-      #   phase 1: uv run indoground data validate
       #   phase 3: mock smoke run (gen + score)
