@@ -34,6 +34,10 @@ values, sources and `verified_by` field are always checked by hand against the o
    could confuse it with.
 5. Set `as_of` to the date the fact is true for, `verified_by` to your handle, `verified_on` to today,
    `status` to `ready`.
+
+New items you write by hand take the next free id below `1000` in their category file; ids from
+`1001` up belong to the generators. A new draft gets `created_on` (today) so that
+`indoground data validate --strict` can flag drafts left open for more than 14 days.
 6. If two official sources disagree, do not use the item. Note the conflict in `notes` and retire it.
 
 ## Allowed source domains

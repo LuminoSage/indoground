@@ -50,6 +50,7 @@ All models are pydantic v2, defined in `src/indoground/schema.py`.
 | `difficulty` | int 1-3 | author's estimate |
 | `provenance` | Provenance | see 3.3 |
 | `todo` | str or null | open work for drafts |
+| `created_on` | date, optional | when the item entered the benchmark; set on drafts (rule 8), omitted when unset |
 
 `ContextDoc`: `doc_id`, `title`, `publisher`, `published` (date or null), `text` (max 1,200 characters),
 `source_url` (or null), `synthetic` (bool).
@@ -100,7 +101,22 @@ All models are pydantic v2, defined in `src/indoground/schema.py`.
 5. `method = synthetic`: every context doc has `synthetic: true` and the company name contains `(fiktif)`.
 6. `channel = plain_text` items in category `format` must include the check `no_latex`.
 7. Near-duplicate questions (normalized text identical, or token Jaccard > 0.9) are errors.
-8. `--strict` also fails on any `draft` item older than 14 days.
+8. `--strict` also fails on any `draft` item older than 14 days, counted from `created_on`; a draft
+   without `created_on` fails `--strict` because its age is unknown.
+
+Rules 2 and 3 apply to `ready` items; check names and modes are checked on every live item.
+`synthetic` items follow rule 4 as well (`verified_by = code`, `generator` set). Retired items are
+skipped. Also enforced:
+
+- The gold type fits the category: `waktu` uses `local_datetime` or `time_conversion`, `periode`
+  `number`, `sumber` `facts`, `terkini` `abstain_or_cite`, `format` `math_solutions` or `number`.
+- Modes per category: `periode` allows `closed`, `context` and `layer`; the others `closed` and `layer`.
+- An item with `context` mode has at least one context doc.
+- Each item sits in the file named after its category (`data/items/<category>.jsonl`).
+- A `draft` has a `todo`.
+
+Ids: seed and hand-written items use `0001`-`0999`; generators number from `1001`
+(`indoground data generate` rewrites only its own items).
 
 ## 4. Categories and targets
 

@@ -1,0 +1,22 @@
+"""Default repository paths, resolved from the package location so commands work from any folder."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+def _find_repo_root() -> Path:
+    # src/indoground/paths.py -> repo root is two levels above the package.
+    candidate = Path(__file__).resolve().parents[2]
+    if (candidate / "pyproject.toml").is_file():
+        return candidate
+    return Path.cwd()
+
+
+REPO_ROOT = _find_repo_root()
+DATA_DIR = REPO_ROOT / "data"
+ITEMS_DIR = DATA_DIR / "items"
+SEED_FILE = DATA_DIR / "seed" / "items.seed.jsonl"
+REFERENCE_DIR = DATA_DIR / "reference"
+CONFIGS_DIR = REPO_ROOT / "configs"
+ALLOWLIST_FILE = CONFIGS_DIR / "sources_allowlist.yaml"

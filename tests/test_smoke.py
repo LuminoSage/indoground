@@ -1,4 +1,4 @@
-"""Smoke tests for the phase 0 scaffold: the package imports and the CLI is wired up."""
+"""Smoke tests: the package imports and the CLI is wired up."""
 
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ EXPECTED_COMMANDS = [
     "label",
     "site",
 ]
+# `data` landed in phase 1; the rest are stubs until their phase.
+EXPECTED_STUBS = EXPECTED_COMMANDS[1:]
 
 runner = CliRunner()
 
@@ -31,8 +33,8 @@ def test_package_has_version() -> None:
     assert indoground.__version__ == "0.1.0"
 
 
-def test_stub_registry_matches_spec() -> None:
-    assert list(STUB_COMMANDS) == EXPECTED_COMMANDS
+def test_stub_registry_matches_build_plan() -> None:
+    assert list(STUB_COMMANDS) == EXPECTED_STUBS
 
 
 def test_help_lists_every_subcommand() -> None:
@@ -48,7 +50,7 @@ def test_version_flag() -> None:
     assert "0.1.0" in result.output
 
 
-@pytest.mark.parametrize("name", EXPECTED_COMMANDS)
+@pytest.mark.parametrize("name", EXPECTED_STUBS)
 def test_stub_exits_2_with_message(name: str) -> None:
     result = runner.invoke(app, [name])
     assert result.exit_code == NOT_IMPLEMENTED_EXIT_CODE == 2
@@ -56,9 +58,16 @@ def test_stub_exits_2_with_message(name: str) -> None:
 
 
 def test_stub_accepts_subcommands_and_options() -> None:
-    result = runner.invoke(app, ["data", "validate", "--strict"])
+    result = runner.invoke(app, ["gen", "--system", "configs/systems/mock.yaml", "--limit", "10"])
     assert result.exit_code == 2
     assert "not implemented yet" in result.output
+
+
+def test_data_group_lists_its_commands() -> None:
+    result = runner.invoke(app, ["data", "--help"])
+    assert result.exit_code == 0
+    for name in ("validate", "stats", "import-seed", "generate"):
+        assert name in result.output
 
 
 def test_python_dash_m_help() -> None:
