@@ -1,0 +1,14 @@
+system_id: local-tiny
+adapter: ollama
+base_url: http://localhost:11434
+# Laptop smoke test only, never a benchmark system: checks that the Ollama path works end to end.
+# Ollama library tag checked on the registry on 2026-12-17 (about 290 MB). A Gemma-family model, so
+# it exercises the same merged-prompt path as the 9B systems. Pull it with: ollama pull gemma3:270m
+model: gemma3:270m
+model_file_sha256: null
+quantization: null        # as published by Ollama for this tag
+system_role: merge
+context_tokens: 8192
+timeout_s: 120
+upstream: https://ollama.com/library/gemma3
+license: Gemma Terms of Use

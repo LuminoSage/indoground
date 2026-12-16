@@ -1,10 +1,14 @@
 system_id: sahabat9b-q8
 adapter: ollama
 base_url: http://localhost:11434
-# VERIFY before the first run: no official GGUF exists, so this is a community conversion of
-# GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct. Check the repo still has the Q8_0 file (about 9.8 GB).
+# No official GGUF exists, so this is a community conversion of
+# GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct. Checked on Hugging Face on 2026-12-17:
+#   repo commit  b575347ff57d98a5ced78b670de4879eb11f34b3 (last modified 2024-11-30)
+#   file         gemma2-9b-cpt-sahabatai-v1-instruct.Q8_0.gguf, 9.83 GB
+#   LFS sha256   d5339a3c01000b5516a9e978052e155e858cf0c07a8763f2ab8291ac1f952d91
+# Ollama stores the pulled file under its sha256, so model_file_sha256 should match this value.
 model: hf.co/mradermacher/gemma2-9b-cpt-sahabatai-v1-instruct-GGUF:Q8_0
-model_file_sha256: null   # filled by scripts/pull_models.sh
+model_file_sha256: null   # filled by scripts/pull_models.sh on first pull
 quantization: Q8_0
 system_role: merge        # Gemma 2 chat template has no system role
 context_tokens: 8192

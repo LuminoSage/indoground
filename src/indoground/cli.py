@@ -7,15 +7,18 @@ arguments, prints "not implemented yet" and exits with code 2, so scripts fail l
 from __future__ import annotations
 
 import datetime as dt
+import zipfile
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated
 
 import typer
+from dotenv import load_dotenv
 
 from indoground import __version__
 from indoground.allowlist import Allowlist
+from indoground.config import load_system_config
 from indoground.io import JsonlError
 from indoground.itemstore import (
     ItemStoreError,
@@ -24,7 +27,23 @@ from indoground.itemstore import (
     load_all,
     replace_generated,
 )
-from indoground.paths import ALLOWLIST_FILE, ITEMS_DIR, SEED_FILE
+from indoground.models import build_model
+from indoground.paths import (
+    ALLOWLIST_FILE,
+    ENV_FILE,
+    GENERATION_CACHE_DIR,
+    ITEMS_DIR,
+    RUNS_DIR,
+    SEED_FILE,
+)
+from indoground.runner import RunRequest, load_items, run_generation, summarize
+from indoground.runstore import (
+    RunStoreError,
+    pack_run,
+    resolve_run_id,
+    unpack_run,
+    write_latest,
+)
 from indoground.validate import validate_path
 
 app = typer.Typer(
@@ -142,15 +161,112 @@ def data_generate(
         typer.echo(f"{module}: wrote {report.written}, replaced {report.removed}")
 
 
+# --- gen ------------------------------------------------------------------------------------
+
+MODES = ("closed", "context", "layer")
+
+
+@app.command("gen")
+def gen(
+    system: Annotated[Path, typer.Option("--system", help="System config YAML.")],
+    mode: Annotated[str, typer.Option("--mode", help="closed, context or layer.")],
+    items: Annotated[Path, typer.Option("--items", help="Items folder or JSONL file.")] = ITEMS_DIR,
+    category: Annotated[str | None, typer.Option("--category", help="Only this category.")] = None,
+    limit: Annotated[int | None, typer.Option("--limit", min=1, help="First N items.")] = None,
+    run_id: Annotated[
+        str | None, typer.Option("--run-id", help="Resume this run (or `latest`).")
+    ] = None,
+    force: Annotated[
+        bool, typer.Option("--force", help="Call the model even when a cached output exists.")
+    ] = False,
+    concurrency: Annotated[int, typer.Option("--concurrency", min=1)] = 1,
+    runs_dir: Annotated[
+        Path, typer.Option("--runs-dir", help="Where runs are written.")
+    ] = RUNS_DIR,
+    cache_dir: Annotated[
+        Path, typer.Option("--cache-dir", help="Generation cache folder.")
+    ] = GENERATION_CACHE_DIR,
+) -> None:
+    """Generate model outputs for one system and mode (SPEC 7)."""
+    if mode not in MODES:
+        typer.echo(f"unknown mode {mode!r}; choose from {', '.join(MODES)}", err=True)
+        raise typer.Exit(code=2)
+    if mode == "layer":
+        typer.echo("layer mode is not available yet; it lands in phase 6", err=True)
+        raise typer.Exit(code=2)
+    try:
+        config = load_system_config(system)
+        every_item = load_items(items)
+        model = build_model(config, every_item)
+        request = RunRequest(
+            system=config,
+            mode=mode,
+            items_path=items,
+            runs_dir=runs_dir,
+            cache_dir=cache_dir,
+            category=category,
+            limit=limit,
+            run_id=run_id,
+            force=force,
+            concurrency=concurrency,
+        )
+        result = run_generation(request, model, items=every_item)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(summarize(result))
+    typer.echo(f"Output: {result.run_dir}")
+    for line in result.errors[:10]:
+        typer.echo(f"  error {line}")
+    if len(result.errors) > 10:
+        typer.echo(f"  ... and {len(result.errors) - 10} more (see log.txt)")
+
+
+# --- runs -----------------------------------------------------------------------------------
+
+runs_app = typer.Typer(help="Pack and unpack runs.", no_args_is_help=True)
+app.add_typer(runs_app, name="runs")
+
+
+@runs_app.command("pack")
+def runs_pack(
+    run_id: Annotated[str, typer.Argument(help="Run id or `latest`.")],
+    out: Annotated[Path | None, typer.Option("--out", help="Zip file to write.")] = None,
+    runs_dir: Annotated[Path, typer.Option("--runs-dir")] = RUNS_DIR,
+) -> None:
+    """Zip runs/<run_id>/ to move it between Kaggle and the laptop."""
+    try:
+        resolved = resolve_run_id(runs_dir, run_id)
+        path = pack_run(runs_dir, resolved, out)
+    except RunStoreError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Packed {resolved} -> {path}")
+
+
+@runs_app.command("unpack")
+def runs_unpack(
+    archive: Annotated[Path, typer.Argument(help="Zip made by `runs pack`.")],
+    runs_dir: Annotated[Path, typer.Option("--runs-dir")] = RUNS_DIR,
+    force: Annotated[bool, typer.Option("--force", help="Replace an existing run.")] = False,
+) -> None:
+    """Extract a packed run into runs/ and point runs/LATEST at it."""
+    try:
+        run_id = unpack_run(archive, runs_dir, force=force)
+    except (RunStoreError, OSError, zipfile.BadZipFile) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    write_latest(runs_dir, run_id)
+    typer.echo(f"Unpacked {run_id} -> {runs_dir / run_id}")
+
+
 # --- Stubs ----------------------------------------------------------------------------------
 
 # Subcommand name -> help text. Order is the order shown in --help.
 STUB_COMMANDS: dict[str, str] = {
-    "gen": "Generate model outputs for a system and mode.",
     "score": "Score a run's generations.",
     "report": "Write reports for one or more runs.",
     "urls": "Check URLs cited in a run's outputs.",
-    "runs": "Pack and unpack runs.",
     "corpus": "Fetch, build and search the source corpus.",
     "answer": "Answer one question with the grounding layer.",
     "label": "Export items for manual labelling and measure agreement.",
@@ -192,3 +308,5 @@ def main(
     ] = False,
 ) -> None:
     """Open benchmark and grounding layer for Indonesian LLM assistants."""
+    # API keys come from the environment; a local .env fills in what is not already set.
+    load_dotenv(ENV_FILE, override=False)

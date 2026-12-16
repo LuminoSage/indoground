@@ -1,0 +1,9 @@
+system_id: mock
+adapter: mock
+model: mock
+system_role: native
+context_tokens: 8192
+notes: >-
+  Deterministic mock model for tests and the smoke run. It answers about half the items correctly
+  and fails the rest on purpose (UTC as local time, 9M for Q3, raw LaTeX, fabricated URL,
+  confident wrong answer) so the checks have something to catch.

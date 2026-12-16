@@ -1,1 +1,343 @@
-"""Generation runner with caching, resume, retries and run manifests (SPEC 7)."""
+"""Generation runner (SPEC 7).
+
+For each ready item valid for the mode: build the prompt, then take the first of
+1. the generation already in this run (resuming a crashed run),
+2. the cached generation for the same (system_id, mode, item_id, prompt_hash), unless `force`,
+3. a new model call, retried up to `retries` times with backoff.
+A call that still fails is recorded with its error and the run moves on.
+
+Every generation is appended to the run file as soon as it exists, so a crash loses at most the
+calls in flight. At the end the file is rewritten with one line per item, sorted by item id.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import platform
+import subprocess
+import threading
+import time
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from indoground.config import GENERATION, GenerationSettings, SystemConfig
+from indoground.io import read_items, sha256_file
+from indoground.itemstore import load_all
+from indoground.models.base import ChatModel
+from indoground.paths import REPO_ROOT
+from indoground.prompting import PROMPT_MODES, build_messages, prompt_hash
+from indoground.runstore import (
+    GENERATIONS_FILE,
+    LOG_FILE,
+    MANIFEST_FILE,
+    GenerationCache,
+    append_generation,
+    generation_key,
+    latest_per_key,
+    new_run_id,
+    read_generations,
+    resolve_run_id,
+    write_generations,
+    write_latest,
+)
+from indoground.schema import Generation, Item, RunCounts, RunManifest
+
+DEFAULT_RETRIES = 2
+
+
+class RunnerError(ValueError):
+    pass
+
+
+@dataclass
+class RunRequest:
+    system: SystemConfig
+    mode: str
+    items_path: Path
+    runs_dir: Path
+    cache_dir: Path
+    category: str | None = None
+    limit: int | None = None
+    run_id: str | None = None
+    force: bool = False
+    concurrency: int = 1
+    retries: int = DEFAULT_RETRIES
+    settings: GenerationSettings = GENERATION
+
+
+@dataclass
+class RunResult:
+    run_id: str
+    run_dir: Path
+    counts: RunCounts
+    errors: list[str] = field(default_factory=list)
+
+
+def _utcnow() -> dt.datetime:
+    return dt.datetime.now(dt.UTC).replace(microsecond=0)
+
+
+def load_items(path: Path) -> list[Item]:
+    if path.is_file():
+        return read_items(path)
+    return [item for items in load_all(path).values() for item in items]
+
+
+def select_items(
+    items: list[Item], mode: str, category: str | None = None, limit: int | None = None
+) -> list[Item]:
+    chosen = sorted(
+        (
+            item
+            for item in items
+            if item.status == "ready"
+            and mode in item.modes
+            and (category is None or item.category == category)
+        ),
+        key=lambda item: item.id,
+    )
+    return chosen[:limit] if limit is not None else chosen
+
+
+def items_file_hashes(path: Path) -> dict[str, str]:
+    files = [path] if path.is_file() else sorted(path.glob("*.jsonl"))
+    hashes = {}
+    for file in files:
+        try:
+            name = file.resolve().relative_to(REPO_ROOT).as_posix()
+        except ValueError:
+            name = file.name
+        hashes[name] = sha256_file(file)
+    return hashes
+
+
+def git_state() -> tuple[str | None, bool | None]:
+    def run(*args: str) -> str | None:
+        try:
+            done = subprocess.run(
+                ["git", *args], cwd=REPO_ROOT, capture_output=True, text=True, check=True
+            )
+        except (OSError, subprocess.CalledProcessError):
+            return None
+        return done.stdout.strip()
+
+    commit = run("rev-parse", "HEAD")
+    status = run("status", "--porcelain")
+    return commit, (bool(status) if status is not None else None)
+
+
+def host_description() -> str:
+    """Operating system and architecture only: manifests are published, machine names are not."""
+    host = f"{platform.system()} {platform.machine()}".strip()
+    if os.environ.get("KAGGLE_KERNEL_RUN_TYPE"):
+        host += " (kaggle)"
+    return host
+
+
+class _RunWriter:
+    """Thread-safe appends to the run file, log and cache."""
+
+    def __init__(self, run_dir: Path, cache: GenerationCache) -> None:
+        self.run_file = run_dir / GENERATIONS_FILE
+        self.log_file = run_dir / LOG_FILE
+        self.cache = cache
+        self._lock = threading.Lock()
+
+    def record(self, generation: Generation, source: str, cache_it: bool) -> None:
+        with self._lock:
+            append_generation(self.run_file, generation)
+            if cache_it:
+                self.cache.put(generation)
+            status = "error" if generation.error else source
+            line = (
+                f"{_utcnow():%Y-%m-%dT%H:%M:%SZ} {generation.item_id} {status} "
+                f"{generation.latency_ms or 0}ms"
+            )
+            if generation.error:
+                line += f" {generation.error}"
+            with self.log_file.open("a", encoding="utf-8", newline="\n") as handle:
+                handle.write(line + "\n")
+
+
+def _call_with_retries(
+    model: ChatModel,
+    messages: list[dict],
+    request: RunRequest,
+    sleep: Callable[[float], None],
+) -> tuple[str | None, dict]:
+    """Returns (None, generation fields) on success, or (error, {}) after the last attempt."""
+    last_error = ""
+    for attempt in range(request.retries + 1):
+        try:
+            result = model.chat(
+                messages,
+                temperature=request.settings.temperature,
+                max_tokens=request.settings.max_tokens,
+                seed=request.settings.seed,
+                timeout_s=request.system.timeout_s,
+            )
+        except Exception as exc:  # noqa: BLE001 - any failure is recorded, the run goes on
+            last_error = f"{type(exc).__name__}: {exc}"
+            if attempt < request.retries:
+                sleep(2.0**attempt)
+            continue
+        fields = {
+            "output_text": result.text,
+            "latency_ms": result.latency_ms,
+            "tokens_in": result.tokens_in,
+            "tokens_out": result.tokens_out,
+            "trace": None,
+        }
+        return None, fields
+    return f"failed after {request.retries + 1} attempts: {last_error}", {}
+
+
+def run_generation(
+    request: RunRequest,
+    model: ChatModel,
+    *,
+    items: list[Item] | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+    now: Callable[[], dt.datetime] = _utcnow,
+) -> RunResult:
+    if request.mode not in PROMPT_MODES:
+        raise RunnerError(
+            f"mode {request.mode!r} is not available yet (layer mode lands in phase 6)"
+        )
+    if request.concurrency < 1:
+        raise RunnerError("concurrency must be at least 1")
+
+    system = request.system
+    every_item = items if items is not None else load_items(request.items_path)
+    selected = select_items(every_item, request.mode, request.category, request.limit)
+
+    if request.run_id:
+        run_id = resolve_run_id(request.runs_dir, request.run_id)
+    else:
+        run_id = new_run_id(request.runs_dir, system.system_id, request.mode, now())
+    run_dir = request.runs_dir / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    manifest_path = run_dir / MANIFEST_FILE
+    previous = (
+        RunManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+        if manifest_path.is_file()
+        else None
+    )
+    if previous is not None and (previous.system["system_id"], previous.mode) != (
+        system.system_id,
+        request.mode,
+    ):
+        raise RunnerError(
+            f"run {run_id} is {previous.system['system_id']} / {previous.mode}; "
+            f"cannot resume it as {system.system_id} / {request.mode}"
+        )
+
+    commit, dirty = git_state()
+    settings = request.settings.as_dict(system.context_tokens)
+    manifest = RunManifest(
+        run_id=run_id,
+        system=system.model_dump(mode="json"),
+        mode=request.mode,
+        items_file_hashes=items_file_hashes(request.items_path),
+        git_commit=commit,
+        git_dirty=dirty,
+        model_file=system.model,
+        model_sha256=system.model_file_sha256,
+        quantization=system.quantization,
+        temperature=request.settings.temperature,
+        seed=request.settings.seed,
+        max_tokens=request.settings.max_tokens,
+        context_tokens=system.context_tokens,
+        filters={"category": request.category, "limit": request.limit, "force": request.force},
+        started_at=previous.started_at if previous else now(),
+        host=host_description(),
+    )
+    manifest_path.write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    write_latest(request.runs_dir, run_id)
+
+    in_run = latest_per_key(read_generations(run_dir / GENERATIONS_FILE))
+    cache = GenerationCache(request.cache_dir, system.system_id)
+    writer = _RunWriter(run_dir, cache)
+    counts = RunCounts(selected=len(selected))
+    errors: list[str] = []
+    lock = threading.Lock()
+
+    def process(item: Item) -> None:
+        messages = build_messages(item, request.mode, system.system_role)
+        digest = prompt_hash(messages, settings)
+        key = (system.system_id, request.mode, item.id, digest)
+
+        done = in_run.get(key)
+        if done is not None and done.error is None and not request.force:
+            with lock:
+                counts.resumed += 1
+            return
+        cached = None if request.force else cache.get(key)
+        if cached is not None:
+            writer.record(cached.model_copy(update={"run_id": run_id}), "cached", cache_it=False)
+            with lock:
+                counts.cached += 1
+            return
+
+        error, fields = _call_with_retries(model, messages, request, sleep)
+        generation = Generation(
+            run_id=run_id,
+            system_id=system.system_id,
+            mode=request.mode,
+            item_id=item.id,
+            prompt_hash=digest,
+            messages=messages,
+            error=error,
+            created_at=now(),
+            **fields,
+        )
+        writer.record(generation, "new", cache_it=error is None)
+        with lock:
+            if error is None:
+                counts.new += 1
+            else:
+                counts.errors += 1
+                errors.append(f"{item.id}: {error}")
+
+    if request.concurrency == 1:
+        for item in selected:
+            process(item)
+    else:
+        with ThreadPoolExecutor(max_workers=request.concurrency) as pool:
+            list(pool.map(process, selected))
+
+    # One line per (mode, item, prompt): the latest attempt wins.
+    final = latest_per_key(read_generations(run_dir / GENERATIONS_FILE))
+    write_generations(run_dir / GENERATIONS_FILE, list(final.values()))
+
+    manifest = manifest.model_copy(update={"counts": counts, "finished_at": now()})
+    manifest_path.write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    return RunResult(run_id=run_id, run_dir=run_dir, counts=counts, errors=sorted(errors))
+
+
+def summarize(result: RunResult) -> str:
+    c = result.counts
+    return (
+        f"Run {result.run_id}: {c.selected} items, {c.new} new, {c.cached} from cache, "
+        f"{c.resumed} already in run, {c.errors} errors"
+    )
+
+
+def read_manifest(run_dir: Path) -> dict:
+    return json.loads((run_dir / MANIFEST_FILE).read_text(encoding="utf-8"))
+
+
+__all__ = [
+    "RunRequest",
+    "RunResult",
+    "RunnerError",
+    "generation_key",
+    "run_generation",
+    "select_items",
+    "summarize",
+]

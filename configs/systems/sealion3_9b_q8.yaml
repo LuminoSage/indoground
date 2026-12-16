@@ -1,11 +1,15 @@
 system_id: sealion3-9b-q8
 adapter: ollama
 base_url: http://localhost:11434
-# VERIFY before the first run: official GGUF from AI Singapore (repo was renamed; check the Q8_0 file name).
+# Official GGUF from AI Singapore. Checked on Hugging Face on 2026-12-17:
+#   repo commit  ed5f5ef890c3eb3a1aeaab836ca8333609de84b5 (last modified 2026-11-05)
+#   file         Gemma-SEA-LION-v3-9B-IT-Q8_0.gguf, 9.83 GB
+#   LFS sha256   b6ecc8228571ea1794d699e4546fa90e6dd7bf855066f7ae70769048561d2361
+# Ollama stores the pulled file under its sha256, so model_file_sha256 should match this value.
 model: hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q8_0
-model_file_sha256: null
+model_file_sha256: null   # filled by scripts/pull_models.sh on first pull
 quantization: Q8_0
-system_role: merge
+system_role: merge        # Gemma 2 based; the chat template has no system role
 context_tokens: 8192
 upstream: https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT
 license: Gemma Terms of Use

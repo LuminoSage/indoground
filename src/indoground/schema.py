@@ -293,17 +293,33 @@ class ItemScore(_Model):
         return value
 
 
+class RunCounts(_Model):
+    selected: int = 0
+    new: int = 0
+    cached: int = 0
+    resumed: int = 0
+    errors: int = 0
+
+
 class RunManifest(_Model):
+    """SPEC 3.4 fields, plus the settings, filters and counts needed to reproduce a run."""
+
     run_id: str
     system: dict[str, Any]
     mode: Mode
     items_file_hashes: dict[str, str]
     git_commit: str | None = None
+    git_dirty: bool | None = None
     model_file: str | None = None
     model_sha256: str | None = None
     quantization: str | None = None
     temperature: float
     seed: int | None = None
+    max_tokens: int
+    context_tokens: int
+    filters: dict[str, Any] = Field(default_factory=dict)
+    counts: RunCounts = Field(default_factory=RunCounts)
     started_at: dt.datetime
     finished_at: dt.datetime | None = None
+    # Operating system and architecture, plus "kaggle" on Kaggle. Never the machine's name.
     host: str | None = None
