@@ -1,0 +1,29 @@
+# Run outputs and local data (published results go to results/)
+/runs/
+/data/cache/
+/data/corpus/
+/site/
+
+# Secrets
+.env
+
+# Model weights
+*.gguf
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

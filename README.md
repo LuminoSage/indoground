@@ -1,29 +1,50 @@
-# IndoGround starter kit
+# IndoGround
 
-IndoGround is an open Indonesian benchmark plus a grounding layer for LLM assistants. Project 1 targets
-Sahabat-AI 9B. This kit holds the specification, build plan, data guide and seed data the project is built from.
+An open benchmark and a grounding layer for Indonesian LLM assistants.
 
-## What is in the kit
+IndoGround measures five failures that users report in Indonesian AI assistants (local time across WIB, WITA
+and WIT; quarter versus year-to-date figures; official sources; recent facts; plain-text formatting) and tests
+whether a thin engineering layer fixes them without retraining the model. The first target is Sahabat-AI 9B,
+tested as an open-weight model.
 
-| Path | Purpose |
+> Status: v0.1 in development. Results are not published yet.
+
+## Setup
+
+Requires [uv](https://docs.astral.sh/uv/). uv installs Python 3.11 on first sync.
+
+```bash
+uv sync
+uv run indoground --help
+```
+
+## Development
+
+```bash
+uv run pytest -q
+uv run ruff check . && uv run ruff format --check .
+```
+
+Real model runs happen on Kaggle GPUs; the laptop runs tests and a mock model. API keys go in `.env`
+(see `.env.example`), never in the repo.
+
+## Layout
+
+| Path | Contents |
 | --- | --- |
-| `docs/SPEC.md` | Technical contract: schemas, checks, scoring, the layer, deployment |
-| `docs/BUILD_PLAN.md` | Phases 0 to 10, each with acceptance checks and manual steps |
-| `docs/DATA_GUIDE.md` | How benchmark items are written and verified |
-| `data/reference/` | Province and city time-zone tables (38 provinces) |
-| `data/seed/items.seed.jsonl` | 11 ready seed items with computed gold, plus 2 drafts to complete from official sources |
-| `configs/` | Source allowlist and model configs to verify before the first Kaggle run |
+| `src/indoground/` | Harness, checks, scoring, reports, grounding layer, corpus tools, site builder |
+| `data/items/` | Benchmark items, one JSONL file per category |
+| `data/reference/` | Province and city time-zone tables |
+| `data/seed/` | Seed items |
+| `configs/` | System configs, corpus sources, source allowlist |
+| `docs/` | Specification, build plan, data guide |
 
-## Start
+## Documentation
 
-1. Install: Python 3.11, [uv](https://docs.astral.sh/uv/), Git, [Ollama](https://ollama.com).
-2. Work through `docs/BUILD_PLAN.md` one phase at a time, starting with phase 0.
-3. For each phase: plan the work, build it with tests, run the acceptance checks, review the diff, then commit
-   as `phase N: <summary>`.
-4. Start writing the official-source items during phase 1.
+- [`docs/SPEC.md`](docs/SPEC.md): schemas, checks, scoring, the layer, deployment
+- [`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md): build phases and acceptance checks
+- [`docs/DATA_GUIDE.md`](docs/DATA_GUIDE.md): how items are written and verified
 
-## Rules that protect the benchmark
+## License
 
-- Factual gold answers and source URLs are never generated. Each one is verified by hand from official documents.
-- Real model runs happen on Kaggle GPUs. The laptop runs tests and the mock model.
-- Secrets live in `.env`, Kaggle Secrets and GitHub Actions secrets, never in the repo.
+Code: Apache-2.0 ([`LICENSE`](LICENSE)). Benchmark data and results: CC BY 4.0 ([`DATA_LICENSE`](DATA_LICENSE)).

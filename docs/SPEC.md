@@ -158,8 +158,16 @@ Interface (`src/indoground/models/base.py`):
 ```python
 class ChatModel(Protocol):
     system_id: str
-    def chat(self, messages: list[dict], *, temperature: float, max_tokens: int,
-             seed: int | None, timeout_s: float) -> ChatResult: ...
+
+    def chat(
+        self,
+        messages: list[dict],
+        *,
+        temperature: float,
+        max_tokens: int,
+        seed: int | None,
+        timeout_s: float,
+    ) -> ChatResult: ...
 ```
 
 `ChatResult`: `text`, `tokens_in`, `tokens_out`, `latency_ms`, `raw` (provider response, trimmed).

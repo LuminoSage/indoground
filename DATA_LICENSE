@@ -1,0 +1,17 @@
+IndoGround benchmark data license
+
+Copyright 2026 Krish Jain
+
+The benchmark items and reference tables in this repository (everything under `data/items/`,
+`data/reference/` and `data/seed/`) and the published results under `results/` are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this data for any purpose, including commercially, provided that you give
+appropriate credit (cite "IndoGround, Krish Jain"), link to the license, and indicate if changes were made.
+
+Facts quoted in items come from the official sources recorded in each item's `provenance.sources`;
+those sources keep their own terms. Raw source documents are not redistributed here.
+
+The source code in this repository is licensed separately under the Apache License 2.0 (see `LICENSE`).

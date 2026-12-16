@@ -1,0 +1,73 @@
+"""Smoke tests for the phase 0 scaffold: the package imports and the CLI is wired up."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+
+import pytest
+from typer.testing import CliRunner
+
+import indoground
+from indoground.cli import NOT_IMPLEMENTED_EXIT_CODE, STUB_COMMANDS, app
+
+EXPECTED_COMMANDS = [
+    "data",
+    "gen",
+    "score",
+    "report",
+    "urls",
+    "runs",
+    "corpus",
+    "answer",
+    "label",
+    "site",
+]
+
+runner = CliRunner()
+
+
+def test_package_has_version() -> None:
+    assert indoground.__version__ == "0.1.0"
+
+
+def test_stub_registry_matches_spec() -> None:
+    assert list(STUB_COMMANDS) == EXPECTED_COMMANDS
+
+
+def test_help_lists_every_subcommand() -> None:
+    result = runner.invoke(app, ["--help"])
+    assert result.exit_code == 0
+    for name in EXPECTED_COMMANDS:
+        assert name in result.output
+
+
+def test_version_flag() -> None:
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0
+    assert "0.1.0" in result.output
+
+
+@pytest.mark.parametrize("name", EXPECTED_COMMANDS)
+def test_stub_exits_2_with_message(name: str) -> None:
+    result = runner.invoke(app, [name])
+    assert result.exit_code == NOT_IMPLEMENTED_EXIT_CODE == 2
+    assert "not implemented yet" in result.output
+
+
+def test_stub_accepts_subcommands_and_options() -> None:
+    result = runner.invoke(app, ["data", "validate", "--strict"])
+    assert result.exit_code == 2
+    assert "not implemented yet" in result.output
+
+
+def test_python_dash_m_help() -> None:
+    proc = subprocess.run(
+        [sys.executable, "-m", "indoground", "--help"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert "gen" in proc.stdout
