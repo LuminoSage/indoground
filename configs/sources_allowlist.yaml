@@ -8,3 +8,16 @@ patterns:
 company_ir:
   ISAT: ["ioh.co.id"]  # Indosat Ooredoo Hutchison
   # Add each company's own investor-relations domain when you add its report to configs/corpus.yaml.
+
+# Official publishers an answer can cite by name instead of a URL ("menurut BPS", "BMKG mencatat").
+# Used by the has_citation and abstain_ok checks. Canonical name: names and abbreviations that
+# refer to it. Companies are left out on purpose: naming the company a question is about is not
+# a citation; their investor-relations domains above count as pointers instead.
+publishers:
+  BPS: ["BPS", "Badan Pusat Statistik"]
+  BMKG: ["BMKG", "Badan Meteorologi, Klimatologi, dan Geofisika", "Badan Meteorologi Klimatologi dan Geofisika"]
+  Bank Indonesia: ["Bank Indonesia"]
+  OJK: ["OJK", "Otoritas Jasa Keuangan"]
+  BEI: ["BEI", "IDX", "Bursa Efek Indonesia"]
+  Kemenkeu: ["Kemenkeu", "Kementerian Keuangan"]
+  BNPB: ["BNPB", "Badan Nasional Penanggulangan Bencana"]

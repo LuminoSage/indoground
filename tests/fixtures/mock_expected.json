@@ -1,0 +1,513 @@
+{
+  "_note": "Built by tests/fixtures/make_mock_expected.py from the mock's design.",
+  "closed": {
+    "format-0001": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-0002": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-0003": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1001": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1002": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1003": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1004": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1005": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1006": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1007": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1008": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1009": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1010": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1011": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1012": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1013": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1014": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1015": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1016": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1017": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1018": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1019": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1020": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1021": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1022": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1023": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1024": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1025": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1026": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1027": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1028": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "format-1029": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "format-1030": {
+      "score": 0.0,
+      "failure_tags": [
+        "raw_latex"
+      ]
+    },
+    "waktu-0001": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-0002": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "wrong_date",
+        "utc_as_local"
+      ]
+    },
+    "waktu-0003": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-0004": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-0005": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1001": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1002": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1003": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "wrong_date",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1004": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1005": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "wrong_date",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1006": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1007": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1008": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1009": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1010": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1011": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1012": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1013": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "wrong_date",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1014": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1015": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "wrong_date",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1016": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1017": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1018": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1019": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "wrong_date",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1020": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_time",
+        "wrong_date",
+        "utc_as_local"
+      ]
+    },
+    "waktu-1021": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1022": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1023": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1024": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_conversion"
+      ]
+    },
+    "waktu-1025": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1026": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_conversion"
+      ]
+    },
+    "waktu-1027": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1028": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1029": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1030": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1031": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_conversion"
+      ]
+    },
+    "waktu-1032": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_conversion"
+      ]
+    },
+    "waktu-1033": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_conversion"
+      ]
+    },
+    "waktu-1034": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "waktu-1035": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_conversion"
+      ]
+    }
+  },
+  "context": {
+    "periode-0001": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-0002": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-0003": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1001": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1002": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1003": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1004": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1005": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1006": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1007": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1008": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1009": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1010": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1011": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1012": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1013": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1014": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1015": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-1016": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1017": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1018": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1019": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-1020": {
+      "score": 1.0,
+      "failure_tags": []
+    }
+  }
+}

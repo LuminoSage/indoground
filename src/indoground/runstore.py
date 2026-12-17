@@ -21,6 +21,7 @@ LATEST_FILE = "LATEST"
 GENERATIONS_FILE = "generations.jsonl"
 MANIFEST_FILE = "manifest.json"
 LOG_FILE = "log.txt"
+SCORES_FILE = "scores.jsonl"
 _SAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
 CacheKey = tuple[str, str, str, str]  # system_id, mode, item_id, prompt_hash

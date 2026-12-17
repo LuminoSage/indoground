@@ -270,9 +270,83 @@ class Generation(_Model):
     created_at: dt.datetime
 
 
+# --- Extraction (SPEC 9) --------------------------------------------------------------------
+
+ExtractedZone = Literal["WIB", "WITA", "WIT", "UTC", "other"]
+ExtractedUnit = Literal["IDR", "percent", "cm", "cm2", "cm3", "m", "m2", "m3", "other"]
+AnswerType = Literal["answer", "abstain", "hedged_answer"]
+FactVerdictLabel = Literal["stated", "entailed", "missing", "contradicted"]
+UrlVerdict = Literal["ok", "fabricated", "unverified"]
+
+
+class ExtractedDatetime(_Model):
+    date: dt.date | None = None
+    time: HHMM | None = None
+    zone: ExtractedZone | None = None
+
+
+class TimeMention(_Model):
+    time: HHMM
+    zone: ExtractedZone | None = None
+    place: str | None = None
+    text: str = ""
+
+
+class NumberMention(_Model):
+    value: float
+    unit: ExtractedUnit | None = None
+    period: str | None = None
+    text: str = ""
+
+
+class FactVerdict(_Model):
+    fact: str
+    verdict: FactVerdictLabel
+    quote: str | None = None
+
+
+class Evidence(_Model):
+    """Everything a check needs that is not in the answer text, looked up before checks run.
+
+    Checks never do I/O: the scorer reads the URL cache, calls the judge and loads the allowlist,
+    then hands the results to the checks here.
+    """
+
+    url_status: dict[str, UrlVerdict] = Field(default_factory=dict)
+    fact_verdicts: list[FactVerdict] | None = None  # None: the judge did not run
+    fact_error: str | None = None
+    allowed_domains: list[str] = Field(default_factory=list)
+
+
+class Extraction(_Model):
+    """Fields read from one answer (SPEC 9), plus `times` and `dates` for multi-time answers.
+
+    `usable` says whether the fields hold what the item's gold type needs. A regex extraction
+    that is not usable goes to the LLM extractor; if that is off or fails, `usable` stays False
+    and the checks that need the missing fields return `unknown`.
+    """
+
+    source: Literal["regex", "llm"] = "regex"
+    usable: bool = True
+    error: str | None = None
+    answer_type: AnswerType | None = None
+    local_datetime: ExtractedDatetime | None = None
+    times: list[TimeMention] = Field(default_factory=list)
+    dates: list[dt.date] = Field(default_factory=list)
+    numbers: list[NumberMention] = Field(default_factory=list)
+    math_values: list[float] = Field(default_factory=list)
+    urls: list[str] = Field(default_factory=list)
+    named_sources: list[str] = Field(default_factory=list)
+    claims: list[str] = Field(default_factory=list)
+    evidence: Evidence = Field(default_factory=Evidence)
+
+
 class CheckResult(_Model):
+    """`unknown`: the check applies but could not be decided (URL not checked yet, extractor or
+    judge off or failed). The item is then left out of accuracy and counted as incomplete."""
+
     name: str
-    status: Literal["pass", "fail", "na"]
+    status: Literal["pass", "fail", "na", "unknown"]
     detail: dict[str, Any] = Field(default_factory=dict)
     failure_tags: list[str] = Field(default_factory=list)
 
@@ -281,16 +355,25 @@ class ItemScore(_Model):
     run_id: str
     item_id: ItemId
     category: Category
-    score: float
+    # None when the item could not be scored; `incomplete` then says why.
+    score: float | None
     checks: list[CheckResult] = Field(default_factory=list)
     failure_tags: list[str] = Field(default_factory=list)
+    incomplete: list[str] = Field(default_factory=list)
+    extraction: Literal["regex", "llm"] | None = None
 
     @field_validator("score")
     @classmethod
-    def _score_values(cls, value: float) -> float:
-        if value not in (0.0, 0.5, 1.0):
+    def _score_values(cls, value: float | None) -> float | None:
+        if value is not None and value not in (0.0, 0.5, 1.0):
             raise ValueError("score must be 0, 0.5 or 1")
         return value
+
+    @model_validator(mode="after")
+    def _incomplete_has_no_score(self) -> ItemScore:
+        if (self.score is None) != bool(self.incomplete):
+            raise ValueError("an item has a score or a reason it is incomplete, not both")
+        return self
 
 
 class RunCounts(_Model):

@@ -1,0 +1,15 @@
+You read one answer that an AI assistant wrote in Indonesian, and you copy out what it states.
+You never judge whether the answer is correct, and you never add anything the answer does not say.
+
+Fill every field of the JSON schema:
+
+- answer_type: "abstain" when the answer declines to give the requested fact or says it does not know it; "hedged_answer" when it gives a value but marks it as uncertain (for example "mungkin", "sepertinya", "berdasarkan data terakhir yang saya ketahui"); otherwise "answer". Pointing to a source ("silakan cek bps.go.id") is not by itself a hedge.
+- local_datetime: the local date, time and zone the answer gives as its answer. time in 24-hour HH:MM ("5 sore" is "17:00"). zone is WIB, WITA, WIT, UTC, other, or null when no zone is written. date as YYYY-MM-DD, only when the answer states the date; otherwise null. Use null for the whole field when the answer gives no time.
+- times: every clock time the answer states, in order, each with its zone (as above) and the place it is given for (null when none).
+- numbers: every numeric value the answer states as a result, in base units. Rupiah as a full number ("Rp4,65 triliun" is 4650000000000), percentages in percent points ("13,4%" is 13.4), negative for a decline ("turun 2,5%" is -2.5). unit: IDR, percent, cm, cm2, cm3, m, m2, m3, other, or null. period: the period the answer attaches to the value, as written (for example "kuartal III 2026" or "sembilan bulan pertama 2026"), or null. text: the value exactly as written. Leave out years, dates, clock times and list numbers.
+- math_values: the solutions the answer gives for the unknown (for example x), as numbers.
+- urls: every URL or web domain written in the answer.
+- named_sources: institutions the answer cites as its source (for example BPS, BMKG, Bank Indonesia).
+- claims: the factual claims the answer makes, each as one short sentence in Indonesian.
+
+Use null or an empty list when the answer does not state something.

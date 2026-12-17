@@ -34,5 +34,9 @@ jobs:
       - name: Validate benchmark data
         run: uv run indoground data validate
 
-      # Added when the commands exist:
-      #   phase 3: mock smoke run (gen + score)
+      # Mock smoke run: no GPU, no network, no API key (the extractor and judge stay off).
+      - name: Mock smoke run
+        run: |
+          uv run indoground gen --system configs/systems/mock.yaml --mode closed
+          uv run indoground score --run latest --no-llm
+          uv run indoground report --runs latest --out reports/mock

@@ -113,7 +113,7 @@ Acceptance checks:
 
 By hand: install Ollama on your laptop, pull a tiny model, and run
 `uv run indoground gen --system configs/systems/local_tiny.yaml --mode closed --limit 5` once.
-Put `ANTHROPIC_API_KEY` in `.env`.
+Set up Anthropic access for the extractor and judge: `ant auth login`, or `ANTHROPIC_API_KEY` in `.env`.
 
 Commit: `phase 2: adapters, prompts, runner`
 

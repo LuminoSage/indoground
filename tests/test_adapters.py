@@ -207,6 +207,27 @@ def test_anthropic_request_shape() -> None:
     assert (result.tokens_in, result.tokens_out) == (40, 7)
 
 
+def test_anthropic_json_schema_output() -> None:
+    schema = {"type": "object", "properties": {}, "additionalProperties": False}
+    fake = FakeAnthropic([_message('{"ok": true}')])
+    model = AnthropicModel("x", "m", client=fake, effort="low", output_schema=schema)
+    result = model.chat(MESSAGES, **CALL)
+    (request,) = fake.requests
+    assert request["output_config"] == {
+        "effort": "low",
+        "format": {"type": "json_schema", "schema": schema},
+    }
+    assert result.text == '{"ok": true}'
+
+
+def test_anthropic_cut_off_json_is_an_error() -> None:
+    schema = {"type": "object", "properties": {}, "additionalProperties": False}
+    fake = FakeAnthropic([_message('{"ok": tr', stop_reason="max_tokens")])
+    model = AnthropicModel("x", "m", client=fake, output_schema=schema)
+    with pytest.raises(ModelError, match="max_tokens"):
+        model.chat(MESSAGES, **CALL)
+
+
 def test_spend_guard_stops_before_the_call() -> None:
     fake = FakeAnthropic([_message(), _message(), _message()])
     guard = SpendGuard(max_calls=2)

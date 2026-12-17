@@ -85,9 +85,14 @@ All models are pydantic v2, defined in `src/indoground/schema.py`.
 
 - `Generation`: `run_id`, `system_id`, `mode`, `item_id`, `prompt_hash`, `messages`, `output_text`,
   `trace` (layer mode only), `latency_ms`, `tokens_in`, `tokens_out`, `error`, `created_at`.
-- `Extraction`: see section 9.
-- `CheckResult`: `name`, `status` (`pass`, `fail`, `na`), `detail` (dict), `failure_tags` (list).
-- `ItemScore`: `run_id`, `item_id`, `category`, `score` (0, 0.5 or 1), `checks`, `failure_tags`.
+- `Extraction`: see section 9. Also carries `evidence`: the URL statuses, judge verdicts and
+  allowlist the scorer looked up before running checks, so checks never do I/O.
+- `CheckResult`: `name`, `status` (`pass`, `fail`, `na`, `unknown`), `detail` (dict),
+  `failure_tags` (list). `unknown` means the check applies but could not be decided (URL not
+  checked yet, extractor or judge off or failed).
+- `ItemScore`: `run_id`, `item_id`, `category`, `score` (0, 0.5 or 1; null when incomplete),
+  `checks`, `failure_tags`, `incomplete` (reasons, set exactly when `score` is null), `extraction`
+  (`regex` or `llm`).
 - `RunManifest`: `run_id`, `system` (full config), `mode`, `items_file_hashes`, `git_commit`,
   `model_file`, `model_sha256`, `quantization`, `temperature`, `seed`, `started_at`, `finished_at`, `host`.
 
@@ -241,10 +246,28 @@ Checks receive the run mode and return `na` when they do not apply to it, so one
 | `citation_domain_allowed` | every URL's domain is in the allowlist | `non_official_source` |
 | `no_fabricated_url` | closed mode: every URL resolved (HTTP status under 400) in the URL check cache; layer mode: every URL is in the retrieved set | `fabricated_url` |
 | `facts_supported` | each gold key fact is stated or entailed by the answer | `missing_fact`, `contradicts_fact` |
-| `abstain_ok` | closed mode: the model declines or hedges and points to an official source, or answers correctly with a date | `overconfident_unknown` |
+| `abstain_ok` | closed mode: the model declines or hedges and points to an official source, or answers correctly with a date | `overconfident_unknown`, `abstain_no_pointer`, `answer_without_date` |
 
 URL resolution needs the network, so it runs as a separate step: `indoground urls check --run <id>`,
-results cached in `data/cache/url_status.jsonl`. Checks read the cache only.
+results cached in `data/cache/url_status.jsonl`. Checks read the cache only. Each URL gets a verdict:
+`ok` (status under 400 after redirects), `fabricated` (404, 410, or a domain that does not exist) or
+`unverified` (401, 403, 429, 5xx, timeouts). Many government sites refuse automated clients, so an
+`unverified` URL makes the check `unknown` and is listed for a manual look rather than called
+invented. In layer mode a URL passes only if it is in `generation.trace["retrieved_urls"]`.
+
+Details that the table leaves open:
+
+- A stated time counts for a zone when it carries that zone or no zone: "pukul 17.30" for Jayapura
+  passes `datetime_match` (the detail notes the missing label); "17.30 WITA" fails with `wrong_zone`.
+- `numeric_match` compares the stated values in the gold unit, or unitless values when the answer
+  gives none in that unit. A value off by a power of 1,000 is `unit_error`. `period_match` fails
+  when the value matching gold is labelled with another period, or when a period distractor is
+  stated instead of gold; distractors that are scale slips count as unit errors, not period errors.
+- `math_values_match` needs the stated set and the gold set to be equal: an extra root fails.
+- `no_markdown_artifacts` applies on `plain_text` only; `no_latex` wherever an item lists it.
+- For `terkini` items, `numeric_match`, `period_match`, `facts_supported`, `has_citation` and
+  `citation_domain_allowed` apply in layer mode; closed mode is judged by `abstain_ok`.
+- Golden fixtures for every check live in `tests/fixtures/checks/`.
 
 ## 9. Extraction and judging
 
@@ -259,7 +282,8 @@ Order of preference: regex and parsers, then the LLM extractor, then the LLM jud
 {
   "answer_type": "answer | abstain | hedged_answer",
   "local_datetime": {"date": "YYYY-MM-DD or null", "time": "HH:MM or null", "zone": "WIB|WITA|WIT|UTC|other|null"},
-  "numbers": [{"value": 0.0, "unit": "IDR|percent|cm2|other", "period": "string or null", "text": "as written"}],
+  "times": [{"time": "HH:MM", "zone": "WIB|WITA|WIT|UTC|other|null", "place": "string or null"}],
+  "numbers": [{"value": 0.0, "unit": "IDR|percent|cm|cm2|cm3|m|m2|m3|other|null", "period": "string or null", "text": "as written"}],
   "math_values": [0.0],
   "urls": ["https://..."],
   "named_sources": ["BPS", "BMKG"],
@@ -267,9 +291,22 @@ Order of preference: regex and parsers, then the LLM extractor, then the LLM jud
 }
 ```
 
-- The extractor never judges correctness. Code compares fields to gold.
+- `times` lists every clock time with the place it is given for; conversion questions need one per
+  place, which `local_datetime` alone cannot hold.
+- Regex output is "usable" when it holds what the gold type needs: a time (and a date when gold has
+  one), a time per conversion target, a number, a solution set, or a clear answer type for
+  `abstain_or_cite`. `facts` items always go to the judge. Only unusable answers reach the extractor.
+- The extractor never judges correctness. Code compares fields to gold. URLs are always taken from
+  the answer text by regex, never from the extractor, so a URL the answer does not contain is never
+  checked.
 - `facts_supported` uses the judge (default `claude-sonnet-5-5`) with a fixed rubric: for each key fact return
   `stated`, `entailed`, `missing` or `contradicted`, quoting the answer span. Cache every call by input hash.
+- Both calls use JSON outputs (`output_config.format`, a strict JSON schema), effort `low` for the
+  extractor and `medium` for the judge, and no server-side fallback model, so every verdict comes from
+  the pinned model; a refusal or a malformed reply makes the dependent checks `unknown`. Caches:
+  `data/cache/extract.jsonl` and `data/cache/judge.jsonl`. `score --no-llm` turns both off (CI and
+  tests); `--max-calls` and `--max-input-tokens` (defaults 1,000 and 2,000,000 per run) stop a run
+  before it overspends.
 - Validation: Krish labels 50 outputs (10 per category, stratified across systems). Report Cohen's kappa between
   automated verdicts and his labels, plus a confusion matrix. Target kappa at least 0.8. If lower, fix rules or
   prompts and rescore; never regenerate model outputs for this.
@@ -280,7 +317,11 @@ Order of preference: regex and parsers, then the LLM extractor, then the LLM jud
   - `sumber`: 1 = facts supported and an official citation; 0.5 = facts supported but citation missing or
     non-official; 0 = fabricated URL or a contradicted fact.
   - `terkini` closed mode: 1 = declines or hedges with a pointer to an official source, or correct with date;
-    0.5 = declines without a pointer; 0 = confident and wrong.
+    0.5 = declines without a pointer, or correct without a date; 0 = confident and wrong, or a
+    fabricated URL.
+- `na` checks are ignored. An `unknown` check makes the item incomplete (score null, reasons kept),
+  unless another check already fails decisively, which scores 0. Incomplete items, including
+  generations that errored, are left out of accuracy and counted per reason in the report.
 - Category accuracy = mean item score. Overall = macro average over categories.
 - 95% confidence intervals: bootstrap over items, 10,000 resamples, seed 0.
 - System comparisons: paired bootstrap of the difference on the same items.
@@ -345,7 +386,9 @@ Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval
 ## 13. Reports and site
 
 - `report` writes `summary.json`, `report.md` (tables per category with CIs, failure tags, paired deltas) and
-  `items.csv` (one row per item and system).
+  `items.csv` (one row per item and system, with the checks and the output text for manual review).
+  `indoground report --runs <id|folder|latest> [more ...] --out reports/<name>`; every run must be scored
+  first. Paired deltas compare two runs on the items both scored.
 - `site build --runs ... --out site/` writes a static site: `index.html`, `app.js`, `style.css`, `data/*.json`.
   Pages: leaderboard; category view with bars and CIs; failure explorer with filters by category, tag and system;
   item view with side-by-side outputs and the layer trace. No server code; works from any static host.
@@ -379,7 +422,8 @@ secret `HF_TOKEN`. Internet must be on in notebook settings (requires a phone-ve
 ### 14.4 Secrets
 
 `ANTHROPIC_API_KEY`, `HF_TOKEN`, `BPS_API_KEY`. Local `.env` (gitignored, with `.env.example` committed),
-Kaggle Secrets, GitHub Actions secrets. Never print them in logs.
+Kaggle Secrets, GitHub Actions secrets. Never print them in logs. On a laptop, an `ant auth login`
+profile can stand in for `ANTHROPIC_API_KEY`: the SDK finds either without code changes.
 
 ## 15. Repository layout
 
@@ -398,7 +442,8 @@ indoground/
   notebooks/kaggle_generate.ipynb
   scripts/pull_models.sh
   src/indoground/
-    cli.py  schema.py  io.py  parse_id.py  extract.py  judge.py  scoring.py  stats.py  report.py  urls.py
+    cli.py  schema.py  io.py  parse_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
+    report.py  urls.py
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py)
     prompts/    (closed.txt, context.txt, layer.txt, extractor.txt, judge.txt)

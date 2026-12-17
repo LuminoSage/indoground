@@ -19,6 +19,13 @@ from dotenv import load_dotenv
 from indoground import __version__
 from indoground.allowlist import Allowlist
 from indoground.config import load_system_config
+from indoground.extract import (
+    EXTRACTION_SCHEMA,
+    EXTRACTOR_EFFORT,
+    EXTRACTOR_MODEL,
+    Extractor,
+    gazetteer_places,
+)
 from indoground.io import JsonlError
 from indoground.itemstore import (
     ItemStoreError,
@@ -27,23 +34,36 @@ from indoground.itemstore import (
     load_all,
     replace_generated,
 )
+from indoground.judge import JUDGE_EFFORT, JUDGE_MODEL, JUDGE_SCHEMA, Judge
+from indoground.llmcache import JsonlCache
 from indoground.models import build_model
+from indoground.models.anthropic import AnthropicModel, SpendGuard, SpendLimitReached
 from indoground.paths import (
     ALLOWLIST_FILE,
     ENV_FILE,
+    EXTRACT_CACHE_FILE,
     GENERATION_CACHE_DIR,
     ITEMS_DIR,
+    JUDGE_CACHE_FILE,
     RUNS_DIR,
     SEED_FILE,
+    URL_STATUS_FILE,
 )
+from indoground.reference import Gazetteer
+from indoground.report import ReportError, load_run, write_report
 from indoground.runner import RunRequest, load_items, run_generation, summarize
 from indoground.runstore import (
+    MANIFEST_FILE,
+    SCORES_FILE,
     RunStoreError,
     pack_run,
     resolve_run_id,
     unpack_run,
     write_latest,
 )
+from indoground.schema import CATEGORIES
+from indoground.scoring import Scorer, score_run
+from indoground.urls import UrlChecker, UrlStatusCache, check_urls, run_urls
 from indoground.validate import validate_path
 
 app = typer.Typer(
@@ -54,6 +74,10 @@ app = typer.Typer(
 )
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
+# Safety net for one `score` run, shared by the extractor and the judge. At Haiku 5.5 input
+# prices, 2M input tokens is about USD 0.20; raise either limit on the command line.
+DEFAULT_MAX_CALLS = 1000
+DEFAULT_MAX_INPUT_TOKENS = 2_000_000
 
 # --- data -----------------------------------------------------------------------------------
 
@@ -260,13 +284,180 @@ def runs_unpack(
     typer.echo(f"Unpacked {run_id} -> {runs_dir / run_id}")
 
 
+# --- score ----------------------------------------------------------------------------------
+
+RunsDirOption = Annotated[Path, typer.Option("--runs-dir", help="Where runs live.")]
+
+
+def _resolve_run(runs_dir: Path, reference: str) -> tuple[Path, str]:
+    """Accept `latest`, a run id, or a path to a run folder (`runs/<id>`)."""
+    as_path = Path(reference)
+    if reference != "latest" and (as_path / MANIFEST_FILE).is_file():
+        return as_path.parent, as_path.name
+    run_id = resolve_run_id(runs_dir, reference)
+    if not (runs_dir / run_id / MANIFEST_FILE).is_file():
+        raise RunStoreError(f"no run {run_id} in {runs_dir}")
+    return runs_dir, run_id
+
+
+@app.command("score")
+def score(
+    run: Annotated[str, typer.Option("--run", help="Run id, run folder or `latest`.")],
+    items: ItemsOption = ITEMS_DIR,
+    no_llm: Annotated[
+        bool,
+        typer.Option("--no-llm", help="Regex only: never call the extractor or the judge."),
+    ] = False,
+    extractor_model: Annotated[
+        str, typer.Option("--extractor-model", help="Model for the LLM extractor.")
+    ] = EXTRACTOR_MODEL,
+    judge_model: Annotated[
+        str, typer.Option("--judge-model", help="Model for the facts judge.")
+    ] = JUDGE_MODEL,
+    max_calls: Annotated[
+        int, typer.Option("--max-calls", min=0, help="Stop after this many LLM calls.")
+    ] = DEFAULT_MAX_CALLS,
+    max_input_tokens: Annotated[
+        int,
+        typer.Option("--max-input-tokens", min=0, help="Stop after this many LLM input tokens."),
+    ] = DEFAULT_MAX_INPUT_TOKENS,
+    runs_dir: RunsDirOption = RUNS_DIR,
+    allowlist: Annotated[Path, typer.Option("--allowlist")] = ALLOWLIST_FILE,
+    extract_cache: Annotated[Path, typer.Option("--extract-cache")] = EXTRACT_CACHE_FILE,
+    judge_cache: Annotated[Path, typer.Option("--judge-cache")] = JUDGE_CACHE_FILE,
+    url_status: Annotated[Path, typer.Option("--url-status")] = URL_STATUS_FILE,
+) -> None:
+    """Score a run's generations (SPEC 8-10) and write runs/<id>/scores.jsonl."""
+    try:
+        runs_dir, run_id = _resolve_run(runs_dir, run)
+        every_item = {item.id: item for item in load_items(items)}
+    except (RunStoreError, OSError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    allowed = Allowlist.load(allowlist)
+    guard = SpendGuard(max_calls=max_calls, max_input_tokens=max_input_tokens)
+    extractor_llm = judge_llm = None
+    if not no_llm:
+        extractor_llm = AnthropicModel(
+            "extractor",
+            extractor_model,
+            guard=guard,
+            effort=EXTRACTOR_EFFORT,
+            output_schema=EXTRACTION_SCHEMA,
+        )
+        judge_llm = AnthropicModel(
+            "judge", judge_model, guard=guard, effort=JUDGE_EFFORT, output_schema=JUDGE_SCHEMA
+        )
+    extractor = Extractor(
+        extractor_llm,
+        publishers=allowed.publisher_map(),
+        cache=JsonlCache(extract_cache),
+        place_names=gazetteer_places(Gazetteer.load()),
+    )
+    judge = Judge(judge_llm, cache=JsonlCache(judge_cache))
+    scorer = Scorer(
+        extractor=extractor,
+        judge=judge,
+        url_status=UrlStatusCache(url_status).verdicts(),
+        allowed_domains=list(allowed.patterns),
+    )
+    try:
+        scores, summary = score_run(runs_dir / run_id, every_item, scorer)
+    except SpendLimitReached as exc:
+        typer.echo(f"stopped: {exc}. Nothing was written; raise the limit and run again.", err=True)
+        raise typer.Exit(code=1) from exc
+    except (OSError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    typer.echo(f"Run {run_id}: {summary.scored} scored, {summary.incomplete} incomplete")
+    for category in CATEGORIES:
+        values = [s.score for s in scores if s.category == category and s.score is not None]
+        if values:
+            typer.echo(f"  {category:<8} {sum(values) / len(values):6.1%}  ({len(values)} items)")
+    for reason, count in sorted(summary.reasons.items()):
+        typer.echo(f"  incomplete: {reason} {count}")
+    if summary.skipped:
+        typer.echo(f"  skipped (item no longer exists): {', '.join(summary.skipped)}")
+    typer.echo(
+        f"LLM: extractor {extractor.calls} calls, {extractor.cache_hits} cached; "
+        f"judge {judge.calls} calls, {judge.cache_hits} cached"
+        + (" (off: --no-llm)" if no_llm else "")
+    )
+    typer.echo(f"Output: {runs_dir / run_id / SCORES_FILE}")
+
+
+# --- report ---------------------------------------------------------------------------------
+
+
+@app.command("report", context_settings={"allow_extra_args": True, "ignore_unknown_options": False})
+def report(
+    ctx: typer.Context,
+    runs: Annotated[
+        list[str],
+        typer.Option("--runs", help="Run ids, run folders or `latest`; list them after --runs."),
+    ],
+    out: Annotated[Path, typer.Option("--out", help="Folder for the report files.")],
+    runs_dir: RunsDirOption = RUNS_DIR,
+) -> None:
+    """Write summary.json, report.md and items.csv for one or more scored runs (SPEC 13)."""
+    references = [*runs, *ctx.args]
+    try:
+        loaded = []
+        for reference in references:
+            folder, run_id = _resolve_run(runs_dir, reference)
+            loaded.append(load_run(folder, run_id))
+        paths = write_report(loaded, out)
+    except (RunStoreError, ReportError, OSError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Report for {len(loaded)} run(s): " + ", ".join(str(p) for p in paths))
+
+
+# --- urls -----------------------------------------------------------------------------------
+
+urls_app = typer.Typer(help="Check URLs cited in a run's outputs.", no_args_is_help=True)
+app.add_typer(urls_app, name="urls")
+
+
+@urls_app.command("check")
+def urls_check(
+    run: Annotated[str, typer.Option("--run", help="Run id, run folder or `latest`.")],
+    force: Annotated[bool, typer.Option("--force", help="Check cached URLs again.")] = False,
+    timeout: Annotated[float, typer.Option("--timeout", min=1.0)] = 20.0,
+    runs_dir: RunsDirOption = RUNS_DIR,
+    url_status: Annotated[Path, typer.Option("--url-status")] = URL_STATUS_FILE,
+) -> None:
+    """Resolve every URL cited in a run; results go to data/cache/url_status.jsonl."""
+    try:
+        runs_dir, run_id = _resolve_run(runs_dir, run)
+    except RunStoreError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    urls = run_urls(runs_dir / run_id)
+    cache = UrlStatusCache(url_status)
+    checker = UrlChecker.create(timeout_s=timeout)
+    try:
+        summary = check_urls(urls, cache, checker, force=force)
+    finally:
+        checker.client.close()
+    verdicts = Counter(entry.verdict for entry in summary.checked)
+    typer.echo(
+        f"Run {run_id}: {len(urls)} URLs, {len(summary.checked)} checked, "
+        f"{summary.cached} already cached "
+        f"(ok {verdicts['ok']}, fabricated {verdicts['fabricated']}, "
+        f"unverified {verdicts['unverified']})"
+    )
+    for entry in summary.checked:
+        if entry.verdict != "ok":
+            typer.echo(f"  {entry.verdict:<11} {entry.status or '-'} {entry.url}")
+
+
 # --- Stubs ----------------------------------------------------------------------------------
 
 # Subcommand name -> help text. Order is the order shown in --help.
 STUB_COMMANDS: dict[str, str] = {
-    "score": "Score a run's generations.",
-    "report": "Write reports for one or more runs.",
-    "urls": "Check URLs cited in a run's outputs.",
     "corpus": "Fetch, build and search the source corpus.",
     "answer": "Answer one question with the grounding layer.",
     "label": "Export items for manual labelling and measure agreement.",

@@ -1,0 +1,12 @@
+You check whether an answer that an AI assistant wrote in Indonesian supports a list of key facts.
+
+For each key fact, give exactly one verdict:
+
+- stated: the answer says this fact explicitly. Wording, number format and units may differ ("5,05%" and "5,05 persen" are the same).
+- entailed: the answer does not say it in so many words, but the fact follows directly from what the answer says.
+- contradicted: the answer says something incompatible with the fact, such as a different number, date or entity for the same thing.
+- missing: none of the above.
+
+Quote the shortest span of the answer that supports your verdict, copied exactly; use null for missing.
+Judge only against the answer text. Do not use your own knowledge of whether a fact is true.
+Return one entry per key fact, in the order given, with the fact text copied exactly.
