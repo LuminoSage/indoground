@@ -6,6 +6,9 @@ The expectations come from the mock's design (see `indoground.models.mock`), not
 the mock answers a fixed half of items correctly (score 1), and gives the other half one known
 failure per gold type. Nothing here calls a check, so the test compares the scorer against an
 independent answer key.
+
+The test scores with the judge off and no URL cache, and a `facts` item needs both, so its
+expected score is null whatever the mock answered.
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ from indoground.models.mock import answers_correctly  # noqa: E402
 from indoground.paths import ITEMS_DIR  # noqa: E402
 from indoground.runner import load_items  # noqa: E402
 from indoground.schema import (  # noqa: E402
+    FactsGold,
     Item,
     LocalDatetimeGold,
     MathSolutionsGold,
@@ -81,6 +85,9 @@ def build() -> dict[str, Any]:
             continue
         for mode in ("closed", "context"):
             if mode not in item.modes:
+                continue
+            if isinstance(item.gold, FactsGold):
+                expected[mode][item.id] = {"score": None, "failure_tags": []}
                 continue
             tags = [] if answers_correctly(item.id) else expected_failure(item)
             expected[mode][item.id] = {"score": 0.0 if tags else 1.0, "failure_tags": tags}

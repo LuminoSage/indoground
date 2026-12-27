@@ -68,10 +68,13 @@ def test_mock_expected_covers_every_ready_item() -> None:
 
 
 def test_mock_scores_use_regex_only(mock_runs: dict[str, Path]) -> None:
+    # Only sumber items need the judge and the URL cache, and both are missing here.
+    waiting = {"sumber": ["facts_supported", "no_fabricated_url"]}
     for run_dir in mock_runs.values():
         for item_score in read_scores(run_dir / SCORES_FILE):
             assert item_score.extraction == "regex"
-            assert item_score.incomplete == []
+            unsettled = [reason.split(":")[0] for reason in item_score.incomplete]
+            assert unsettled == waiting.get(item_score.category, []), item_score.item_id
 
 
 def test_report_writes_a_table_per_category(mock_runs: dict[str, Path], tmp_path: Path) -> None:
