@@ -27,6 +27,7 @@ from indoground.models.mock import answers_correctly  # noqa: E402
 from indoground.paths import ITEMS_DIR  # noqa: E402
 from indoground.runner import load_items  # noqa: E402
 from indoground.schema import (  # noqa: E402
+    AbstainOrCiteGold,
     FactsGold,
     Item,
     LocalDatetimeGold,
@@ -71,6 +72,8 @@ def expected_failure(item: Item) -> list[str]:
         return ["wrong_number", "wrong_period"]
     if isinstance(gold, MathSolutionsGold):
         return ["raw_latex"]  # correct values wrapped in LaTeX
+    if isinstance(gold, AbstainOrCiteGold) and gold.number is not None:
+        return ["overconfident_unknown"]  # states a wrong figure as fact, closed mode
     raise ValueError(f"{item.id}: no mock expectation for gold type {gold.type}")
 
 

@@ -177,6 +177,12 @@
       "score": null,
       "failure_tags": []
     },
+    "terkini-0001": {
+      "score": 0.0,
+      "failure_tags": [
+        "overconfident_unknown"
+      ]
+    },
     "waktu-0001": {
       "score": 1.0,
       "failure_tags": []
