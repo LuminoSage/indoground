@@ -94,7 +94,8 @@ All models are pydantic v2, defined in `src/indoground/schema.py`.
   `checks`, `failure_tags`, `incomplete` (reasons, set exactly when `score` is null), `extraction`
   (`regex` or `llm`).
 - `RunManifest`: `run_id`, `system` (full config), `mode`, `items_file_hashes`, `git_commit`,
-  `model_file`, `model_sha256`, `quantization`, `temperature`, `seed`, `started_at`, `finished_at`, `host`.
+  `model_file`, `model_sha256`, `quantization`, `server_version`, `temperature`, `seed`, `started_at`,
+  `finished_at`, `host`. With Ollama, `model_sha256` and `server_version` are what the server reports.
 
 ### 3.5 Integrity rules (enforced by `indoground data validate`)
 
@@ -225,6 +226,9 @@ notes: "Community GGUF of GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
   (a plain text file, not a symlink, so it works on Windows); every command accepts `latest` as a run id.
 - Resumable: on restart it skips items whose `(system_id, mode, item_id, prompt_hash)` already exists.
 - Errors are recorded in `Generation.error` and retried up to 2 times; the run never aborts on one item.
+- Before the first call the runner asks Ollama for its version and the sha256 of the model file. It
+  stops if the server cannot be reached, if the hash differs from the config's `model_file_sha256`, or
+  if a resumed run used another file.
 - `indoground runs pack <run_id>` and `unpack <zip>` move runs between Kaggle and the laptop.
 
 ## 8. Checks
@@ -413,11 +417,20 @@ Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval
 
 ### 14.3 Kaggle notebook
 
-Cells, in order: check the GPU (`nvidia-smi`); clone the repo and `uv sync`; install Ollama with
-`curl -fsSL https://ollama.com/install.sh | sh`; start `ollama serve` in the background; pull the pinned GGUF models
-(`ollama pull hf.co/<repo>:Q8_0`); record each model file's sha256; run five sanity prompts and print them;
-run `indoground gen` per system and mode; `indoground runs pack`; optional upload to the dataset with the Kaggle
-secret `HF_TOKEN`. Internet must be on in notebook settings (requires a phone-verified Kaggle account).
+`notebooks/kaggle_generate.ipynb`. Cells, in order: parameters (systems, modes, `LIMIT` for a trial, git ref,
+pinned Ollama and uv versions); check the GPU (`nvidia-smi`); clone the repo and `uv sync`; install `zstd`, which
+the Ollama installer needs, then Ollama with `curl -fsSL https://ollama.com/install.sh | sh`; start `ollama serve`
+in the background. Then for each system, one at a time to save disk: `scripts/pull_models.sh` pulls the pinned
+model and checks its sha256; `indoground sanity` prints one answer per category; `indoground gen` per mode, with
+one resume pass if items failed; `indoground runs pack` into `/kaggle/working`; `ollama rm`. The last cell lists
+the runs and each `model_file_sha256`. Any failed step stops the notebook. Uploading to the dataset with the Kaggle
+secret `HF_TOKEN` is left to the publish step (14.1). Internet must be on in notebook settings (requires a
+phone-verified Kaggle account).
+
+`indoground sanity --system <yaml>` sends the first item of each category (drafts included: only the question is
+needed) through the real prompt builder and settings. It fails on an empty answer or chat template tokens in the
+text, and warns when an answer hits the token limit, repeats the system prompt or has no common Indonesian words.
+Nothing is scored or saved.
 
 ### 14.4 Secrets
 
@@ -442,7 +455,7 @@ indoground/
   notebooks/kaggle_generate.ipynb
   scripts/pull_models.sh
   src/indoground/
-    cli.py  schema.py  io.py  parse_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
+    cli.py  schema.py  io.py  sanity.py  parse_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
     report.py  urls.py
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py)

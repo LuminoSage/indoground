@@ -394,8 +394,10 @@ class RunManifest(_Model):
     git_commit: str | None = None
     git_dirty: bool | None = None
     model_file: str | None = None
+    # As reported by the model server when it can tell (Ollama), otherwise from the system config.
     model_sha256: str | None = None
     quantization: str | None = None
+    server_version: str | None = None  # for example "ollama 0.40.22"
     temperature: float
     seed: int | None = None
     max_tokens: int

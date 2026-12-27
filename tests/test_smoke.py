@@ -14,6 +14,7 @@ from indoground.cli import NOT_IMPLEMENTED_EXIT_CODE, STUB_COMMANDS, app
 EXPECTED_COMMANDS = [
     "data",
     "gen",
+    "sanity",
     "score",
     "report",
     "urls",
@@ -24,8 +25,8 @@ EXPECTED_COMMANDS = [
     "site",
 ]
 # `data` landed in phase 1, `gen` and `runs` in phase 2, `score`, `report` and `urls` in
-# phase 3; the rest are stubs until their phase.
-IMPLEMENTED = {"data", "gen", "runs", "score", "report", "urls"}
+# phase 3, `sanity` in phase 4; the rest are stubs until their phase.
+IMPLEMENTED = {"data", "gen", "runs", "score", "report", "urls", "sanity"}
 EXPECTED_STUBS = [name for name in EXPECTED_COMMANDS if name not in IMPLEMENTED]
 
 runner = CliRunner()

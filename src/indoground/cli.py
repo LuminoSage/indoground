@@ -7,6 +7,7 @@ arguments, prints "not implemented yet" and exits with code 2, so scripts fail l
 from __future__ import annotations
 
 import datetime as dt
+import sys
 import zipfile
 from collections import Counter
 from collections.abc import Callable
@@ -51,7 +52,13 @@ from indoground.paths import (
 )
 from indoground.reference import Gazetteer
 from indoground.report import ReportError, load_run, write_report
-from indoground.runner import RunRequest, load_items, run_generation, summarize
+from indoground.runner import (
+    RunRequest,
+    check_serving,
+    load_items,
+    run_generation,
+    summarize,
+)
 from indoground.runstore import (
     MANIFEST_FILE,
     SCORES_FILE,
@@ -61,6 +68,7 @@ from indoground.runstore import (
     unpack_run,
     write_latest,
 )
+from indoground.sanity import run_sanity
 from indoground.schema import CATEGORIES
 from indoground.scoring import Scorer, score_run
 from indoground.urls import UrlChecker, UrlStatusCache, check_urls, run_urls
@@ -244,6 +252,49 @@ def gen(
         typer.echo(f"  error {line}")
     if len(result.errors) > 10:
         typer.echo(f"  ... and {len(result.errors) - 10} more (see log.txt)")
+
+
+# --- sanity ---------------------------------------------------------------------------------
+
+
+@app.command("sanity")
+def sanity(
+    system: Annotated[Path, typer.Option("--system", help="System config YAML.")],
+    items: ItemsOption = ITEMS_DIR,
+) -> None:
+    """Print one answer per category to catch a broken setup before a full run (SPEC 14.3)."""
+    # Model output can hold any character; a legacy Windows code page must not crash the print.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
+    try:
+        config = load_system_config(system)
+        every_item = load_items(items)
+        model = build_model(config, every_item)
+        serving = check_serving(config, model)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"System {config.system_id}: {config.model}")
+    typer.echo(f"  server: {serving.server_version or '-'}")
+    typer.echo(f"  model file sha256: {serving.model_file_sha256 or '-'}")
+    total = failed = warned = 0
+    for result in run_sanity(config, model, every_item):
+        total += 1
+        failed += bool(result.failures)
+        warned += bool(result.warnings)
+        typer.echo(
+            f"\n[{result.category}] {result.item_id} ({result.mode}, "
+            f"{(result.latency_ms or 0) / 1000:.1f} s, {result.tokens_out or 0} tokens)"
+        )
+        typer.echo(f"Q: {result.question}")
+        typer.echo(f"A: {result.answer.strip() or '-'}")
+        for problem in result.failures:
+            typer.echo(f"FAIL: {problem}")
+        for problem in result.warnings:
+            typer.echo(f"WARN: {problem}")
+    typer.echo(f"\nSanity: {total} prompts, {failed} failed, {warned} with warnings")
+    if failed or not total:
+        raise typer.Exit(code=1)
 
 
 # --- runs -----------------------------------------------------------------------------------

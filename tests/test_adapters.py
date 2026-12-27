@@ -100,6 +100,54 @@ def test_ollama_connection_error() -> None:
         model.chat(MESSAGES, **CALL)
 
 
+SHA = "ab" * 32
+
+
+def _ollama_info(modelfile: str, show_status: int = 200) -> Any:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/version":
+            return httpx.Response(200, json={"version": "0.40.22"})
+        assert request.url.path == "/api/show"
+        assert json.loads(request.content) == {"model": "m"}
+        return httpx.Response(show_status, json={"modelfile": modelfile})
+
+    return handler
+
+
+@pytest.mark.parametrize(
+    "blob",
+    [f"/root/.ollama/models/blobs/sha256-{SHA}", f"C:\\Users\\x\\.ollama\\blobs\\sha256-{SHA}"],
+)
+def test_ollama_serving_info(blob: str) -> None:
+    modelfile = f"# Modelfile\n# FROM m\n\nFROM {blob}\nTEMPLATE x\n"
+    model = OllamaModel(
+        "s", "http://ollama:11434", "m", 8192, client=_client(_ollama_info(modelfile))
+    )
+    info = model.serving_info()
+    assert (info.server_version, info.model_file_sha256) == ("ollama 0.40.22", SHA)
+
+
+def test_ollama_serving_info_without_a_model_file_hash() -> None:
+    handler = _ollama_info("FROM some-model:latest\n")
+    model = OllamaModel("s", "http://ollama:11434", "m", 8192, client=_client(handler))
+    assert model.serving_info().model_file_sha256 is None
+
+
+def test_ollama_serving_info_errors_say_what_to_do() -> None:
+    missing = OllamaModel(
+        "s", "http://ollama:11434", "m", 8192, client=_client(_ollama_info("", show_status=404))
+    )
+    with pytest.raises(ModelError, match="ollama pull m"):
+        missing.serving_info()
+
+    def refuse(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("refused", request=request)
+
+    offline = OllamaModel("s", "http://ollama:11434", "m", 8192, client=_client(refuse))
+    with pytest.raises(ModelError, match="cannot reach Ollama"):
+        offline.serving_info()
+
+
 # --- OpenAI-compatible ----------------------------------------------------------------------
 
 

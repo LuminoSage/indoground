@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -35,7 +36,10 @@ def test_benchmark_systems_share_settings() -> None:
         assert config.quantization == "Q8_0"
         assert config.context_tokens == 8192
         assert config.system_role == "merge"  # Gemma 2 chat templates have no system role
-        assert config.model_file_sha256 is None  # filled from the pulled file in phase 4
+        # Empty until the first pull; then it must be the upstream hash noted in the comments.
+        upstream = re.search(r"# .*sha256\s+([0-9a-f]{64})", path.read_text(encoding="utf-8"))
+        assert upstream, f"{path.name} does not note the upstream sha256"
+        assert config.model_file_sha256 in (None, upstream[1])
 
 
 @pytest.mark.parametrize(
@@ -45,6 +49,7 @@ def test_benchmark_systems_share_settings() -> None:
         ({"adapter": "ollama", "model": "m"}, "base_url"),
         ({"adapter": "mock", "model": "m", "temprature": 0.1}, "Extra inputs"),
         ({"adapter": "vertex", "model": "m"}, "adapter"),
+        ({"adapter": "mock", "model": "m", "model_file_sha256": "abc"}, "model_file_sha256"),
     ],
 )
 def test_bad_configs_are_rejected(fields: dict, match: str) -> None:

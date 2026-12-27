@@ -5,16 +5,22 @@ OpenAI-compatible endpoint because it accepts `num_ctx` per request, so the cont
 the same on every host. Request and response fields follow docs/api.md in the ollama/ollama
 repository (checked 2026-12-17): options `num_ctx`, `temperature`, `seed`, `num_predict`;
 response `message.content`, `prompt_eval_count`, `eval_count`, `done_reason`.
+
+`serving_info` reads the server version (`GET /api/version`) and the sha256 of the model file.
+Ollama stores each file under its own sha256, and the `modelfile` field of `POST /api/show` names
+it (`FROM .../blobs/sha256-<hex>`); checked against Ollama 0.40.22, where the name equals the
+file's hash.
 """
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
 import httpx
 
-from indoground.models.base import ChatResult, ModelError, trim_text
+from indoground.models.base import ChatResult, ModelError, ServingInfo, trim_text
 
 RAW_KEYS = (
     "model",
@@ -25,6 +31,8 @@ RAW_KEYS = (
     "prompt_eval_count",
     "eval_count",
 )
+INFO_TIMEOUT_S = 30.0
+_MODEL_FILE = re.compile(r"^FROM\s+.*sha256-([0-9a-f]{64})\s*$", re.MULTILINE)
 
 
 class OllamaModel:
@@ -41,6 +49,33 @@ class OllamaModel:
         self.model = model
         self.context_tokens = context_tokens
         self._client = client or httpx.Client()
+
+    def _info(self, method: str, path: str, **kwargs: Any) -> dict[str, Any]:
+        url = f"{self.base_url}{path}"
+        try:
+            response = self._client.request(method, url, timeout=INFO_TIMEOUT_S, **kwargs)
+        except httpx.HTTPError as exc:
+            raise ModelError(f"cannot reach Ollama at {self.base_url}: {exc}") from exc
+        if response.status_code == 404:
+            raise ModelError(f"Ollama has no model {self.model}; run: ollama pull {self.model}")
+        if response.status_code >= 400:
+            raise ModelError(f"ollama HTTP {response.status_code}: {trim_text(response.text)}")
+        try:
+            data = response.json()
+        except ValueError as exc:
+            raise ModelError(f"ollama {path} did not return JSON") from exc
+        if not isinstance(data, dict):
+            raise ModelError(f"ollama {path} returned an unexpected body")
+        return data
+
+    def serving_info(self) -> ServingInfo:
+        version = self._info("GET", "/api/version").get("version")
+        shown = self._info("POST", "/api/show", json={"model": self.model})
+        model_file = _MODEL_FILE.search(str(shown.get("modelfile") or ""))
+        return ServingInfo(
+            server_version=f"ollama {version}" if version else None,
+            model_file_sha256=model_file[1] if model_file else None,
+        )
 
     def chat(
         self,

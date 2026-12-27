@@ -15,7 +15,17 @@ class ChatResult:
     raw: dict[str, Any] = field(default_factory=dict)  # provider response, trimmed
 
 
+@dataclass(frozen=True)
+class ServingInfo:
+    """What is really being served, as reported by the model server. Recorded in the manifest."""
+
+    server_version: str | None = None
+    model_file_sha256: str | None = None
+
+
 class ChatModel(Protocol):
+    """An adapter may also offer `serving_info() -> ServingInfo`; the runner uses it if present."""
+
     system_id: str
 
     def chat(

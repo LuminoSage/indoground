@@ -11,7 +11,7 @@ import pytest
 
 from indoground.config import SystemConfig
 from indoground.io import read_items
-from indoground.models.base import ChatResult
+from indoground.models.base import ChatResult, ModelError, ServingInfo
 from indoground.models.mock import MockModel
 from indoground.paths import SEED_FILE
 from indoground.runner import RunnerError, RunRequest, run_generation, select_items
@@ -185,3 +185,61 @@ def test_cannot_resume_a_run_of_another_system(tmp_path: Path) -> None:
     other = MOCK.model_copy(update={"system_id": "other"})
     with pytest.raises(RunnerError, match="cannot resume"):
         _run(tmp_path, CountingMock(), run_id="r1", system=other)
+
+
+# --- What is being served -------------------------------------------------------------------
+
+SHA_A, SHA_B = "a" * 64, "b" * 64
+
+
+class ServedModel(CountingMock):
+    """A model whose server can say which file it serves, as Ollama does."""
+
+    def __init__(self, sha256: str | None = SHA_A, error: str | None = None) -> None:
+        super().__init__()
+        self.sha256, self.error = sha256, error
+
+    def serving_info(self) -> ServingInfo:
+        if self.error:
+            raise ModelError(self.error)
+        return ServingInfo("ollama 0.40.22", self.sha256)
+
+
+def _manifest(result: Any) -> RunManifest:
+    return RunManifest.model_validate_json(
+        (result.run_dir / "manifest.json").read_text(encoding="utf-8")
+    )
+
+
+@pytest.mark.parametrize("pinned", [None, SHA_A])
+def test_manifest_records_what_the_server_serves(tmp_path: Path, pinned: str | None) -> None:
+    system = MOCK.model_copy(update={"model_file_sha256": pinned})
+    manifest = _manifest(_run(tmp_path, ServedModel(), system=system, limit=1))
+    assert (manifest.model_sha256, manifest.server_version) == (SHA_A, "ollama 0.40.22")
+
+
+def test_manifest_falls_back_to_the_config_hash(tmp_path: Path) -> None:
+    system = MOCK.model_copy(update={"model_file_sha256": SHA_B})
+    manifest = _manifest(_run(tmp_path, CountingMock(), system=system, limit=1))
+    assert (manifest.model_sha256, manifest.server_version) == (SHA_B, None)
+
+
+def test_wrong_model_file_stops_before_any_call(tmp_path: Path) -> None:
+    system = MOCK.model_copy(update={"model_file_sha256": SHA_B})
+    model = ServedModel()
+    with pytest.raises(RunnerError, match="pins model file sha256"):
+        _run(tmp_path, model, system=system)
+    assert model.calls == 0
+    assert not (tmp_path / "runs").exists()
+
+
+def test_unreachable_server_stops_before_any_call(tmp_path: Path) -> None:
+    with pytest.raises(RunnerError, match="cannot reach"):
+        _run(tmp_path, ServedModel(error="cannot reach Ollama at http://x"))
+    assert not (tmp_path / "runs").exists()
+
+
+def test_cannot_resume_with_another_model_file(tmp_path: Path) -> None:
+    _run(tmp_path, ServedModel(SHA_A), run_id="r1", limit=1)
+    with pytest.raises(RunnerError, match="Start a new run"):
+        _run(tmp_path, ServedModel(SHA_B), run_id="r1")

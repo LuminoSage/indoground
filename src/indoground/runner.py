@@ -27,7 +27,7 @@ from pathlib import Path
 from indoground.config import GENERATION, GenerationSettings, SystemConfig
 from indoground.io import read_items, sha256_file
 from indoground.itemstore import load_all
-from indoground.models.base import ChatModel
+from indoground.models.base import ChatModel, ModelError, ServingInfo
 from indoground.paths import REPO_ROOT
 from indoground.prompting import PROMPT_MODES, build_messages, prompt_hash
 from indoground.runstore import (
@@ -196,6 +196,24 @@ def _call_with_retries(
     return f"failed after {request.retries + 1} attempts: {last_error}", {}
 
 
+def check_serving(system: SystemConfig, model: ChatModel) -> ServingInfo:
+    """Ask the server what it serves, and refuse to run if it is not the pinned model file."""
+    lookup = getattr(model, "serving_info", None)
+    if lookup is None:
+        return ServingInfo(model_file_sha256=system.model_file_sha256)
+    try:
+        info: ServingInfo = lookup()
+    except ModelError as exc:
+        raise RunnerError(str(exc)) from exc
+    pinned, served = system.model_file_sha256, info.model_file_sha256
+    if pinned and served and pinned != served:
+        raise RunnerError(
+            f"{system.system_id}: the config pins model file sha256 {pinned}, "
+            f"but the server has {served}"
+        )
+    return ServingInfo(info.server_version, served or pinned)
+
+
 def run_generation(
     request: RunRequest,
     model: ChatModel,
@@ -212,6 +230,7 @@ def run_generation(
         raise RunnerError("concurrency must be at least 1")
 
     system = request.system
+    serving = check_serving(system, model)
     every_item = items if items is not None else load_items(request.items_path)
     selected = select_items(every_item, request.mode, request.category, request.limit)
 
@@ -236,6 +255,16 @@ def run_generation(
             f"run {run_id} is {previous.system['system_id']} / {previous.mode}; "
             f"cannot resume it as {system.system_id} / {request.mode}"
         )
+    if (
+        previous is not None
+        and previous.model_sha256
+        and serving.model_file_sha256
+        and previous.model_sha256 != serving.model_file_sha256
+    ):
+        raise RunnerError(
+            f"run {run_id} used model file sha256 {previous.model_sha256}; the server now has "
+            f"{serving.model_file_sha256}. Start a new run instead of resuming."
+        )
 
     commit, dirty = git_state()
     settings = request.settings.as_dict(system.context_tokens)
@@ -247,8 +276,9 @@ def run_generation(
         git_commit=commit,
         git_dirty=dirty,
         model_file=system.model,
-        model_sha256=system.model_file_sha256,
+        model_sha256=serving.model_file_sha256,
         quantization=system.quantization,
+        server_version=serving.server_version,
         temperature=request.settings.temperature,
         seed=request.settings.seed,
         max_tokens=request.settings.max_tokens,
