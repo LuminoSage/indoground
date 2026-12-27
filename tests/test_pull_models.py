@@ -15,6 +15,8 @@ from indoground.paths import REPO_ROOT
 SCRIPT = REPO_ROOT / "scripts" / "pull_models.sh"
 CONTENT = b"pretend model weights"
 DIGEST = hashlib.sha256(CONTENT).hexdigest()
+LICENSE = b"pretend licence"
+LICENSE_DIGEST = hashlib.sha256(LICENSE).hexdigest()
 
 
 def _find_bash() -> str | None:
@@ -49,12 +51,46 @@ def fake(tmp_path: Path) -> Path:
     return tmp_path
 
 
+@pytest.fixture
+def fake_hub(fake: Path) -> Path:
+    """`fake`, but pulls fail like Ollama's bug 20912 until the licence file is in its store."""
+    folder = fake.as_posix()
+    script = (fake / "ollama").read_text(encoding="utf-8")
+    (fake / "ollama").write_text(
+        f'{script}if [ "$1" = pull ] && [ ! -e "{folder}/blobs/sha256-{LICENSE_DIGEST}" ]; then\n'
+        '  echo "Error: http: no Location header in response" >&2; exit 1\n'
+        "fi\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    (fake / "licence").write_bytes(LICENSE)
+    (fake / "curl").write_text(
+        "#!/usr/bin/env bash\n"
+        f'echo "curl ${{@: -1}}" >> "{folder}/calls"\n'
+        'case "${@: -1}" in\n'
+        f'  */manifests/*) echo \'{{"layers":[{{"digest":"sha256:{DIGEST}"}},'
+        f'{{"digest":"sha256:{LICENSE_DIGEST}"}}]}}\' ;;\n'
+        '  *) while [ "$1" != -o ]; do shift; done; '
+        f'cp "{folder}/licence" "$2" ;;\n'
+        "esac\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    (fake / "curl").chmod(0o755)
+    return fake
+
+
 def _run(fake: Path, config_text: str, *options: str) -> subprocess.CompletedProcess[str]:
     config = fake / "system.yaml"
     config.write_text(config_text, encoding="utf-8", newline="\n")
     return subprocess.run(
         [str(BASH), SCRIPT.as_posix(), *options, config.as_posix()],
-        env=os.environ | {"OLLAMA": (fake / "ollama").as_posix()},
+        env=os.environ
+        | {
+            "OLLAMA": (fake / "ollama").as_posix(),
+            "OLLAMA_MODELS": fake.as_posix(),
+            "CURL": (fake / "curl").as_posix(),  # exists only with fake_hub
+        },
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -96,3 +132,32 @@ def test_detects_a_damaged_file_unless_told_not_to(fake: Path) -> None:
 def test_failures_stop_the_script(fake: Path, config: str, message: str) -> None:
     done = _run(fake, config)
     assert done.returncode == 1 and message in done.stderr
+
+
+def test_fetches_a_small_file_that_ollama_cannot(fake_hub: Path) -> None:
+    done = _run(fake_hub, f"model: hf.co/a/b-GGUF:Q8_0\nmodel_file_sha256: {DIGEST}\n")
+    assert done.returncode == 0, done.stderr
+    assert f"fetched {LICENSE_DIGEST[:12]} directly" in done.stdout
+    assert f"  model_file_sha256: {DIGEST}\n" in done.stdout
+    assert (fake_hub / "blobs" / f"sha256-{LICENSE_DIGEST}").read_bytes() == LICENSE
+    hub = "curl https://huggingface.co/v2/a/b-GGUF"
+    assert (fake_hub / "calls").read_text(encoding="utf-8").splitlines() == [
+        "pull hf.co/a/b-GGUF:Q8_0",
+        f"{hub}/manifests/Q8_0",
+        f"{hub}/blobs/sha256:{LICENSE_DIGEST}",  # the model file is there already
+        "pull hf.co/a/b-GGUF:Q8_0",
+        "show --modelfile hf.co/a/b-GGUF:Q8_0",
+    ]
+
+
+def test_never_stores_a_small_file_with_another_hash(fake_hub: Path) -> None:
+    (fake_hub / "licence").write_bytes(b"something else")
+    done = _run(fake_hub, "model: hf.co/a/b-GGUF:Q8_0\n")
+    assert done.returncode == 1 and "damaged download" in done.stderr
+    assert not (fake_hub / "blobs" / f"sha256-{LICENSE_DIGEST}").exists()
+
+
+def test_does_not_fetch_files_for_models_outside_hugging_face(fake_hub: Path) -> None:
+    done = _run(fake_hub, "model: gemma2:9b\n")
+    assert done.returncode == 1 and "no Location header" in done.stderr
+    assert "curl" not in (fake_hub / "calls").read_text(encoding="utf-8")

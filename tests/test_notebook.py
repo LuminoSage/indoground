@@ -69,6 +69,16 @@ def test_parameters_name_real_configs_and_a_short_trial() -> None:
         assert re.fullmatch(r"\d+\.\d+\.\d+", parameters[name])
 
 
+def test_code_cell_updates_an_existing_clone_to_the_newest_commit(tmp_path: Path) -> None:
+    kaggle = FakeKaggle(tmp_path)
+    kaggle.repo.mkdir()
+    kaggle.run("repo")
+    assert not any("git clone" in c for c in kaggle.commands)
+    update = next(c for c in kaggle.commands if "git fetch" in c)
+    # Checking out plain `main` first would keep the commit of the first clone.
+    assert update.index("--detach origin/main") < update.index("git checkout -q main")
+
+
 def test_no_keys_or_tokens() -> None:
     assert not re.search(r"hf_[A-Za-z0-9]{8}|sk-[a-z]{3}|api[_-]?key|get_secret", ALL_TEXT, re.I)
 

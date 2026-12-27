@@ -6,10 +6,11 @@
 # Without arguments it pulls the three benchmark systems. Ollama names each file after its
 # sha256; the script hashes the file and checks that name (about a minute per 9B model), unless
 # --no-verify is given. Copy the printed `model_file_sha256:` line into the config.
-# Set OLLAMA to use another ollama program.
+# Set OLLAMA or CURL to use another ollama or curl program.
 set -euo pipefail
 
 OLLAMA=${OLLAMA:-ollama}
+CURL=${CURL:-curl}
 verify=1
 configs=()
 for arg in "$@"; do
@@ -27,7 +28,39 @@ if [ ${#configs[@]} -eq 0 ]; then
 fi
 
 log=$(mktemp)
-trap 'rm -f "$log"' EXIT
+part=$(mktemp)
+trap 'rm -f "$log" "$part"' EXIT
+
+# Ollama stops with "no Location header in response" on small files that Hugging Face serves
+# without a redirect to its download servers, such as the LICENSE of SEA-LION. Known bug, seen in
+# 0.40.22 to 0.40.26: https://github.com/ollama/ollama/issues/20912
+# A pull skips files that are already in Ollama's store, so put the missing small ones there.
+# Ollama does not hash the files it skips, so each one is checked here.
+fetch_small_files() {
+  local name=${1#hf.co/}
+  local url="https://huggingface.co/v2/${name%:*}"
+  local store="${OLLAMA_MODELS:-$HOME/.ollama/models}/blobs"
+  local digests digest file actual
+  digests=$("$CURL" -fsSL "$url/manifests/${name##*:}" |
+    grep -Eo 'sha256:[0-9a-f]{64}' | sort -u) || return 1
+  for digest in $digests; do
+    file="$store/${digest/:/-}"
+    if [ -e "$file" ]; then continue; fi
+    # A file over 1 MB is left to Ollama; the next pull reports it if that fails too.
+    "$CURL" -fsSL --max-filesize 1000000 -o "$part" "$url/blobs/$digest" || continue
+    actual=$(sha256sum <"$part" | cut -d' ' -f1)
+    if [ "sha256:$actual" != "$digest" ]; then
+      echo "damaged download: expected $digest, got sha256:$actual" >&2
+      return 1
+    fi
+    install -m 644 "$part" "$file" || return 1
+    echo "  fetched ${digest:7:12} directly"
+  done
+}
+
+pull() {
+  "$OLLAMA" pull "$1" >"$log" 2>&1
+}
 
 for config in "${configs[@]}"; do
   model=$(sed -n 's/^model:[[:space:]]*\([^[:space:]#]*\).*/\1/p' "$config")
@@ -37,10 +70,13 @@ for config in "${configs[@]}"; do
   fi
   echo "$config"
   echo "  pulling $model"
-  if ! "$OLLAMA" pull "$model" >"$log" 2>&1; then
-    echo "ollama pull $model failed:" >&2
-    tail -n 5 "$log" >&2
-    exit 1
+  if ! pull "$model"; then
+    if [[ $model != hf.co/* ]] || ! grep -q "no Location header" "$log" ||
+      ! fetch_small_files "$model" || ! pull "$model"; then
+      echo "ollama pull $model failed:" >&2
+      tail -n 5 "$log" >&2
+      exit 1
+    fi
   fi
 
   modelfile=$("$OLLAMA" show --modelfile "$model" | tr -d '\r')

@@ -421,7 +421,8 @@ Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval
 pinned Ollama and uv versions); check the GPU (`nvidia-smi`); clone the repo and `uv sync`; install `zstd`, which
 the Ollama installer needs, then Ollama with `curl -fsSL https://ollama.com/install.sh | sh`; start `ollama serve`
 in the background. Then for each system, one at a time to save disk: `scripts/pull_models.sh` pulls the pinned
-model and checks its sha256; `indoground sanity` prints one answer per category; `indoground gen` per mode, with
+model and checks its sha256 (and fetches a small file, such as SEA-LION's `LICENSE`, itself when Ollama cannot:
+Ollama issue 20912); `indoground sanity` prints one answer per category; `indoground gen` per mode, with
 one resume pass if items failed; `indoground runs pack` into `/kaggle/working`; `ollama rm`. The last cell lists
 the runs and each `model_file_sha256`. Any failed step stops the notebook. Uploading to the dataset with the Kaggle
 secret `HF_TOKEN` is left to the publish step (14.1). Internet must be on in notebook settings (requires a
