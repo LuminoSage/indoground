@@ -68,13 +68,26 @@ def test_mock_expected_covers_every_ready_item() -> None:
 
 
 def test_mock_scores_use_regex_only(mock_runs: dict[str, Path]) -> None:
-    # Only sumber items need the judge and the URL cache, and both are missing here.
-    waiting = {"sumber": ["facts_supported", "no_fabricated_url"]}
+    # The judge and the URL cache are both missing here. Every sumber item needs both. A terkini
+    # item needs the cache when the mock declines and names an official website, and the judge when
+    # the mock states a figure and there is no number block to compare it with.
+    from indoground.models.mock import answers_correctly
+    from indoground.paths import ITEMS_DIR
+    from indoground.runner import load_items
+
+    waiting = {}
+    for item in load_items(ITEMS_DIR):
+        if item.category == "sumber":
+            waiting[item.id] = ["facts_supported", "no_fabricated_url"]
+        elif item.category == "terkini" and answers_correctly(item.id):
+            waiting[item.id] = ["no_fabricated_url"]
+        elif item.category == "terkini" and item.gold.number is None:
+            waiting[item.id] = ["abstain_ok"]
     for run_dir in mock_runs.values():
         for item_score in read_scores(run_dir / SCORES_FILE):
             assert item_score.extraction == "regex"
             unsettled = [reason.split(":")[0] for reason in item_score.incomplete]
-            assert unsettled == waiting.get(item_score.category, []), item_score.item_id
+            assert unsettled == waiting.get(item_score.item_id, []), item_score.item_id
 
 
 def test_report_writes_a_table_per_category(mock_runs: dict[str, Path], tmp_path: Path) -> None:

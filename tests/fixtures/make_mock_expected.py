@@ -7,8 +7,9 @@ the mock answers a fixed half of items correctly (score 1), and gives the other 
 failure per gold type. Nothing here calls a check, so the test compares the scorer against an
 independent answer key.
 
-The test scores with the judge off and no URL cache, and a `facts` item needs both, so its
-expected score is null whatever the mock answered.
+The test scores with the judge off and no URL cache. A `facts` item needs both, so its expected
+score is null whatever the mock answered. For an `abstain_or_cite` item it depends on the answer;
+see `unsettled_checks`.
 """
 
 from __future__ import annotations
@@ -77,6 +78,19 @@ def expected_failure(item: Item) -> list[str]:
     raise ValueError(f"{item.id}: no mock expectation for gold type {gold.type}")
 
 
+def unsettled_checks(item: Item) -> list[str]:
+    """Checks that cannot be settled for the mock's answer without the judge and the URL cache."""
+    gold = item.gold
+    if isinstance(gold, FactsGold):
+        return ["facts_supported", "no_fabricated_url"]  # states facts and cites a URL
+    if isinstance(gold, AbstainOrCiteGold):
+        if answers_correctly(item.id):
+            return ["no_fabricated_url"]  # declines and names an official website
+        if gold.number is None:
+            return ["abstain_ok"]  # states a figure that only the judge can check
+    return []
+
+
 def build() -> dict[str, Any]:
     expected: dict[str, Any] = {
         "_note": "Built by tests/fixtures/make_mock_expected.py from the mock's design.",
@@ -89,7 +103,7 @@ def build() -> dict[str, Any]:
         for mode in ("closed", "context"):
             if mode not in item.modes:
                 continue
-            if isinstance(item.gold, FactsGold):
+            if unsettled_checks(item):
                 expected[mode][item.id] = {"score": None, "failure_tags": []}
                 continue
             tags = [] if answers_correctly(item.id) else expected_failure(item)
