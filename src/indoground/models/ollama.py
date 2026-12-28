@@ -10,10 +10,17 @@ response `message.content`, `prompt_eval_count`, `eval_count`, `done_reason`.
 Ollama stores each file under its own sha256, and the `modelfile` field of `POST /api/show` names
 it (`FROM .../blobs/sha256-<hex>`); checked against Ollama 0.40.22, where the name equals the
 file's hash.
+
+A model can get stuck on one word. Ollama then stops the answer after 100 repeats and, with
+`stream: false`, returns HTTP 500 without the text ("token repeat limit reached", seen with 0.40.22
+and in its llm/llama_server.go). With `stream: true` it sends the text as it is written, and the
+error at the end. A stuck answer is what the model really says, so the request is sent once more as
+a stream and the text up to the stop is kept, with `done_reason` set to `repeat_limit`.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from typing import Any
@@ -32,6 +39,8 @@ RAW_KEYS = (
     "eval_count",
 )
 INFO_TIMEOUT_S = 30.0
+REPEAT_LIMIT_ERROR = "token repeat limit reached"
+REPEAT_LIMIT = "repeat_limit"
 _MODEL_FILE = re.compile(r"^FROM\s+.*sha256-([0-9a-f]{64})\s*$", re.MULTILINE)
 
 
@@ -104,6 +113,8 @@ class OllamaModel:
             raise ModelError(f"ollama request failed: {exc}") from exc
         latency_ms = round((time.perf_counter() - started) * 1000)
         if response.status_code >= 400:
+            if REPEAT_LIMIT_ERROR in response.text:
+                return self._stream_until_stopped(payload, timeout_s)
             raise ModelError(f"ollama HTTP {response.status_code}: {trim_text(response.text)}")
         try:
             data = response.json()
@@ -118,4 +129,44 @@ class OllamaModel:
             tokens_out=data.get("eval_count"),
             latency_ms=latency_ms,
             raw={key: data.get(key) for key in RAW_KEYS if key in data},
+        )
+
+    def _stream_until_stopped(self, payload: dict[str, Any], timeout_s: float) -> ChatResult:
+        """The same request as a stream, to keep the text Ollama drops at its repeat limit."""
+        parts: list[str] = []
+        last: dict[str, Any] = {}
+        started = time.perf_counter()
+        try:
+            with self._client.stream(
+                "POST",
+                f"{self.base_url}/api/chat",
+                json=payload | {"stream": True},
+                timeout=timeout_s,
+            ) as response:
+                for line in response.iter_lines():
+                    if not line.strip():
+                        continue
+                    last = json.loads(line)
+                    if "error" in last:
+                        break
+                    parts.append(last["message"]["content"])
+        except httpx.HTTPError as exc:
+            raise ModelError(f"ollama request failed: {exc}") from exc
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ModelError("ollama streamed an unexpected body") from exc
+        latency_ms = round((time.perf_counter() - started) * 1000)
+
+        error = last.get("error")
+        if error is not None:
+            if REPEAT_LIMIT_ERROR not in str(error):
+                raise ModelError(f"ollama stream: {trim_text(str(error))}")
+            last = {"model": self.model, "done_reason": REPEAT_LIMIT}
+        elif not last.get("done"):
+            raise ModelError("ollama stream ended before the answer was finished")
+        return ChatResult(
+            text="".join(parts),
+            tokens_in=last.get("prompt_eval_count"),
+            tokens_out=last.get("eval_count"),
+            latency_ms=latency_ms,
+            raw={key: last.get(key) for key in RAW_KEYS if key in last},
         )

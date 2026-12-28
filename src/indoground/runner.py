@@ -190,6 +190,7 @@ def _call_with_retries(
             "latency_ms": result.latency_ms,
             "tokens_in": result.tokens_in,
             "tokens_out": result.tokens_out,
+            "finish_reason": result.raw.get("done_reason") or result.raw.get("finish_reason"),
             "trace": None,
         }
         return None, fields

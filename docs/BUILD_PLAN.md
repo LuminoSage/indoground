@@ -150,6 +150,7 @@ Read first: SPEC sections 6 and 14.3.
 
 Build:
 - `notebooks/kaggle_generate.ipynb` per SPEC 14.3, parameterized by a list of system configs and modes.
+- `notebooks/kaggle_score.ipynb` per SPEC 14.3: scores the runs with Kaggle's free AI quota.
 - `scripts/pull_models.sh`: pulls each pinned model with Ollama and prints its sha256 for the config.
 - Five sanity prompts (one per category) printed after each model loads, so a broken chat template is
   caught before the full run.
@@ -157,7 +158,8 @@ Build:
 By hand:
 - In Kaggle: verify your phone number, create a notebook from the file, turn on Internet and a GPU (T4 x2 or P100).
 - Run the three systems in `closed` mode on all ready items, plus `context` mode on `periode`.
-- Download the packed runs, unpack locally, run `score`, `urls check` and `report`.
+- Score them with `kaggle_score.ipynb`, download its zip and unzip it in the repo folder. With an API key,
+  the packed runs can be scored locally instead: `urls check`, `score` and `report`.
 - Copy the runs to `results/v0.1-baseline/` and fill in each `model_file_sha256`.
 
 Acceptance checks:

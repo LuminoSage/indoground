@@ -100,6 +100,63 @@ def test_ollama_connection_error() -> None:
         model.chat(MESSAGES, **CALL)
 
 
+# Ollama 0.40.22's reply when a model is stuck on one word.
+STUCK = {"error": "prediction aborted, token repeat limit reached"}
+
+
+def _stuck_ollama(*lines: dict, status: int = 200) -> tuple[OllamaModel, list[dict]]:
+    """HTTP 500 without streaming; the given lines with it."""
+    bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        if not bodies[-1]["stream"]:
+            return httpx.Response(500, json=STUCK)
+        return httpx.Response(status, text="".join(json.dumps(line) + "\n" for line in lines))
+
+    return OllamaModel("sys", "http://ollama:11434", "m", 8192, client=_client(handler)), bodies
+
+
+def _part(text: str, **fields: Any) -> dict:
+    return {"model": "m", "message": {"role": "assistant", "content": text}, "done": False} | fields
+
+
+def test_ollama_keeps_the_text_of_a_stuck_answer() -> None:
+    model, bodies = _stuck_ollama(_part("Menurut BPS"), _part(" ya"), _part(" ya"), STUCK)
+    result = model.chat(MESSAGES, **CALL)
+    assert result.text == "Menurut BPS ya ya"
+    assert result.raw["done_reason"] == "repeat_limit"
+    assert (result.tokens_in, result.tokens_out) == (None, None)  # Ollama does not say
+    assert [b["stream"] for b in bodies] == [False, True]
+    assert bodies[0] | {"stream": True} == bodies[1]  # otherwise the same request
+
+
+def test_ollama_stuck_before_any_text_gives_an_empty_answer() -> None:
+    model, _ = _stuck_ollama(STUCK, status=500)
+    assert model.chat(MESSAGES, **CALL).text == ""
+
+
+def test_ollama_second_try_that_finishes_is_a_normal_answer() -> None:
+    end = _part("", done=True, done_reason="stop", prompt_eval_count=9, eval_count=2)
+    model, _ = _stuck_ollama(_part("Halo."), end)
+    result = model.chat(MESSAGES, **CALL)
+    assert (result.text, result.raw["done_reason"], result.tokens_out) == ("Halo.", "stop", 2)
+
+
+@pytest.mark.parametrize(
+    ("lines", "match"),
+    [
+        ([_part("Halo"), {"error": "model crashed"}], "ollama stream: model crashed"),
+        ([_part("Halo")], "ended before the answer was finished"),
+        ([{"unexpected": True}], "unexpected body"),
+    ],
+)
+def test_ollama_other_stream_failures_stay_errors(lines: list[dict], match: str) -> None:
+    model, _ = _stuck_ollama(*lines)
+    with pytest.raises(ModelError, match=match):
+        model.chat(MESSAGES, **CALL)
+
+
 SHA = "ab" * 32
 
 

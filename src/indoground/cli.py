@@ -11,6 +11,7 @@ import sys
 import zipfile
 from collections import Counter
 from collections.abc import Callable
+from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
 
@@ -39,6 +40,7 @@ from indoground.judge import JUDGE_EFFORT, JUDGE_MODEL, JUDGE_SCHEMA, Judge
 from indoground.llmcache import JsonlCache
 from indoground.models import build_model
 from indoground.models.anthropic import AnthropicModel, SpendGuard, SpendLimitReached
+from indoground.models.kaggle import KaggleModel, missing_variables
 from indoground.paths import (
     ALLOWLIST_FILE,
     ENV_FILE,
@@ -340,6 +342,13 @@ def runs_unpack(
 RunsDirOption = Annotated[Path, typer.Option("--runs-dir", help="Where runs live.")]
 
 
+class Provider(StrEnum):
+    """Where the extractor and the judge are called. The models are the same."""
+
+    anthropic = "anthropic"
+    kaggle = "kaggle"
+
+
 def _resolve_run(runs_dir: Path, reference: str) -> tuple[Path, str]:
     """Accept `latest`, a run id, or a path to a run folder (`runs/<id>`)."""
     as_path = Path(reference)
@@ -365,6 +374,14 @@ def score(
     judge_model: Annotated[
         str, typer.Option("--judge-model", help="Model for the facts judge.")
     ] = JUDGE_MODEL,
+    provider: Annotated[
+        Provider,
+        typer.Option(
+            "--provider",
+            help="anthropic: API key or sign-in. kaggle: free quota, only in a Kaggle "
+            "benchmark task notebook.",
+        ),
+    ] = Provider.anthropic,
     max_calls: Annotated[
         int, typer.Option("--max-calls", min=0, help="Stop after this many LLM calls.")
     ] = DEFAULT_MAX_CALLS,
@@ -390,16 +407,30 @@ def score(
     guard = SpendGuard(max_calls=max_calls, max_input_tokens=max_input_tokens)
     extractor_llm = judge_llm = None
     if not no_llm:
-        extractor_llm = AnthropicModel(
-            "extractor",
-            extractor_model,
-            guard=guard,
-            effort=EXTRACTOR_EFFORT,
-            output_schema=EXTRACTION_SCHEMA,
-        )
-        judge_llm = AnthropicModel(
-            "judge", judge_model, guard=guard, effort=JUDGE_EFFORT, output_schema=JUDGE_SCHEMA
-        )
+        model_class = AnthropicModel
+        if provider is Provider.kaggle:
+            model_class = KaggleModel
+            if missing := missing_variables():
+                typer.echo(
+                    f"error: {' and '.join(missing)} not set. --provider kaggle works only in a "
+                    "notebook made at kaggle.com/benchmarks/tasks/new",
+                    err=True,
+                )
+                raise typer.Exit(code=1)
+        try:
+            extractor_llm = model_class(
+                "extractor",
+                extractor_model,
+                guard=guard,
+                effort=EXTRACTOR_EFFORT,
+                output_schema=EXTRACTION_SCHEMA,
+            )
+            judge_llm = model_class(
+                "judge", judge_model, guard=guard, effort=JUDGE_EFFORT, output_schema=JUDGE_SCHEMA
+            )
+        except ValueError as exc:
+            typer.echo(f"error: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
     extractor = Extractor(
         extractor_llm,
         publishers=allowed.publisher_map(),
@@ -436,6 +467,9 @@ def score(
         f"judge {judge.calls} calls, {judge.cache_hits} cached"
         + (" (off: --no-llm)" if no_llm else "")
     )
+    if isinstance(extractor_llm, KaggleModel) and isinstance(judge_llm, KaggleModel):
+        spent = extractor_llm.cost_usd + judge_llm.cost_usd
+        typer.echo(f"Kaggle AI quota used: ${spent:.4f}")
     typer.echo(f"Output: {runs_dir / run_id / SCORES_FILE}")
 
 

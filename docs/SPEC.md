@@ -84,7 +84,8 @@ All models are pydantic v2, defined in `src/indoground/schema.py`.
 ### 3.4 Generation, CheckResult, ItemScore, RunManifest
 
 - `Generation`: `run_id`, `system_id`, `mode`, `item_id`, `prompt_hash`, `messages`, `output_text`,
-  `trace` (layer mode only), `latency_ms`, `tokens_in`, `tokens_out`, `error`, `created_at`.
+  `trace` (layer mode only), `latency_ms`, `tokens_in`, `tokens_out`, `finish_reason` (`stop`, `length`,
+  or `repeat_limit` for a model stuck on one word), `error`, `created_at`.
 - `Extraction`: see section 9. Also carries `evidence`: the URL statuses, judge verdicts and
   allowlist the scorer looked up before running checks, so checks never do I/O.
 - `CheckResult`: `name`, `status` (`pass`, `fail`, `na`, `unknown`), `detail` (dict),
@@ -199,10 +200,14 @@ Implementations:
 - `MockModel`: deterministic answers keyed by item id or regex, including deliberate failures (UTC time,
   9M instead of Q3, raw LaTeX, invented URL). Used by tests and the smoke run.
 - `OllamaModel`: native `POST /api/chat` with `options = {num_ctx, temperature, seed, num_predict}` and
-  `stream: false`. Native API because it accepts `num_ctx` per request.
+  `stream: false`. Native API because it accepts `num_ctx` per request. When a model is stuck on one word,
+  Ollama stops it after 100 repeats and drops the text; the adapter then sends the request once more as a
+  stream and keeps the text up to the stop. That text is the model's answer, so it is scored like any other.
 - `OpenAICompatModel`: `POST /v1/chat/completions` for llama-server, vLLM, NVIDIA NIM or any compatible host.
 - `AnthropicModel`: for the extractor and judge only (section 9). Retries with backoff, and a spend guard
   (`--max-calls`, `--max-input-tokens`) that stops the run when reached.
+- `KaggleModel`: the same two models through the model proxy of a Kaggle benchmark task notebook, paid from
+  the account's free AI quota. Same prompts, effort levels and JSON schemas.
 
 System config (`configs/systems/<id>.yaml`):
 
@@ -311,6 +316,9 @@ Order of preference: regex and parsers, then the LLM extractor, then the LLM jud
   `data/cache/extract.jsonl` and `data/cache/judge.jsonl`. `score --no-llm` turns both off (CI and
   tests); `--max-calls` and `--max-input-tokens` (defaults 1,000 and 2,000,000 per run) stop a run
   before it overspends.
+- `score --provider anthropic` (default) calls the Anthropic API; `--provider kaggle` calls the same pinned
+  models from a Kaggle benchmark task notebook (14.3). The provider is not part of the cache key, so verdicts
+  made on Kaggle are reused when scoring again on the laptop, without credentials.
 - Validation: Krish labels 50 outputs (10 per category, stratified across systems). Report Cohen's kappa between
   automated verdicts and his labels, plus a confusion matrix. Target kappa at least 0.8. If lower, fix rules or
   prompts and rescore; never regenerate model outputs for this.
@@ -433,11 +441,18 @@ needed) through the real prompt builder and settings. It fails on an empty answe
 text, and warns when an answer hits the token limit, repeats the system prompt or has no common Indonesian words.
 Nothing is scored or saved.
 
+`notebooks/kaggle_score.ipynb` scores those runs without a paid API key. It must be imported into a notebook made
+at `kaggle.com/benchmarks/tasks/new`, the only kind with access to the model proxy, with the generation notebook
+added as input. Cells: clone the repo and `uv sync`; collect the runs; per run `urls check` and
+`score --provider kaggle`, with one more pass if items are incomplete; `report`; and one zip with the scored
+runs, the verdict caches and the report.
+
 ### 14.4 Secrets
 
 `ANTHROPIC_API_KEY`, `HF_TOKEN`, `BPS_API_KEY`. Local `.env` (gitignored, with `.env.example` committed),
 Kaggle Secrets, GitHub Actions secrets. Never print them in logs. On a laptop, an `ant auth login`
-profile can stand in for `ANTHROPIC_API_KEY`: the SDK finds either without code changes.
+profile can stand in for `ANTHROPIC_API_KEY`: the SDK finds either without code changes. Kaggle sets
+`MODEL_PROXY_URL` and `MODEL_PROXY_API_KEY` itself in benchmark task notebooks.
 
 ## 15. Repository layout
 
@@ -453,13 +468,13 @@ indoground/
   data/cache/            (url status, extractor and judge caches; gitignored)
   data/corpus/           (raw, chunks, index; gitignored)
   docs/SPEC.md  BUILD_PLAN.md  DATA_GUIDE.md  DATASET_CARD.md  RESULTS.md
-  notebooks/kaggle_generate.ipynb
+  notebooks/kaggle_generate.ipynb  kaggle_score.ipynb
   scripts/pull_models.sh
   src/indoground/
     cli.py  schema.py  io.py  sanity.py  parse_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
     report.py  urls.py
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
-    models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py)
+    models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
     prompts/    (closed.txt, context.txt, layer.txt, extractor.txt, judge.txt)
     runner.py
     checks/     (registry.py, time.py, numbers.py, math.py, format.py, citations.py, facts.py, abstain.py)

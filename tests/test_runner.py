@@ -243,3 +243,15 @@ def test_cannot_resume_with_another_model_file(tmp_path: Path) -> None:
     _run(tmp_path, ServedModel(SHA_A), run_id="r1", limit=1)
     with pytest.raises(RunnerError, match="Start a new run"):
         _run(tmp_path, ServedModel(SHA_B), run_id="r1")
+
+
+@pytest.mark.parametrize("key", ["done_reason", "finish_reason"])
+def test_why_an_answer_ended_is_recorded(tmp_path: Path, key: str) -> None:
+    class Stuck(MockModel):
+        def chat(self, messages: list[dict], **kwargs: Any) -> ChatResult:
+            return ChatResult("ya ya", None, None, 1, raw={key: "repeat_limit"})
+
+    result = _run(tmp_path, Stuck("mock", SEEDS))
+    generations = read_generations(result.run_dir / "generations.jsonl")
+    assert result.counts.errors == 0  # a stuck answer is an answer, and is scored
+    assert {g.finish_reason for g in generations} == {"repeat_limit"}

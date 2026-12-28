@@ -266,6 +266,9 @@ class Generation(_Model):
     latency_ms: int | None = None
     tokens_in: int | None = None
     tokens_out: int | None = None
+    # Why the answer ended, in the server's words: "stop", "length" (token limit), or
+    # "repeat_limit" (Ollama stopped a model stuck on one word).
+    finish_reason: str | None = None
     error: str | None = None
     created_at: dt.datetime
 
