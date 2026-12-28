@@ -475,6 +475,7 @@ runs, the verdict caches and the report.
 `notebooks/kaggle_index.ipynb` makes the vectors for search by meaning. Its input is a private Kaggle dataset with
 `data/corpus/chunks.jsonl`. Cells: the same setup as the generation notebook; copy the passages; pull `bge-m3`;
 `corpus embed`; `corpus eval`; and one zip with the vectors and the retrieval report, without any passage text.
+It also runs with Accelerator: None, in about half an hour for 392 passages, when GPU sessions are queued.
 
 ### 14.4 Secrets
 
