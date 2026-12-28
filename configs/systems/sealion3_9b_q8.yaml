@@ -7,7 +7,7 @@ base_url: http://localhost:11434
 #   LFS sha256   b6ecc8228571ea1794d699e4546fa90e6dd7bf855066f7ae70769048561d2361
 # Ollama stores the pulled file under its sha256, so model_file_sha256 should match this value.
 model: hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q8_0
-model_file_sha256: null   # filled by scripts/pull_models.sh on first pull
+model_file_sha256: b6ecc8228571ea1794d699e4546fa90e6dd7bf855066f7ae70769048561d2361  # same file as in the baseline runs
 quantization: Q8_0
 system_role: merge        # Gemma 2 based; the chat template has no system role
 context_tokens: 8192

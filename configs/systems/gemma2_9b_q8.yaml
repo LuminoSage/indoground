@@ -7,7 +7,7 @@ base_url: http://localhost:11434
 # Model layer in the registry manifest, checked on 2026-12-27 (9.83 GB):
 #   layer sha256 a0056c2124d63cfdeb53e2e72707b25726bb600dfbddbd1dcd099e755a6b25dc
 model: gemma2:9b-instruct-q8_0
-model_file_sha256: null   # filled by scripts/pull_models.sh on first pull
+model_file_sha256: a0056c2124d63cfdeb53e2e72707b25726bb600dfbddbd1dcd099e755a6b25dc  # same file as in the baseline runs
 quantization: Q8_0
 system_role: merge        # Gemma 2 chat template has no system role
 context_tokens: 8192

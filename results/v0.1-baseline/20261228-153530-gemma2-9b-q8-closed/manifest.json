@@ -1,0 +1,51 @@
+{
+  "run_id": "20261228-153530-gemma2-9b-q8-closed",
+  "system": {
+    "system_id": "gemma2-9b-q8",
+    "adapter": "ollama",
+    "base_url": "http://localhost:11434",
+    "model": "gemma2:9b-instruct-q8_0",
+    "model_file_sha256": null,
+    "quantization": "Q8_0",
+    "system_role": "merge",
+    "context_tokens": 8192,
+    "timeout_s": 600.0,
+    "api_key_env": null,
+    "upstream": "https://huggingface.co/google/gemma-2-9b-it",
+    "license": "Gemma Terms of Use",
+    "notes": null
+  },
+  "mode": "closed",
+  "items_file_hashes": {
+    "data/items/format.jsonl": "07ae3d2634faef1cc8ff1540f074e0e602d44f9f49307aeb8410848ab06e4740",
+    "data/items/periode.jsonl": "8f9665abb38421130880ff8a42a2fa24b21670d2b767905751a63983585199ce",
+    "data/items/sumber.jsonl": "05eeaa3f9a64e083c93ca76e4681c92f11c3bb99448cc8b28066c85df0eefb8a",
+    "data/items/terkini.jsonl": "940b39c6726929da67c862a008cf5916e6d4e9cedf583cb6f60e7a53a06689a3",
+    "data/items/waktu.jsonl": "2d50a29d5f2e7ae9e69b201f2886d7648c98387ec72ab4006d3a8da24b6950bd"
+  },
+  "git_commit": "f67dd58344f88acffbd8f730e52c0e49b1798cb0",
+  "git_dirty": false,
+  "model_file": "gemma2:9b-instruct-q8_0",
+  "model_sha256": "a0056c2124d63cfdeb53e2e72707b25726bb600dfbddbd1dcd099e755a6b25dc",
+  "quantization": "Q8_0",
+  "server_version": "ollama 0.40.22",
+  "temperature": 0.0,
+  "seed": 0,
+  "max_tokens": 768,
+  "context_tokens": 8192,
+  "filters": {
+    "category": null,
+    "limit": null,
+    "force": false
+  },
+  "counts": {
+    "selected": 128,
+    "new": 128,
+    "cached": 0,
+    "resumed": 0,
+    "errors": 0
+  },
+  "started_at": "2026-12-28T15:35:30Z",
+  "finished_at": "2026-12-28T15:43:30Z",
+  "host": "Linux x86_64 (kaggle)"
+}
