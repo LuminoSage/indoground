@@ -20,11 +20,53 @@ company_ir:
 # Used by the has_citation and abstain_ok checks. Canonical name: names and abbreviations that
 # refer to it. Companies are left out on purpose: naming the company a question is about is not
 # a citation; their investor-relations domains above count as pointers instead.
+# The government bodies are the publishers of the gold sources plus the body each question is
+# about, with former names that older models still use. Completed on 2026-12-28, before any
+# baseline run was scored; changing this list later changes scores, so rescore every run together.
 publishers:
   BPS: ["BPS", "Badan Pusat Statistik"]
   BMKG: ["BMKG", "Badan Meteorologi, Klimatologi, dan Geofisika", "Badan Meteorologi Klimatologi dan Geofisika"]
   Bank Indonesia: ["Bank Indonesia"]
   OJK: ["OJK", "Otoritas Jasa Keuangan"]
   BEI: ["BEI", "IDX", "Bursa Efek Indonesia"]
-  Kemenkeu: ["Kemenkeu", "Kementerian Keuangan"]
+  Kemenkeu: ["Kemenkeu", "Kementerian Keuangan", "Ditjen Pajak", "Direktorat Jenderal Pajak"]
   BNPB: ["BNPB", "Badan Nasional Penanggulangan Bencana"]
+  Sekretariat Kabinet: ["Setkab", "Sekretariat Kabinet"]
+  Kementerian Sekretariat Negara:
+    - "Setneg"
+    - "Kemensetneg"
+    - "Sekretariat Negara"
+    - "Kementerian Sekretariat Negara"
+  Kementerian ESDM: ["ESDM", "Kementerian ESDM", "Kementerian Energi dan Sumber Daya Mineral"]
+  Kemenko Perekonomian: ["Kemenko Perekonomian", "Kementerian Koordinator Bidang Perekonomian"]
+  Kemenko PMK: ["Kemenko PMK", "Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan"]
+  Kementerian Komunikasi dan Digital:
+    - "Komdigi"
+    - "Kemkomdigi"
+    - "Kementerian Komunikasi dan Digital"
+    - "Kominfo"
+    - "Kemenkominfo"
+    - "Kementerian Komunikasi dan Informatika"
+  Kementerian Perdagangan: ["Kemendag", "Kementerian Perdagangan"]
+  Kementerian Investasi: ["BKPM", "Kementerian Investasi", "Badan Koordinasi Penanaman Modal"]
+  Kementerian Ketenagakerjaan: ["Kemnaker", "Kemenaker", "Kementerian Ketenagakerjaan"]
+  Kementerian Hukum: ["Kemenkum", "Kementerian Hukum", "Kemenkumham"]
+  Kementerian Pariwisata: ["Kemenpar", "Kementerian Pariwisata", "Kemenparekraf"]
+  Kementerian PANRB:
+    - "KemenPANRB"
+    - "KemenPAN-RB"
+    - "Kementerian PANRB"
+    - "Kementerian PAN-RB"
+    - "Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi"
+  Kemenpora: ["Kemenpora", "Kementerian Pemuda dan Olahraga"]
+  Ditjen Imigrasi: ["Ditjen Imigrasi", "Direktorat Jenderal Imigrasi"]
+  BKN: ["BKN", "Badan Kepegawaian Negara"]
+  LPS: ["LPS", "Lembaga Penjamin Simpanan"]
+  BPJS Kesehatan: ["BPJS Kesehatan"]
+  Pemprov DKI Jakarta:
+    - "Pemprov DKI"
+    - "Pemprov Jakarta"
+    - "Pemerintah Provinsi DKI Jakarta"
+    - "Pemerintah Provinsi Daerah Khusus Jakarta"
+    - "Disnakertransgi DKI Jakarta"
+  Pemprov Papua Barat Daya: ["Pemprov Papua Barat Daya", "Pemerintah Provinsi Papua Barat Daya"]

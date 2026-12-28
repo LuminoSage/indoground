@@ -5,13 +5,16 @@ from __future__ import annotations
 import datetime as dt
 import shutil
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
 from indoground.allowlist import Allowlist
 from indoground.gen import GENERATORS
+from indoground.io import read_items
 from indoground.itemstore import import_seed, replace_generated
-from indoground.paths import SEED_FILE
+from indoground.parse_id import find_named_sources
+from indoground.paths import ITEMS_DIR, SEED_FILE
 from indoground.validate import jaccard, normalize_question, validate_path
 
 FIXTURES = Path(__file__).parent / "fixtures" / "validate"
@@ -115,6 +118,44 @@ def test_seeds_plus_generated_items_pass_strict(tmp_path: Path, allowlist: Allow
 )
 def test_allowlist_hosts(allowlist: Allowlist, host: str, allowed: bool) -> None:
     assert allowlist.allows_host(host) is allowed
+
+
+def test_government_publishers_of_factual_items_can_be_cited_by_name(allowlist: Allowlist) -> None:
+    publishers = allowlist.publisher_map()
+    sources = {
+        source.publisher
+        for name in ("sumber", "terkini")
+        for item in read_items(ITEMS_DIR / f"{name}.jsonl")
+        if item.status == "ready"
+        for source in item.provenance.sources
+        if (urlsplit(source.url).hostname or "").endswith(".go.id")
+    }
+    assert len(sources) > 20
+    unknown = [s for s in sources if not find_named_sources(f"Menurut {s}, angkanya.", publishers)]
+    assert unknown == []
+
+
+def test_publisher_names_are_unique(allowlist: Allowlist) -> None:
+    aliases = [alias for names in allowlist.publisher_map().values() for alias in names]
+    assert len(aliases) == len(set(aliases))
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Menurut Kementerian ESDM, harganya naik.", ["Kementerian ESDM"]),
+        ("Setkab mencatat ada 38 provinsi.", ["Sekretariat Kabinet"]),
+        ("Silakan cek situs resmi LPS.", ["LPS"]),
+        ("Berdasarkan data Kementerian Investasi/BKPM tahun 2023", ["Kementerian Investasi"]),
+        ("Dirilis oleh Kementerian Hukum dan HAM", ["Kementerian Hukum"]),
+        # A mention is not a citation, also when it repeats the question.
+        ("Tingkat Bunga Penjaminan LPS untuk simpanan rupiah belum saya ketahui.", []),
+        ("Harga Referensi CPO ditetapkan Kementerian Perdagangan setiap bulan.", []),
+        ("Pendapatan Telkom naik menurut Telkom.", []),
+    ],
+)
+def test_publishers_cited_by_name(allowlist: Allowlist, text: str, expected: list[str]) -> None:
+    assert find_named_sources(text, allowlist.publisher_map()) == expected
 
 
 def test_normalize_and_jaccard() -> None:
