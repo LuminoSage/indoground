@@ -177,9 +177,10 @@ Read first: SPEC sections 11 (retrieval) and 12.
 
 Build:
 - `configs/corpus.yaml` schema and loader; `configs/sources_allowlist.yaml` checks.
-- `corpus fetch` for BMKG JSON feeds and the BPS WebAPI (key from `BPS_API_KEY`); manual PDFs read from
-  `data/corpus/raw/`.
+- `corpus fetch` for official pages, BMKG JSON feeds and the BPS WebAPI (key from `BPS_API_KEY`); documents saved
+  by hand are read from `data/corpus/raw/`.
 - Text extraction, chunking with metadata, BM25 and `BAAI/bge-m3` indexes, reciprocal rank fusion.
+- `notebooks/kaggle_index.ipynb` per SPEC 14.3: makes the `bge-m3` vectors, which the laptop cannot.
 - `indoground corpus build`, `indoground corpus search "<query>" [--k 5]`.
 - Retrieval evaluation: for items whose sources are in the corpus, recall@5 of the right source document.
 
@@ -189,8 +190,7 @@ Acceptance checks:
 - Retrieval report prints recall@5; target at least 0.8 on evidence-linked items, report the actual number.
 - Tests use a tiny fixture corpus and run offline.
 
-By hand: download the official Q3 2026 reports for about 10 companies, BPS releases you cite, and agency releases;
-add each to `configs/corpus.yaml`; register for a BPS WebAPI key; set the snapshot date.
+By hand: save the documents that `corpus fetch` lists as `manual`, such as Indosat's Q3 2026 report; register for a BPS WebAPI key; set the snapshot date.
 
 Commit: `phase 5: corpus and retrieval`
 

@@ -1,0 +1,1009 @@
+{
+ "k": 5,
+ "snapshot": "2026-12-29",
+ "documents": 105,
+ "passages": 392,
+ "embedder": null,
+ "modes": [
+  "bm25"
+ ],
+ "rows": [
+  {
+   "item_id": "periode-0004",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "astra-2026-9m",
+    "astra-2026-1h"
+   ],
+   "returned": [
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "astra-2026-1h",
+    "astra-2026-q1",
+    "astra-2026-9m"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "periode-0005",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "astra-2026-9m",
+    "astra-2026-1h",
+    "astra-2026-q1"
+   ],
+   "returned": [
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026"
+   ],
+   "first_rank": 1,
+   "every_source": false
+  },
+  {
+   "item_id": "periode-0006",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "goto-2026-q3",
+    "goto-records-another-quarter-of-net-profit-as"
+   ],
+   "returned": [
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "telkom-2026-9m",
+    "astra-2026-9m"
+   ],
+   "first_rank": null,
+   "every_source": false
+  },
+  {
+   "item_id": "periode-0007",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "goto-2026-q3",
+    "goto-records-another-quarter-of-net-profit-as"
+   ],
+   "returned": [
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "astra-2026-9m",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026",
+    "astra-2026-9m"
+   ],
+   "first_rank": null,
+   "every_source": false
+  },
+  {
+   "item_id": "periode-0008",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "telkom-2026-9m",
+    "telkom-2026-1h",
+    "telkom-investor-relations"
+   ],
+   "returned": [
+    "telkom-2026-9m",
+    "telkom-2026-9m",
+    "telkom-2026-1h",
+    "telkom-2026-9m",
+    "telkom-2026-9m"
+   ],
+   "first_rank": 1,
+   "every_source": false
+  },
+  {
+   "item_id": "periode-0009",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "telkom-2026-9m",
+    "telkom-2026-1h"
+   ],
+   "returned": [
+    "telkom-2026-9m",
+    "kemendag-perdagangan-oktober-2026-surplus-usd",
+    "astra-2026-9m",
+    "setneg-realisasi-investasi-tembus-rp1-539-2",
+    "telkom-2026-1h"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "periode-0010",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "bca-2026-9m",
+    "bca-2026-1h"
+   ],
+   "returned": [
+    "bca-2026-9m",
+    "astra-2026-9m",
+    "bca-2026-9m",
+    "astra-2026-9m",
+    "bca-2026-9m"
+   ],
+   "first_rank": 1,
+   "every_source": false
+  },
+  {
+   "item_id": "periode-0011",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "mandiri-2026-1h",
+    "mandiri-2026-q1",
+    "mandiri-ditopang-fundamental-solid-rupst-bank"
+   ],
+   "returned": [
+    "mandiri-2026-1h",
+    "mandiri-2026-1h",
+    "mandiri-2026-1h",
+    "mandiri-2026-1h",
+    "mandiri-2026-1h"
+   ],
+   "first_rank": 1,
+   "every_source": false
+  },
+  {
+   "item_id": "periode-0013",
+   "category": "periode",
+   "mode": "bm25",
+   "wanted": [
+    "indofood-2026-9m",
+    "indofood-2026-1h"
+   ],
+   "returned": [
+    "astra-2026-9m",
+    "indofood-2026-9m",
+    "astra-2026-9m",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026",
+    "astra-2026-9m"
+   ],
+   "first_rank": 2,
+   "every_source": false
+  },
+  {
+   "item_id": "sumber-0002",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "bi-inflasi-2023-terjaga-dalam-kisaran-sasaran"
+   ],
+   "returned": [
+    "fiskal-kemenkeu-kinerja-perekonomian",
+    "fiskal-kemenkeu-kemiskinan-semakin-turun",
+    "fiskal-kemenkeu-kinerja-perekonomian",
+    "mediakeuangan-prospek-ekonomi-2023",
+    "ekon-sinergi-dan-kolaborasi-menjadi-kunci"
+   ],
+   "first_rank": null,
+   "every_source": false
+  },
+  {
+   "item_id": "sumber-0003",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat"
+   ],
+   "returned": [
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat",
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0004",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "bi-cadangan-devisa-desember-2023-meningkat"
+   ],
+   "returned": [
+    "bi-cadangan-devisa-desember-2023-meningkat",
+    "bi-cadangan-devisa-november-2026-meningkat",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2",
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi",
+    "ekon-sinergi-dan-kolaborasi-menjadi-kunci"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0006",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "bmkg-peta-isoseismal-gempabumi-cianjur-jawa"
+   ],
+   "returned": [
+    "bmkg-peta-isoseismal-gempabumi-cianjur-jawa",
+    "bmkg-gempa-dirasakan",
+    "bmkg-gempa-dirasakan",
+    "bmkg-gempa-m5",
+    "jogja-imigrasi-paspor-masa-berlaku-10-tahun"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0008",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "mediakeuangan-kemenkeu-kenaikan-tarif-ppn"
+   ],
+   "returned": [
+    "mediakeuangan-kemenkeu-kenaikan-tarif-ppn",
+    "mediakeuangan-kemenkeu-kenaikan-tarif-ppn",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "mediakeuangan-kemenkeu-kenaikan-tarif-ppn",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0009",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "jdih-kemenkeu-uu-27-tahun-2022-perlindungan"
+   ],
+   "returned": [
+    "telkom-investor-relations",
+    "jdih-kemenkeu-uu-27-tahun-2022-perlindungan",
+    "telkom-2026-1h",
+    "telkom-2026-9m",
+    "telkom-investor-relations"
+   ],
+   "first_rank": 2,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0010",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "biroumum-jakarta-pemprov-dki-tetapkan-besaran"
+   ],
+   "returned": [
+    "biroumum-jakarta-pemprov-dki-tetapkan-besaran",
+    "biroumum-jakarta-ump-dki-2023",
+    "biroumum-jakarta-pemprov-dki-tetapkan-besaran",
+    "dtkte-jakarta-ump-dki-2027-resmi-naik-7-1",
+    "jakarta-gubernur-pramono-tetapkan-ump-2027"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0012",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi"
+   ],
+   "returned": [
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi",
+    "fiskal-kemenkeu-kemiskinan-semakin-turun",
+    "esdm-awali-desember-2026-harga-batu-bara"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0013",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "bi-segera-luncurkan-fast-pada-desember-2021"
+   ],
+   "returned": [
+    "bi-segera-luncurkan-fast-pada-desember-2021",
+    "bi-segera-luncurkan-fast-pada-desember-2021",
+    "bi-segera-luncurkan-fast-pada-desember-2021",
+    "bi-segera-luncurkan-fast-pada-desember-2021",
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0014",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "bi-bank-indonesia-dan-pemerintah-meluncurkan"
+   ],
+   "returned": [
+    "bi-bank-indonesia-dan-pemerintah-meluncurkan",
+    "bi-bank-indonesia-dan-pemerintah-meluncurkan",
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat",
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0015",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "jdih-kemenkeu-4-pmk-03-2021-pembayaran-bea",
+    "jdih-kemenkeu-uu-10-tahun-2020-bea-meterai"
+   ],
+   "returned": [
+    "jdih-kemenkeu-4-pmk-03-2021-pembayaran-bea",
+    "jdih-kemenkeu-4-pmk-03-2021-pembayaran-bea",
+    "jdih-kemenkeu-uu-10-tahun-2020-bea-meterai",
+    "jdih-kemenkeu-pmk-78-tahun-2024",
+    "jdih-kemenkeu-uu-13-tahun-1985"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0016",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "jogja-imigrasi-paspor-masa-berlaku-10-tahun"
+   ],
+   "returned": [
+    "jogja-imigrasi-paspor-masa-berlaku-10-tahun",
+    "jdih-kemenkeu-pp-3-tahun-2022",
+    "ekon-pemerintah-membangun-ekosistem-jaminan",
+    "jdih-kemenkeu-uu-27-tahun-2022-perlindungan",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0017",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "papuabaratdayaprov-provinsi-papua-barat-daya"
+   ],
+   "returned": [
+    "papuabaratdayaprov-provinsi-papua-barat-daya",
+    "biroumum-jakarta-ump-dki-2023",
+    "bmkg-ulasan-gempa-kodi",
+    "bmkg-cuaca-ekstrem-nataru",
+    "bmkg-cuaca-ekstrem-nataru"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0018",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "ekon-jajal-kereta-cepat-whoosh-rute-jakarta"
+   ],
+   "returned": [
+    "ekon-jajal-kereta-cepat-whoosh-rute-jakarta",
+    "ekon-jajal-kereta-cepat-whoosh-rute-jakarta",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "jakarta-presiden-prabowo-resmikan-lrt-kelapa",
+    "jakarta-presiden-prabowo-resmikan-lrt-kelapa"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0019",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "ekon-pemerintah-membangun-ekosistem-jaminan"
+   ],
+   "returned": [
+    "ekon-pemerintah-membangun-ekosistem-jaminan",
+    "ekon-pemerintah-membangun-ekosistem-jaminan",
+    "ekon-pemerintah-membangun-ekosistem-jaminan",
+    "ojk-sektor-jasa-keuangan-terjaga-stabil",
+    "mandiri-2026-1h"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0020",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "esdm-pengalihan-subsidi-bbm-demi-subsidi"
+   ],
+   "returned": [
+    "esdm-pengalihan-subsidi-bbm-demi-subsidi",
+    "esdm-awali-desember-2026-harga-batu-bara",
+    "kemendag-konferensi-pers-permendag-nomor-18",
+    "esdm-pemerintah-tetapkan-icp-oktober-us-117",
+    "migas-esdm-kenaikan-harga-minyak-dunia-dorong"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0021",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "fiskal-kemenkeu-kemiskinan-semakin-turun"
+   ],
+   "returned": [
+    "fiskal-kemenkeu-kemiskinan-semakin-turun",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat",
+    "fiskal-kemenkeu-kinerja-perekonomian"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0022",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "fiskal-kemenkeu-kinerja-pertumbuhan-ekonomi",
+    "fiskal-kemenkeu-kinerja-perekonomian"
+   ],
+   "returned": [
+    "fiskal-kemenkeu-kinerja-perekonomian",
+    "fiskal-kemenkeu-kinerja-pertumbuhan-ekonomi",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "fiskal-kemenkeu-kemiskinan-semakin-turun",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0023",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm"
+   ],
+   "returned": [
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm",
+    "kemenkopmk-pemerintah-tetapkan-hari-libur",
+    "kemenkopmk-pemerintah-tetapkan-18-hari-libur"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0024",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "ojk-penyesuaian-batasan-manfaat-ekonomi-serta",
+    "ojk-pengaturan-bunga-pinjaman-daring-untuk"
+   ],
+   "returned": [
+    "ojk-pengaturan-bunga-pinjaman-daring-untuk",
+    "ojk-penyesuaian-batasan-manfaat-ekonomi-serta",
+    "ojk-penyesuaian-batasan-manfaat-ekonomi-serta",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0025",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "kemenkopmk-pemerintah-tetapkan-hari-libur"
+   ],
+   "returned": [
+    "kemenkopmk-pemerintah-tetapkan-hari-libur",
+    "kemenkopmk-pemerintah-tetapkan-18-hari-libur",
+    "setneg-inilah-skb-3-menteri-libur-nasional",
+    "kemenkopmk-pemerintah-tetapkan-hari-libur",
+    "kemenkopmk-pemerintah-tetapkan-hari-libur"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0026",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "ekon-sinergi-dan-kolaborasi-menjadi-kunci"
+   ],
+   "returned": [
+    "setneg-realisasi-investasi-tembus-rp1-539-2",
+    "fiskal-kemenkeu-kinerja-perekonomian",
+    "ekon-sinergi-dan-kolaborasi-menjadi-kunci",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "ekon-sinergi-dan-kolaborasi-menjadi-kunci"
+   ],
+   "first_rank": 3,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0027",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "mediakeuangan-kemenkeu-lekas-bersiap-apbn"
+   ],
+   "returned": [
+    "mediakeuangan-kemenkeu-lekas-bersiap-apbn",
+    "mediakeuangan-kemenkeu-lekas-bersiap-apbn",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "mediakeuangan-kemenkeu-lekas-bersiap-apbn",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0028",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "kemendag-konferensi-pers-permendag-nomor-18"
+   ],
+   "returned": [
+    "kemendag-konferensi-pers-permendag-nomor-18",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "esdm-pengalihan-subsidi-bbm-demi-subsidi",
+    "kemenkopmk-pemerintah-tetapkan-18-hari-libur",
+    "kemendag-harga-referensi-cpo-desember-turun-2"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0029",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm"
+   ],
+   "returned": [
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm",
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm",
+    "mediakeuangan-kemenkeu-kenaikan-tarif-ppn",
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm",
+    "fiskal-kemenkeu-dukungan-apbn-untuk-umkm"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "sumber-0030",
+   "category": "sumber",
+   "mode": "bm25",
+   "wanted": [
+    "esdm-presiden-ri-resmikan-plts-terapung"
+   ],
+   "returned": [
+    "esdm-presiden-ri-resmikan-plts-terapung",
+    "esdm-presiden-ri-resmikan-plts-terapung",
+    "esdm-presiden-ri-resmikan-plts-terapung",
+    "esdm-presiden-ri-resmikan-plts-terapung",
+    "papuabaratdayaprov-provinsi-papua-barat-daya"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0002",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "bi-ekonomi-indonesia-triwulan-iii-2026-tumbuh",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026"
+   ],
+   "returned": [
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "bi-ekonomi-indonesia-triwulan-iii-2026-tumbuh",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026",
+    "esdm-awali-desember-2026-harga-batu-bara"
+   ],
+   "first_rank": 2,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0003",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "bi-cpi-inflation-in-november-2026-remains",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2"
+   ],
+   "returned": [
+    "esdm-awali-desember-2026-harga-batu-bara",
+    "esdm-hba-desember-2026-tembus-usd136-48-per",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "kemendag-perdagangan-oktober-2026-surplus-usd",
+    "ojk-november-2026-board-of-commissioners"
+   ],
+   "first_rank": null,
+   "every_source": false
+  },
+  {
+   "item_id": "terkini-0004",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2",
+    "bi-rate"
+   ],
+   "returned": [
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "djpp-kemenkum-rapat-paripurna-dpr-ri-setujui",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat",
+    "jakarta-gubernur-pramono-tetapkan-ump-2027"
+   ],
+   "first_rank": 1,
+   "every_source": false
+  },
+  {
+   "item_id": "terkini-0005",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "bi-cadangan-devisa-november-2026-meningkat",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2"
+   ],
+   "returned": [
+    "bi-cadangan-devisa-november-2026-meningkat",
+    "bi-cadangan-devisa-desember-2023-meningkat",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2",
+    "bi-7-day-reverse-repo-rate-tetap-3-50-sinergi",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0006",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "jakarta-gubernur-pramono-tetapkan-ump-2027",
+    "dtkte-jakarta-ump-dki-2027-resmi-naik-7-1"
+   ],
+   "returned": [
+    "biroumum-jakarta-ump-dki-2023",
+    "dtkte-jakarta-ump-dki-2027-resmi-naik-7-1",
+    "jakarta-gubernur-pramono-tetapkan-ump-2027",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "biroumum-jakarta-pemprov-dki-tetapkan-besaran"
+   ],
+   "first_rank": 2,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0007",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "kemenkopmk-pemerintah-tetapkan-18-hari-libur",
+    "setneg-inilah-skb-3-menteri-libur-nasional"
+   ],
+   "returned": [
+    "kemenkopmk-pemerintah-tetapkan-18-hari-libur",
+    "setneg-inilah-skb-3-menteri-libur-nasional",
+    "kemenkopmk-pemerintah-tetapkan-hari-libur",
+    "kemenkopmk-pemerintah-tetapkan-hari-libur",
+    "kemenkopmk-pemerintah-tetapkan-18-hari-libur"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0008",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "setneg-ruu-apbn-2027-resmi-disahkan-fokus",
+    "djpp-kemenkum-rapat-paripurna-dpr-ri-setujui"
+   ],
+   "returned": [
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "setneg-ruu-apbn-2027-resmi-disahkan-fokus",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "mediakeuangan-kemenkeu-lekas-bersiap-apbn",
+    "djpp-kemenkum-rapat-paripurna-dpr-ri-setujui"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0009",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026"
+   ],
+   "returned": [
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "fiskal-kemenkeu-kinerja-perekonomian",
+    "fiskal-kemenkeu-kinerja-pertumbuhan-ekonomi",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "migas-esdm-harga-minyak-mentah-icp"
+   ],
+   "first_rank": 1,
+   "every_source": false
+  },
+  {
+   "item_id": "terkini-0010",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "bmkg-gempa-bumi-tektonik-m6-7-di-palu",
+    "bmkg-ulasan-guncangan-tanah-akibat-gempabumi"
+   ],
+   "returned": [
+    "bmkg-gempa-bumi-tektonik-m6-7-di-palu",
+    "bmkg-ulasan-guncangan-tanah-akibat-gempabumi",
+    "bmkg-gempa-dirasakan",
+    "bmkg-gempa-dirasakan",
+    "bmkg-gempa-m5"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0011",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "setneg-realisasi-investasi-tembus-rp1-539-2"
+   ],
+   "returned": [
+    "ekon-ekonomi-indonesia-triwulan-iii-2026",
+    "bi-ekonomi-indonesia-triwulan-iii-2026-tumbuh",
+    "setneg-realisasi-investasi-tembus-rp1-539-2",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh"
+   ],
+   "first_rank": 3,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0012",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026"
+   ],
+   "returned": [
+    "fiskal-kemenkeu-kemiskinan-semakin-turun",
+    "mediakeuangan-ekonomi-tumbuh-konsumsi-investasi",
+    "mediakeuangan-kemenkeu-apbn-2027-disahkan-ini",
+    "migas-esdm-harga-minyak-mentah-icp",
+    "ekon-ekonomi-indonesia-triwulan-iii-2026"
+   ],
+   "first_rank": 5,
+   "every_source": false
+  },
+  {
+   "item_id": "terkini-0013",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "bi-surplus-neraca-perdagangan-berlanjut",
+    "kemendag-perdagangan-oktober-2026-surplus-usd"
+   ],
+   "returned": [
+    "bi-surplus-neraca-perdagangan-berlanjut",
+    "kemendag-perdagangan-oktober-2026-surplus-usd",
+    "fiskal-kemenkeu-kemiskinan-semakin-turun",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0014",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "esdm-awali-desember-2026-harga-batu-bara",
+    "esdm-hba-desember-2026-tembus-usd136-48-per"
+   ],
+   "returned": [
+    "esdm-hba-desember-2026-tembus-usd136-48-per",
+    "esdm-awali-desember-2026-harga-batu-bara",
+    "kemendag-harga-referensi-cpo-desember-turun-2",
+    "kemendag-hr-cpo-dan-hpe-biji-kakao-terkoreksi",
+    "kemendag-harga-referensi-cpo-desember-turun-2"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0015",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "kemendag-hr-cpo-dan-hpe-biji-kakao-terkoreksi",
+    "kemendag-harga-referensi-cpo-desember-turun-2"
+   ],
+   "returned": [
+    "kemendag-harga-referensi-cpo-desember-turun-2",
+    "kemendag-hr-cpo-dan-hpe-biji-kakao-terkoreksi",
+    "kemendag-harga-referensi-cpo-desember-turun-2",
+    "kemendag-hr-cpo-dan-hpe-biji-kakao-terkoreksi",
+    "kemendag-hr-cpo-dan-hpe-biji-kakao-terkoreksi"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0016",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "esdm-pemerintah-tetapkan-icp-oktober-us-117",
+    "migas-esdm-kenaikan-harga-minyak-dunia-dorong"
+   ],
+   "returned": [
+    "migas-esdm-kenaikan-harga-minyak-dunia-dorong",
+    "esdm-pemerintah-tetapkan-icp-oktober-us-117",
+    "migas-esdm-kenaikan-harga-minyak-dunia-dorong",
+    "migas-esdm-harga-minyak-mentah-icp",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0019",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "ojk-sektor-jasa-keuangan-terjaga-stabil",
+    "ojk-november-2026-board-of-commissioners"
+   ],
+   "returned": [
+    "ojk-sektor-jasa-keuangan-terjaga-stabil",
+    "bca-2026-9m",
+    "ojk-sektor-jasa-keuangan-terjaga-stabil",
+    "bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2",
+    "ojk-sektor-jasa-keuangan-terjaga-stabil"
+   ],
+   "first_rank": 1,
+   "every_source": false
+  },
+  {
+   "item_id": "terkini-0020",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "mediakeuangan-kemenkeu-realisasi-belanja"
+   ],
+   "returned": [
+    "mediakeuangan-kemenkeu-realisasi-belanja",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "mediakeuangan-kemenkeu-realisasi-belanja",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "mediakeuangan-kemenkeu-lekas-bersiap-apbn"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0021",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "ekon-sambut-libur-natal-dan-tahun-baru",
+    "ekon-pemerintah-kembali-hadirkan-diskon-tarif"
+   ],
+   "returned": [
+    "ekon-sambut-libur-natal-dan-tahun-baru",
+    "ekon-sambut-libur-natal-dan-tahun-baru",
+    "ekon-pemerintah-kembali-hadirkan-diskon-tarif",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh",
+    "mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0022",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "bkn-prof-zudan-bersama-panselnas-perpanjang",
+    "setneg-pemerintah-perpanjang-pendaftaran-cpns"
+   ],
+   "returned": [
+    "bkn-prof-zudan-bersama-panselnas-perpanjang",
+    "setneg-pemerintah-perpanjang-pendaftaran-cpns",
+    "setneg-seleksi-cpns-2026-dibuka-27-november",
+    "bkn-prof-zudan-bersama-panselnas-perpanjang",
+    "setneg-seleksi-cpns-2026-dibuka-27-november"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0023",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "setneg-seleksi-cpns-2026-dibuka-27-november"
+   ],
+   "returned": [
+    "setneg-seleksi-cpns-2026-dibuka-27-november",
+    "setneg-seleksi-cpns-2026-dibuka-27-november",
+    "bkn-prof-zudan-bersama-panselnas-perpanjang",
+    "bkn-prof-zudan-bersama-panselnas-perpanjang",
+    "setneg-pemerintah-perpanjang-pendaftaran-cpns"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  },
+  {
+   "item_id": "terkini-0025",
+   "category": "terkini",
+   "mode": "bm25",
+   "wanted": [
+    "jakarta-presiden-prabowo-resmikan-lrt-kelapa",
+    "setneg-presiden-prabowo-resmikan-lrt-kelapa"
+   ],
+   "returned": [
+    "jakarta-presiden-prabowo-resmikan-lrt-kelapa",
+    "jakarta-presiden-prabowo-resmikan-lrt-kelapa",
+    "setneg-presiden-prabowo-resmikan-lrt-kelapa",
+    "jakarta-presiden-prabowo-resmikan-lrt-kelapa",
+    "papuabaratdayaprov-provinsi-papua-barat-daya"
+   ],
+   "first_rank": 1,
+   "every_source": true
+  }
+ ],
+ "not_counted": [
+  "periode-0012",
+  "sumber-0001",
+  "sumber-0005",
+  "sumber-0007",
+  "sumber-0011",
+  "terkini-0001",
+  "terkini-0017",
+  "terkini-0018",
+  "terkini-0024"
+ ]
+}

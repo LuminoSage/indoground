@@ -1,0 +1,1234 @@
+# Official documents the retriever may use (SPEC 12). This list is published; the documents are not.
+#
+# fetch: auto      read by `indoground corpus fetch`, following each site's robots.txt
+#        bps_api   read through the BPS WebAPI (BPS_API_KEY in .env, bps_id from `corpus bps-list`)
+#        manual    a person opens the link and saves it as data/corpus/raw/<id>.html or <id>.pdf
+#
+# Titles, links and dates of the first version were copied by code from the verified sources in
+# data/items/. Only hosts in sources_allowlist.yaml are accepted. BMKG allows 60 requests per
+# minute per IP and must be credited as the data source.
+
+# Frozen on this date: nothing published or saved later may be in the corpus.
+snapshot: 2026-12-29
+
+sources:
+  - id: astra-2026-1h
+    title: 30 Juli 2026 PT ASTRA INTERNATIONAL TBK ("Perseroan" atau "Astra") Laporan Keuangan Semester I Tahun 2026
+    publisher: PT Astra International Tbk
+    url: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+    type: html
+    period: 1H-2026
+    published: 2026-07-30
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: astra-2026-9m
+    title: 28 Oktober 2026 PT ASTRA INTERNATIONAL TBK ("Perseroan" atau "Astra") Laporan Keuangan Kuartal III Tahun 2026
+    publisher: PT Astra International Tbk
+    url: https://www.astra.co.id/press-release/28-oktober-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-iii-tahun-2026
+    type: html
+    period: 9M-2026
+    published: 2026-10-28
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: astra-2026-q1
+    title: 29 April 2026 PT ASTRA INTERNATIONAL TBK ("Perseroan" atau "Astra") Laporan Keuangan Kuartal I Tahun 2026
+    publisher: PT Astra International Tbk
+    url: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026
+    type: html
+    period: Q1-2026
+    published: 2026-04-29
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bca-2026-1h
+    title: Pertama Kali Kredit Tembus Rp1.000 Triliun, BCA Komit Dukung Perekonomian Nasional
+    publisher: PT Bank Central Asia Tbk
+    url: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/07/29/07/10/pertama-kali-kredit-tembus-rp1000-triliun-bca-komit-dukung-perekonomian-nasional
+    type: html
+    period: 1H-2026
+    published: 2026-07-28
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bca-2026-9m
+    title: Kredit Tumbuh 12,6%, BCA Konsisten Dukung Perekonomian Nasional
+    publisher: PT Bank Central Asia Tbk
+    url: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/10/28/03/29/kredit-tumbuh-126-bca-konsisten-dukung-perekonomian-nasional
+    type: html
+    period: 9M-2026
+    published: 2026-10-27
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-7-day-reverse-repo-rate-tetap-3-50-sinergi
+    title: 'BI 7-Day Reverse Repo Rate Tetap 3,50%: Sinergi Menjaga Stabilitas dan Memperkuat Pemulihan Ekonomi Nasional'
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_244122.aspx
+    type: html
+    published: 2022-02-10
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-bank-indonesia-dan-pemerintah-meluncurkan
+    title: Bank Indonesia dan Pemerintah Meluncurkan Uang Rupiah Kertas Tahun Emisi 2022
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2421922.aspx
+    type: html
+    published: 2022-08-18
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-cadangan-devisa-desember-2023-meningkat
+    title: Cadangan Devisa Desember 2023 Meningkat
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_260324.aspx
+    type: html
+    published: 2024-01-08
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-cadangan-devisa-november-2026-meningkat
+    title: Cadangan Devisa November 2026 Meningkat
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2826426.aspx
+    type: html
+    published: 2026-12-07
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-cpi-inflation-in-november-2026-remains
+    title: CPI Inflation in November 2026 Remains Under Control
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/en/iru/highlight-news/Pages/CPI-Inflation-in-November-2026-Remains-Under-Control.aspx
+    type: html
+    published: 2026-12-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-ekonomi-indonesia-triwulan-iii-2026-tumbuh
+    title: Ekonomi Indonesia Triwulan III 2026 Tumbuh 5,47%
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2824126.aspx
+    type: html
+    published: 2026-11-05
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-inflasi-2023-terjaga-dalam-kisaran-sasaran
+    title: Inflasi 2023 Terjaga Dalam Kisaran Sasaran
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_260124.aspx
+    type: html
+    published: 2024-01-02
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-rate
+    title: BI-Rate
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-rate-naik-25-bps-menjadi-6-25-memperkuat
+    title: 'BI-Rate Naik 25 bps Menjadi 6,25%: Memperkuat Stabilitas dan Menjaga Pertumbuhan dari Dampak Rambatan Global'
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_268024.aspx
+    type: html
+    published: 2024-04-24
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-rate-naik-25-bps-menjadi-6-25-memperkuat-2
+    title: 'BI-Rate Naik 25 bps menjadi 6,25%: Memperkuat Stabilitas, Mendukung Pertumbuhan Ekonomi'
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+    type: html
+    published: 2026-12-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-segera-luncurkan-fast-pada-desember-2021
+    title: BI Segera Luncurkan BI-FAST pada Desember 2021
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2327021.aspx
+    type: html
+    published: 2021-10-22
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-surplus-neraca-perdagangan-berlanjut
+    title: Surplus Neraca Perdagangan Berlanjut
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2826126.aspx
+    type: html
+    published: 2026-12-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: biroumum-jakarta-pemprov-dki-tetapkan-besaran
+    title: Pemprov DKI Jakarta Tetapkan Besaran UMP 2024
+    publisher: Pemprov DKI Jakarta
+    url: https://biroumum.jakarta.go.id/news_web/detailnews/pemprov-dki-jakarta-tetapkan-besaran-ump-2024
+    type: html
+    published: 2023-11-28
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bkn-prof-zudan-bersama-panselnas-perpanjang
+    title: 'Prof. Zudan: BKN Bersama Panselnas Perpanjang Pendaftaran Seleksi CPNS hingga 27 Desember 2026, Tampung Animo Pelamar dan Kebutuhan Instansi'
+    publisher: BKN
+    url: https://www.bkn.go.id/prof-zudan-bkn-bersama-panselnas-perpanjang-pendaftaran-seleksi-cpns-hingga-27-desember-2026-tampung-animo-pelamar-dan-kebutuhan-instansi/
+    type: html
+    published: 2026-12-21
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-gempa-bumi-tektonik-m6-7-di-palu
+    title: Gempa Bumi Tektonik M6,7 di Palu, Sulawesi Tengah, Tidak Berpotensi Tsunami
+    publisher: BMKG
+    url: https://www.bmkg.go.id/siaran-pers/gempa-bumi-tektonik-m67-di-palu-sulawesi-tengah-tidak-berpotensi-tsunami
+    type: html
+    published: 2026-06-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-gempa-dirasakan
+    title: Daftar 15 gempa bumi dirasakan
+    publisher: BMKG
+    url: https://www.bmkg.go.id/publik/gempa/dirasakan
+    type: json
+    reader: bmkg_gempa
+    license_note: 'BMKG open data, credit required: sumber data BMKG (Badan Meteorologi, Klimatologi, dan Geofisika).'
+    added_by: code
+
+  - id: bmkg-gempa-m5
+    title: Daftar 15 gempa bumi M 5,0+
+    publisher: BMKG
+    url: https://www.bmkg.go.id/publik/gempa/m5
+    type: json
+    reader: bmkg_gempa
+    license_note: 'BMKG open data, credit required: sumber data BMKG (Badan Meteorologi, Klimatologi, dan Geofisika).'
+    added_by: code
+
+  - id: bmkg-gempa-terbaru
+    title: Gempa bumi terbaru
+    publisher: BMKG
+    url: https://www.bmkg.go.id/publik/gempa
+    type: json
+    reader: bmkg_gempa
+    license_note: 'BMKG open data, credit required: sumber data BMKG (Badan Meteorologi, Klimatologi, dan Geofisika).'
+    added_by: code
+
+  - id: bmkg-peta-isoseismal-gempabumi-cianjur-jawa
+    title: Peta Isoseismal Gempabumi Cianjur – Jawa Barat, 21 November 2022
+    publisher: BMKG
+    url: https://www.bmkg.go.id/gempabumi/peta-isoseismal/peta-isoseismal-gempabumi-cianjur-jawa-barat-21-november-2022
+    type: html
+    published: 2022-12-09
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-ulasan-guncangan-tanah-akibat-gempabumi
+    title: Ulasan Guncangan Tanah Akibat Gempabumi Palu 16 Juni 2026
+    publisher: BMKG
+    url: https://www.bmkg.go.id/gempabumi/ulasan-guncangan-tanah/ulasan-guncangan-tanah-akibat-gempabumi-palu-16-juni-2026
+    type: html
+    published: 2026-06-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bps-indonesias-gdp-growth-rate-in-q4-2023-was
+    title: Indonesia’s GDP Growth Rate in Q4-2023 was 5.04 percent (y-on-y)
+    publisher: BPS
+    url: https://www.bps.go.id/en/pressrelease/2024/02/05/2379/ekonomi-indonesia-triwulan-iv-2023-tumbuh-5-04-persen--y-on-y-.html
+    type: json
+    fetch: bps_api
+    reader: bps_pressrelease
+    published: 2024-02-05
+    license_note: BPS WebAPI. Layanan ini menggunakan API Badan Pusat Statistik (BPS).
+    added_by: code
+
+  - id: bri-2026-1h
+    title: Kredit Tumbuh di Atas Industri, BRI Jaga Kualitas Aset dengan Pertumbuhan Selektif dan Prinsip Kehati-hatian
+    publisher: PT Bank Rakyat Indonesia (Persero) Tbk
+    url: https://bri.co.id/web/guest/id/promo-news-detail/2193
+    type: html
+    fetch: manual
+    period: 1H-2026
+    published: 2026-09-03
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: bri-2026-9m
+    title: Menggerakkan Ekonomi Rakyat dan Berkontribusi Nyata untuk Negeri, BRI Bukukan Laba Rp48,2 Triliun di Triwulan III 2026
+    publisher: PT Bank Rakyat Indonesia (Persero) Tbk
+    url: https://bri.co.id/web/guest/id/promo-news-detail/2739
+    type: html
+    fetch: manual
+    period: 9M-2026
+    published: 2026-11-09
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: bri-jaga-keberlanjutan-dukungan-bagi-ekonomi
+    title: Jaga Keberlanjutan Dukungan bagi Ekonomi Kerakyatan, NPL BRI Terus Membaik Seiring Penguatan Pengelolaan Risiko
+    publisher: PT Bank Rakyat Indonesia (Persero) Tbk
+    url: https://bri.co.id/web/guest/id/news-detail/2773
+    type: html
+    fetch: manual
+    published: 2026-11-13
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: djpp-kemenkum-rapat-paripurna-dpr-ri-setujui
+    title: Rapat Paripurna DPR RI Setujui RUU APBN Tahun Anggaran 2027
+    publisher: Kementerian Hukum
+    url: https://djpp.kemenkum.go.id/publikasi/indeks-berita/rapat-paripurna-dpr-ri-setujui-ruu-apbn-tahun-anggaran-2027
+    type: html
+    published: 2026-10-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: dtkte-jakarta-ump-dki-2027-resmi-naik-7-1
+    title: UMP DKI Jakarta 2027 resmi naik 7,1% menjadi Rp6.136.941
+    publisher: Disnakertransgi DKI Jakarta
+    url: https://dtkte.jakarta.go.id/pusat-informasi/v/ump-dki-jakarta-2027-resmi-naik-71-menjadi-rp6136941
+    type: html
+    published: 2026-11-24
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ekon-ekonomi-indonesia-triwulan-iii-2026
+    title: Ekonomi Indonesia Triwulan III-2026 Tumbuh 5,47%, Fundamental Kuat Jaga Momentum Pertumbuhan
+    publisher: Kemenko Perekonomian
+    url: https://www.ekon.go.id/publikasi/detail/7201/ekonomi-indonesia-triwulan-iii-2026-tumbuh-547-fundamental-kuat-jaga-momentum-pertumbuhan
+    type: html
+    published: 2026-11-05
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ekon-jajal-kereta-cepat-whoosh-rute-jakarta
+    title: 'Jajal Kereta Cepat Whoosh Rute Jakarta - Padalarang, Menko Airlangga: Tanggung Kalau Hanya Sampai Bandung'
+    publisher: Kementerian Koordinator Bidang Perekonomian
+    url: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung
+    type: html
+    published: 2023-10-11
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ekon-pemerintah-kembali-hadirkan-diskon-tarif
+    title: Pemerintah Kembali Hadirkan Diskon Tarif Transportasi Nataru 2026/2027 untuk Dorong Mobilitas dan Ekonomi Daerah
+    publisher: Kemenko Perekonomian
+    url: https://www.ekon.go.id/publikasi/detail/7320/pemerintah-kembali-hadirkan-diskon-tarif-transportasi-nataru-20262027-untuk-dorong-mobilitas-dan-ekonomi-daerah
+    type: html
+    published: 2026-12-24
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ekon-pemerintah-membangun-ekosistem-jaminan
+    title: Pemerintah Membangun Ekosistem Jaminan Kesehatan Nasional Yang Berkelanjutan dan Berkeadilan Melalui Perpres 64 Tahun 2020
+    publisher: Kementerian Koordinator Bidang Perekonomian
+    url: https://ekon.go.id/publikasi/detail/294/pemerintah-membangun-ekosistem-jaminan-kesehatan-nasional-yang-berkelanjutan-dan-berkeadilan-melalui-perpres-64-tahun-2020
+    type: html
+    published: 2020-05-18
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ekon-sambut-libur-natal-dan-tahun-baru
+    title: Sambut Libur Natal dan Tahun Baru, Pemerintah Luncurkan Stimulus Diskon Transportasi
+    publisher: Kemenko Perekonomian
+    url: https://ekon.go.id/publikasi/detail/7206/sambut-libur-natal-dan-tahun-baru-pemerintah-luncurkan-stimulus-diskon-transportasi
+    type: html
+    published: 2026-11-08
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ekon-sinergi-dan-kolaborasi-menjadi-kunci
+    title: Sinergi dan Kolaborasi Menjadi Kunci Utama Mewujudkan Pertumbuhan Ekonomi Nasional yang Kuat
+    publisher: Kementerian Koordinator Bidang Perekonomian
+    url: https://www.ekon.go.id/publikasi/detail/5613/sinergi-dan-kolaborasi-menjadi-kunci-utama-mewujudkan-pertumbuhan-ekonomi-nasional-yang-kuat
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: esdm-awali-desember-2026-harga-batu-bara
+    title: Awali Desember 2026, Harga Batu Bara Acuan Menguat Jadi USD 136,01 per Ton
+    publisher: Kementerian ESDM
+    url: https://www.esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton
+    type: html
+    published: 2026-12-02
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: esdm-hba-desember-2026-tembus-usd136-48-per
+    title: HBA Desember 2026 Tembus USD136,48 per Ton, Tertinggi dalam Tiga Tahun Terakhir
+    publisher: Kementerian ESDM
+    url: https://www.esdm.go.id/id/media-center/arsip-berita/hba-desember-2026-tembus-usd13648-per-ton-tertinggi-dalam-tiga-tahun-terakhir
+    type: html
+    published: 2026-12-15
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: esdm-pemerintah-tetapkan-icp-oktober-us-117
+    title: Pemerintah Tetapkan ICP Oktober US$117,24 per Barel, Harga November Diproyeksi Melandai
+    publisher: Kementerian ESDM
+    url: https://www.esdm.go.id/id/media-center/arsip-berita/pemerintah-tetapkan-icp-oktober-us11724-per-barel-harga-november-diproyeksi-melandai
+    type: html
+    published: 2026-11-11
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: esdm-pengalihan-subsidi-bbm-demi-subsidi
+    title: 'Pengalihan Subsidi BBM: Demi Subsidi Tepat Sasaran dan Antisipasi Gejolak Minyak Dunia'
+    publisher: Kementerian ESDM
+    url: https://www.esdm.go.id/en/media-center/news-archives/pengalihan-subsidi-bbm-demi-subsidi-tepat-sasaran-dan-antisipasi-gejolak-minyak-dunia
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: esdm-presiden-ri-resmikan-plts-terapung
+    title: Presiden RI Resmikan PLTS Terapung Terbesar di Asia Tenggara
+    publisher: Kementerian ESDM
+    url: https://www.esdm.go.id/id/media-center/arsip-berita/presiden-ri-resmikan-plts-terapung-terbesar-di-asia-tenggara
+    type: html
+    published: 2023-11-09
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: fiskal-kemenkeu-dukungan-apbn-untuk-umkm
+    title: Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP
+    publisher: Kementerian Keuangan
+    url: https://fiskal.kemenkeu.go.id/publikasi/siaran-pers-detil/333
+    type: html
+    published: 2021-10-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: fiskal-kemenkeu-kemiskinan-semakin-turun
+    title: Kemiskinan Semakin Turun Menuju Prapandemi, Neraca Perdagangan Tetap Surplus
+    publisher: Kementerian Keuangan
+    url: https://fiskal.kemenkeu.go.id/publikasi/siaran-pers-detil/512
+    type: html
+    published: 2023-07-18
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: fiskal-kemenkeu-kinerja-perekonomian
+    title: Kinerja Perekonomian Indonesia di 2023 Tumbuh Kuat di Tengah Perlambatan Ekonomi Global
+    publisher: Kementerian Keuangan
+    url: https://fiskal.kemenkeu.go.id/publikasi/siaran-pers-detil/556
+    type: html
+    published: 2024-02-07
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: fiskal-kemenkeu-kinerja-pertumbuhan-ekonomi
+    title: Kinerja Pertumbuhan Ekonomi Indonesia Terjaga di Tengah Perlambatan Ekonomi Global
+    publisher: Kementerian Keuangan
+    url: https://fiskal.kemenkeu.go.id/publikasi/siaran-pers-detil/540
+    type: html
+    published: 2023-11-07
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: goto-2026-q3
+    title: GoTo Records Third Consecutive Quarter of Net Profit as it Reports Third Quarter Earnings
+    publisher: PT GoTo Gojek Tokopedia Tbk
+    url: https://www.gotocompany.com/en/news/press/earnings-q3-2026
+    type: html
+    period: Q3-2026
+    published: 2026-10-29
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: goto-records-another-quarter-of-net-profit-as
+    title: GoTo Records Another Quarter of Net Profit as it Reports 2026 Second Quarter Earnings
+    publisher: PT GoTo Gojek Tokopedia Tbk
+    url: https://www.gotocompany.com/en/news/press/goto-records-another-quarter-of-net-profit-as-it-reports-2026-second-quarter-earnings
+    type: html
+    published: 2026-07-29
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: indofood-2026-1h
+    title: Indofood Financial Results for The Period Ended 30 June 2026
+    publisher: PT Indofood Sukses Makmur Tbk
+    url: https://www.indofood.com/menu/financial-press-releases/indofood-financial-results-for-the-period-ended-30-june-2026
+    type: html
+    period: 1H-2026
+    published: 2026-07-31
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: indofood-2026-9m
+    title: Indofood Financial Results For the Period Ended 30 September 2026
+    publisher: PT Indofood Sukses Makmur Tbk
+    url: https://www.indofood.com/menu/financial-press-releases/indofood-financial-results-for-the-period-ended-30-september-2026
+    type: html
+    period: 9M-2026
+    published: 2026-10-30
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: indosat-2026-9m
+    title: 'PT Indosat Tbk dan Entitas Anak: Laporan Keuangan Konsolidasian Interim 30 September 2026 (direviu)'
+    publisher: PT Indosat Tbk
+    url: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+    type: pdf
+    fetch: manual
+    period: 9M-2026
+    published: 2026-10-28
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'The site refuses automated readers: download the PDF.'
+
+  - id: indosat-2026-1h
+    title: 'PT Indosat Tbk: Semester Pertama 2026'
+    publisher: PT Indosat Tbk
+    url: https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202607/fd10aa39d2_62ddfbc272.pdf
+    type: pdf
+    fetch: manual
+    period: 1H-2026
+    published: 2026-07-28
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'The site refuses automated readers: download the PDF.'
+
+  - id: jakarta-gubernur-pramono-tetapkan-ump-2027
+    title: Gubernur Pramono Tetapkan UMP Jakarta 2027 Sebesar Rp6,13 Juta, Naik 7,10 Persen
+    publisher: Pemerintah Provinsi DKI Jakarta
+    url: https://www.jakarta.go.id/siaran-pers/7232-SP-HMS-11-2026
+    type: html
+    published: 2026-11-20
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jakarta-presiden-prabowo-resmikan-lrt-kelapa
+    title: Presiden Prabowo Resmikan LRT Kelapa Gading–Manggarai bersama Gubernur Pramono, Perkuat Konektivitas Transportasi Jakarta
+    publisher: Pemerintah Provinsi DKI Jakarta
+    url: https://www.jakarta.go.id/siaran-pers/7039-SP-HMS-09-2026
+    type: html
+    published: 2026-09-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jdih-kemenkeu-4-pmk-03-2021-pembayaran-bea
+    title: 4/PMK.03/2021 - Pembayaran Bea Meterai, Ciri Umum dan Ciri Khusus Meterai Tempel, Meterai Dalam Bentuk Lain, dan Penentuan Keabsahan Meterai, Serta Pemeteraian Kemudian
+    publisher: Kementerian Keuangan
+    url: https://jdih.kemenkeu.go.id/dok/4-pmk-03-2021/summary
+    type: html
+    published: 2021-01-19
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jdih-kemenkeu-uu-10-tahun-2020-bea-meterai
+    title: UU 10 TAHUN 2020 - Bea Meterai
+    publisher: Kementerian Keuangan
+    url: https://jdih.kemenkeu.go.id/dok/uu-10-tahun-2020
+    type: html
+    published: 2020-10-26
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jdih-kemenkeu-uu-27-tahun-2022-perlindungan
+    title: UU 27 TAHUN 2022 - Perlindungan Data Pribadi
+    publisher: Kementerian Keuangan
+    url: https://jdih.kemenkeu.go.id/dok/uu-27-tahun-2022
+    type: html
+    published: 2022-10-17
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jdih-komdigi-undang-undang-nomor-27-tahun
+    title: Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi
+    publisher: Kementerian Komunikasi dan Digital
+    url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang+nomor+27+tahun+202
+    type: html
+    fetch: manual
+    published: 2022-10-17
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'robots.txt asks AI crawlers to stay away: save the page by hand.'
+
+  - id: jogja-imigrasi-paspor-masa-berlaku-10-tahun
+    title: Paspor Masa Berlaku 10 Tahun Diterbitkan Mulai 12 Oktober 2022
+    publisher: Direktorat Jenderal Imigrasi
+    url: https://jogja.imigrasi.go.id/paspor-masa-berlaku-10-tahun-diterbitkan-mulai-12-oktober-2022/
+    type: html
+    published: 2022-10-11
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemendag-harga-referensi-cpo-desember-turun-2
+    title: 'Kemendag: Harga Referensi CPO Desember Turun 2,83 Persen'
+    publisher: Kementerian Perdagangan
+    url: https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen
+    type: html
+    published: 2026-12-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemendag-hr-cpo-dan-hpe-biji-kakao-terkoreksi
+    title: HR CPO dan HPE Biji Kakao Terkoreksi, HPE Getah Pinus Naik, HPE Produk Kulit Tetap, dan HPE Produk Kayu Bervariasi
+    publisher: Kementerian Perdagangan
+    url: https://www.kemendag.go.id/berita/siaran-pers/hr-cpo-dan-hpe-biji-kakao-terkoreksi-hpe-getah-pinus-naik-hpe-produk-kulit-tetap-dan-hpe-produk-kayu-bervariasi
+    type: html
+    published: 2026-11-30
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemendag-konferensi-pers-permendag-nomor-18
+    title: Konferensi Pers Permendag Nomor 18 Tahun 2024
+    publisher: Kementerian Perdagangan
+    url: https://www.kemendag.go.id/berita/foto/konferensi-pers-permendag-nomor-18-tahun-2024
+    type: html
+    published: 2024-08-19
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemendag-perdagangan-oktober-2026-surplus-usd
+    title: Perdagangan Oktober 2026 Surplus USD 1,65 Miliar, Ekspor Tumbuh 15,08 Persen YoY
+    publisher: Kementerian Perdagangan
+    url: https://www.kemendag.go.id/berita/siaran-pers/perdagangan-oktober-2026-surplus-usd-165-miliar-ekspor-tumbuh-1508-persen-yoy
+    type: html
+    published: 2026-12-02
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemenkeu-menkeu-apbn-terus-menumbuhkan
+    title: 'Menkeu: APBN Terus Menumbuhkan, Melindungi, dan Dijaga Tetap Kredibel'
+    publisher: Kementerian Keuangan
+    url: https://www.kemenkeu.go.id/informasi-publik/publikasi/berita-utama/APBN-Terus-Menumbuhkan-Melindungi-Kredibel
+    type: html
+    fetch: manual
+    published: 2026-12-14
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: kemenkopmk-pemerintah-tetapkan-18-hari-libur
+    title: Pemerintah Tetapkan 18 Hari Libur Nasional dan 8 Cuti Bersama Tahun 2027
+    publisher: Kemenko PMK
+    url: https://www.kemenkopmk.go.id/pemerintah-tetapkan-18-hari-libur-nasional-dan-8-cuti-bersama-tahun-2027
+    type: html
+    published: 2026-09-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemenkopmk-pemerintah-tetapkan-hari-libur
+    title: Pemerintah Tetapkan Hari Libur Nasional dan Cuti Bersama Tahun 2024
+    publisher: Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan
+    url: https://www.kemenkopmk.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2024
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemenpar-menteri-pariwisata-dorong-bina
+    title: Menteri Pariwisata Dorong BINA Indonesia Great Sale 2026 Jadi Magnet Wisata Belanja
+    publisher: Kementerian Pariwisata
+    url: https://kemenpar.go.id/berita/siaran-pers-menteri-pariwisata-dorong-bina-indonesia-great-sale-2026-jadi-magnet-wisata-belanja
+    type: html
+    fetch: manual
+    published: 2026-12-09
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: kemenpora-indonesia-raih-5-emas-dan-lampaui
+    title: 'Indonesia Raih 5 Emas dan Lampaui Target Asian Games 2026, Menpora Erick: Capaian Cabor Unggulan Jadi Arah Pembinaan Menuju Olimpiade'
+    publisher: Kemenpora
+    url: https://www.kemenpora.go.id/detail/7248/indonesia-raih-5-emas-dan-lampaui-target-asian-games-2026-menpor
+    type: html
+    fetch: manual
+    published: 2026-10-04
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'The site refuses automated readers: save the page.'
+
+  - id: kemenpora-kaleidoskop-2026-indonesia-raih-112
+    title: 'Kaleidoskop 2026: Indonesia Raih 112 Medali di Asian Games dan Asian Para Games Aichi-Nagoya'
+    publisher: Kemenpora
+    url: https://www.kemenpora.go.id/detail/7533/kaleidoskop-2026-indonesia-raih-112-medali-di-asian-games-dan-as
+    type: html
+    fetch: manual
+    published: 2026-12-07
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'The site refuses automated readers: save the page.'
+
+  - id: komdigi-data-realisasi-investasi-periode
+    title: Data Realisasi Investasi Periode Januari-Desember 2023
+    publisher: Kementerian Komunikasi dan Digital
+    url: https://www.komdigi.go.id/berita/artikel-gpr/detail/data-realisasi-investasi-periode-januari-desember-2023
+    type: html
+    fetch: manual
+    published: 2024-01-25
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: komdigi-dua-tahun-pemerintahan-presiden
+    title: Dua Tahun Pemerintahan Presiden Prabowo, Investasi Tembus Rp3.923,2 Triliun dan Serap 5,49 Juta Tenaga Kerja
+    publisher: Kementerian Komunikasi dan Digital
+    url: https://www.komdigi.go.id/berita/artikel-gpr/detail/dua-tahun-pemerintahan-presiden-prabowo-investasi-tembus-rp39232-triliun-dan-serap-549-juta-tenaga-kerja
+    type: html
+    fetch: manual
+    published: 2026-10-20
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: lps-faq-lembaga-penjamin-simpanan
+    title: FAQ - LPS - Lembaga Penjamin Simpanan
+    publisher: Lembaga Penjamin Simpanan
+    url: https://lps.go.id/faq/
+    type: html
+    fetch: manual
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'robots.txt asks AI crawlers to stay away: save the page by hand.'
+
+  - id: lps-jaga-efektivitas-penjaminan-dan-dukung
+    title: Jaga Efektivitas Penjaminan dan Dukung Stabilitas Sistem Keuangan, LPS Menyesuaikan TBP di Bank Umum dan BPR Serta Pertahankan TBP Valas
+    publisher: Lembaga Penjamin Simpanan
+    url: https://lps.go.id/jaga-efektivitas-penjaminan-dan-dukung-stabilitas-sistem-keuangan-lps-menyesuaikan-tbp-di-bank-umum-dan-bpr-serta-pertahankan-tbp-valas/
+    type: html
+    fetch: manual
+    published: 2026-11-30
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'robots.txt asks AI crawlers to stay away: save the page by hand.'
+
+  - id: lps-lembaga-penjamin-simpanan
+    title: LPS - Lembaga Penjamin Simpanan
+    publisher: Lembaga Penjamin Simpanan
+    url: https://lps.go.id/
+    type: html
+    fetch: manual
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'robots.txt asks AI crawlers to stay away: save the page by hand.'
+
+  - id: mandiri-2026-1h
+    title: Penyaluran Kredit dan Sinergi Ekosistem Penggerak Ekonomi Negeri Antarkan Laba Bersih Bank Mandiri ke Rp30,4 Triliun pada Kuartal II 2026
+    publisher: PT Bank Mandiri (Persero) Tbk
+    url: https://www.bankmandiri.co.id/en/press-detail?primaryKey=602867717&backUrl=%2Fen%2Fpress
+    type: html
+    period: 1H-2026
+    published: 2026-07-23
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mandiri-2026-q1
+    title: Bank Mandiri Catat Laba Bersih Rp15,4 Triliun di Kuartal I 2026, Kukuhkan Peran sebagai Mitra Strategis Pemerintah
+    publisher: PT Bank Mandiri (Persero) Tbk
+    url: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=576110504&backUrl=%2Fen%2Fpress
+    type: html
+    period: Q1-2026
+    published: 2026-04-21
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mandiri-ditopang-fundamental-solid-rupst-bank
+    title: Ditopang Fundamental Solid, RUPST Bank Mandiri Restui Dividen, Buyback, dan Penyegaran Pengurus, Bukti Kontribusi untuk Negeri
+    publisher: PT Bank Mandiri (Persero) Tbk
+    url: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=578838353&backUrl=%2Fen%2Fpress
+    type: html
+    published: 2026-04-29
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-kemenkeu-apbn-2027-disahkan-ini
+    title: APBN 2027 Disahkan, Ini Makna APBN yang Menumbuhkan, Melindungi, dan Kredibel
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+    type: html
+    published: 2026-10-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-kemenkeu-ekonomi-ri-2026-tumbuh
+    title: Ekonomi RI 2026 Tumbuh 5,45%, Pemerintah Siapkan Stimulus 2027
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/ekonomi-ri-2026-tumbuh-545-pemerintah-siapkan-stimulus-2027
+    type: html
+    published: 2026-12-17
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-kemenkeu-kenaikan-tarif-ppn
+    title: Kenaikan Tarif PPN dalam Kerangka Reformasi Perpajakan
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/kenaikan-tarif-ppn-dalam-kerangka-reformasi-perpajakan
+    type: html
+    published: 2022-04-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-kemenkeu-lekas-bersiap-apbn
+    title: Lekas Bersiap, APBN 2024 Segera Dimulai
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/lekas-bersiap-apbn-2024-segera-dimulai
+    type: html
+    published: 2023-12-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-kemenkeu-realisasi-belanja
+    title: 'Realisasi Belanja Negara Rp3.383,7 T: APBN Tetap Jadi Peredam Guncangan'
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/realisasi-belanja-negara-rp33837-t-apbn-tetap-jadi-peredam-guncangan
+    type: html
+    published: 2026-12-22
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: menpan-seleksi-cpns-2026-segera-dibuka-total
+    title: Seleksi CPNS 2026 Segera Dibuka, Total Kebutuhan Sebesar 154.052
+    publisher: Kementerian PANRB
+    url: https://www.menpan.go.id/posts/seleksi-cpns-2026-segera-dibuka-total-kebutuhan-sebesar-154052
+    type: html
+    fetch: manual
+    published: 2026-11-25
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: migas-esdm-kenaikan-harga-minyak-dunia-dorong
+    title: Kenaikan Harga Minyak Dunia Dorong ICP Oktober 2026 ke angka US$ 117,24 per Barel
+    publisher: Ditjen Migas Kementerian ESDM
+    url: https://migas.esdm.go.id/post/Kenaikan-Harga-Minyak-Dunia-Dorong-ICP-Oktober-2026-ke-angka-US-117-24-per-Barel
+    type: html
+    published: 2026-11-11
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ojk-november-2026-board-of-commissioners
+    title: November 2026 Board of Commissioners Meeting, Financial Services Sector Remains Stable, Integrity Enforcement in the Financial Services Sector Carried Out Consistently
+    publisher: Otoritas Jasa Keuangan
+    url: https://ojk.go.id/en/berita-dan-kegiatan/siaran-pers/Pages/OJK-Board-of-Commissioners-Monthly-Meeting-November-2026.aspx
+    type: html
+    published: 2026-12-10
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ojk-pengaturan-bunga-pinjaman-daring-untuk
+    title: 'OJK: Pengaturan Bunga Pinjaman Daring untuk Lindungi Konsumen'
+    publisher: Otoritas Jasa Keuangan
+    url: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Pengaturan-Bunga-Pinjaman-Daring-untuk-Lindungi-Konsumen.aspx
+    type: html
+    published: 2025-05-20
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ojk-penyesuaian-batasan-manfaat-ekonomi-serta
+    title: Penyesuaian Batasan Manfaat Ekonomi Serta Penguatan Pengaturan Pinjaman Daring dan Skema Buy Now Pay Later Bagi Perusahaan Pembiayaan
+    publisher: Otoritas Jasa Keuangan
+    url: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/LPBBTI-dan-BNPL.aspx
+    type: html
+    published: 2024-12-31
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ojk-sektor-jasa-keuangan-terjaga-stabil
+    title: Sektor Jasa Keuangan Terjaga Stabil, Penegakan Integritas Sektor Jasa Keuangan Dilakukan Secara Konsisten
+    publisher: Otoritas Jasa Keuangan
+    url: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/RDKB-November-2026.aspx
+    type: html
+    published: 2026-12-08
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: papuabaratdayaprov-provinsi-papua-barat-daya
+    title: Provinsi Papua Barat Daya Diresmikan, Indonesia Sekarang Miliki 38 Provinsi
+    publisher: Pemerintah Provinsi Papua Barat Daya
+    url: https://papuabaratdayaprov.go.id/berita/9/provinsi-papua-barat-daya-diresmikan-indonesia-sekarang-miliki-38-provinsi.html
+    type: html
+    published: 2022-12-09
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: peraturan-bpk-lembaga-penjamin-simpanan-nomor
+    title: Peraturan Lembaga Penjamin Simpanan Nomor 1 Tahun 2023
+    publisher: Lembaga Penjamin Simpanan
+    url: https://peraturan.bpk.go.id/Download/311230/peraturan-lps-no-1-tahun-2023.pdf
+    type: pdf
+    fetch: manual
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'The site refuses automated readers: download the PDF.'
+
+  - id: satudata-kemenpar-satu-data-pariwisata
+    title: Satu Data Pariwisata
+    publisher: Kementerian Pariwisata
+    url: https://satudata.kemenpar.go.id/
+    type: html
+    fetch: manual
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+    note: 'Built by scripts in the browser: open the page and save it (Ctrl+S, or print to PDF).'
+
+  - id: setkab-hasil-sensus-penduduk-2020-bps-meski
+    title: 'Hasil Sensus Penduduk 2020; BPS: Meski Lambat, Ada Pergeseran Penduduk Antarpulau'
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/hasil-sensus-penduduk-2020-bps-meski-lambat-ada-pergeseran-penduduk-antarpulau/
+    type: html
+    published: 2021-01-23
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setkab-home-minister-inaugurates-new-province
+    title: Home Minister Inaugurates New Province in Papua
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/en/home-minister-inaugurates-new-province-in-papua/
+    type: html
+    published: 2022-12-09
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setkab-ke-purwakarta-presiden-akan-resmikan
+    title: Ke Purwakarta, Presiden Akan Resmikan PLTS Terapung Cirata
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/ke-purwakarta-presiden-akan-resmikan-plts-terapung-cirata/
+    type: html
+    published: 2023-11-09
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setkab-pemerintah-alihkan-subsidi-bbm-agar
+    title: Pemerintah Alihkan Subsidi BBM Agar Lebih Tepat Sasaran
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/pemerintah-alihkan-subsidi-bbm-agar-lebih-tepat-sasaran/
+    type: html
+    published: 2022-09-03
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setkab-pemerintah-tetapkan-hari-libur
+    title: Pemerintah Tetapkan Hari Libur Nasional dan Cuti Bersama Tahun 2024
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2024/
+    type: html
+    published: 2023-09-12
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setkab-penghasilan-sampai-rp-54-juta-tahun
+    title: Penghasilan Sampai Rp 54 Juta/Tahun Kini Tidak Kena Pajak
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/penghasilan-sampai-rp-54-jutatahun-kini-tidak-kena-pajak/
+    type: html
+    published: 2016-06-30
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setkab-setelah-surabaya-presiden-jokowi
+    title: Setelah Surabaya, Presiden Jokowi Sosialisasikan PPh Final UMKM 0,5% di Bali
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/setelah-surabaya-presiden-jokowi-sosialisasikan-pph-final-umkm-05-di-bali/
+    type: html
+    published: 2018-06-23
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setkab-uu-sudah-diteken-presiden-usia-minimal
+    title: UU Sudah Diteken Presiden, Usia Minimal Perkawinan Kini 19 Tahun Untuk Pria dan Wanita
+    publisher: Sekretariat Kabinet RI
+    url: https://setkab.go.id/uu-sudah-diteken-presiden-usia-minimal-perkawinan-kini-19-tahun-untuk-pria-dan-wanita/
+    type: html
+    published: 2019-10-24
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setneg-inilah-skb-3-menteri-libur-nasional
+    title: Inilah SKB 3 Menteri Libur Nasional dan Cuti Bersama 2027
+    publisher: Kementerian Sekretariat Negara
+    url: https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027/
+    type: html
+    published: 2026-09-15
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setneg-pemerintah-perpanjang-pendaftaran-cpns
+    title: Pemerintah Perpanjang Pendaftaran CPNS 2026 hingga 27 Desember, Simak Lini Masanya
+    publisher: Kementerian Sekretariat Negara
+    url: https://www.setneg.go.id/baca/index/pemerintah_perpanjang_pendaftaran_cpns_2026_hingga_27_desember_simak_lini_masanya
+    type: html
+    published: 2026-12-23
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setneg-presiden-prabowo-resmikan-lrt-kelapa
+    title: Presiden Prabowo Resmikan LRT Kelapa Gading–Manggarai, Perkuat Simpul Transportasi Terpadu Jakarta
+    publisher: Kementerian Sekretariat Negara
+    url: https://www.setneg.go.id/baca/index/presiden_prabowo_resmikan_lrt_kelapa_gading_manggarai_perkuat_simpul_transportasi_terpadu_jakarta_1
+    type: html
+    published: 2026-09-16
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setneg-realisasi-investasi-tembus-rp1-539-2
+    title: Realisasi Investasi Tembus Rp1.539,2 Triliun hingga September 2026, Serap 2,19 Juta Tenaga Kerja
+    publisher: Kementerian Sekretariat Negara
+    url: https://www.setneg.go.id/baca/index/realisasi_investasi_tembus_rp15392_triliun_hingga_september_2026_serap_219_juta_tenaga_kerja
+    type: html
+    published: 2026-10-19
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setneg-ruu-apbn-2027-resmi-disahkan-fokus
+    title: RUU APBN 2027 Resmi Disahkan, Fokus pada Delapan Klaster Program Kerja Prioritas Nasional
+    publisher: Kementerian Sekretariat Negara
+    url: https://setneg.go.id/baca/index/ruu_apbn_2027_resmi_disahkan_fokus_pada_delapan_klaster_program_kerja_prioritas_nasional
+    type: html
+    published: 2026-10-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setneg-seleksi-cpns-2026-dibuka-27-november
+    title: Seleksi CPNS 2026 Dibuka 27 November, Pemerintah Siapkan 154.052 Formasi
+    publisher: Kementerian Sekretariat Negara
+    url: https://setneg.go.id/baca/index/seleksi_cpns_2026_dibuka_27_november_pemerintah_siapkan_154052_formasi
+    type: html
+    published: 2026-11-25
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: telkom-2026-1h
+    title: 'Akselerasi Transformasi TLKM 30: Pendapatan, EBITDA, dan Laba Bersih Normalisasi Telkom Tumbuh Kuat di Paruh Pertama 2026'
+    publisher: PT Telkom Indonesia (Persero) Tbk
+    url: https://www.telkom.co.id/sites/berita/id_ID/news/laporan-keuangan-telkom-semester-i-2026-akselerasi-transformasi-tlkm-30-pendapatan-ebitda-dan-laba-bersih-normalisasi-telkom-tumbuh-kuat-di-paruh-pertama-2026-3861
+    type: html
+    period: 1H-2026
+    published: 2026-07-31
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: telkom-2026-9m
+    title: Kinerja Makin Menguat, Telkom Raup Pendapatan Rp113,5 Triliun melalui Pertumbuhan Empat Segmen Bisnis Utama
+    publisher: PT Telkom Indonesia (Persero) Tbk
+    url: https://www.telkom.co.id/sites/berita/id_ID/news/laporan-keuangan-telkom-kuartal-iii-2026-kinerja-makin-menguat-telkom-raup-pendapatan-rp1135-triliun-melalui-pertumbuhan-empat-segmen-bisnis-utama-4042
+    type: html
+    period: 9M-2026
+    published: 2026-11-02
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: telkom-investor-relations
+    title: Investor Relations
+    publisher: PT Telkom Indonesia (Persero) Tbk
+    url: https://www.telkom.co.id/sites/investor-relations/en_US/page/overview-investor-1051
+    type: html
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  # Similar documents that no item uses: neighbouring months, years, rules and companies. Without
+  # them the retrieval test would choose only among right answers. Links are from official pages.
+
+  - id: bca-jadwal-operasional-nataru
+    title: Senantiasa Layani Nasabah, Ini Jadwal Operasional BCA pada Libur dan Cuti Bersama Natal, Tahun Baru dan Isra Mikraj
+    publisher: PT Bank Central Asia Tbk
+    url: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/12/21/10/53/jadwal-operasional-bca-pada-libur-dan-cuti-bersama-natal-tahun-baru-dan-isra-mikraj
+    type: html
+    published: 2026-12-21
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-koordinasi-fiskal-moneter-2027
+    title: Koordinasi Kebijakan Fiskal dan Moneter antara Kementerian Keuangan dan Bank Indonesia Tahun 2027
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827626.aspx
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-peringkat-ri-bbb-plus
+    title: R&I Mengafirmasi Peringkat Indonesia pada BBB+ dengan Outlook Stabil
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827526.aspx
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bi-uang-beredar-november-2026
+    title: Uang Beredar Tumbuh Positif pada November 2026
+    publisher: Bank Indonesia
+    url: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827726.aspx
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: biroumum-jakarta-ump-dki-2023
+    title: Pemprov DKI Jakarta Tetapkan UMP DKI Tahun 2023, Naik Jadi 4,9 Juta Rupiah
+    publisher: Pemprov DKI Jakarta
+    url: https://biroumum.jakarta.go.id/news_web/detailnews/pemprov-dki-jakarta-tetapkan-ump-dki-tahun-2023-naik-jadi-49-juta-rupiah
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-cuaca-ekstrem-nataru
+    title: 'BMKG: Waspada Cuaca Ekstrem Periode Libur Nataru, Terus Pantau Kondisi Cuaca!'
+    publisher: BMKG
+    url: https://www.bmkg.go.id/siaran-pers/bmkg-waspada-cuaca-ekstrem-periode-libur-nataru-terus-pantau-kondisi-cuaca
+    type: html
+    published: 2026-12-21
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-iklim-2027
+    title: Iklim 2027 Bersifat Normal hingga Lebih Basah, BMKG Dorong Optimalkan Potensi di Berbagai Sektor
+    publisher: BMKG
+    url: https://www.bmkg.go.id/siaran-pers/iklim-2027-bersifat-normal-dan-lebih-basah-bmkg-dorong-optimalkan-potensi-di-berbagai-sektor
+    type: html
+    published: 2026-12-15
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-ulasan-gempa-bogor
+    title: Ulasan Guncangan Tanah Akibat Gempabumi Bogor 15 Oktober 2026
+    publisher: BMKG
+    url: https://www.bmkg.go.id/gempabumi/ulasan-guncangan-tanah/ulasan-guncangan-tanah-akibat-gempabumi-bogor-15-oktober-2026
+    type: html
+    published: 2026-10-15
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-ulasan-gempa-kodi
+    title: Ulasan Guncangan Tanah Akibat Gempabumi Kodi, Sumba Barat Daya 4 Oktober 2026
+    publisher: BMKG
+    url: https://www.bmkg.go.id/gempabumi/ulasan-guncangan-tanah/ulasan-guncangan-tanah-akibat-gempabumi-kodi-sumba-barat-daya-4-oktober-2026
+    type: html
+    published: 2026-10-04
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: bmkg-ulasan-gempa-selayar
+    title: Ulasan Guncangan Tanah Akibat Gempabumi Kepulauan Selayar 1 Oktober 2026
+    publisher: BMKG
+    url: https://www.bmkg.go.id/gempabumi/ulasan-guncangan-tanah/ulasan-guncangan-tanah-akibat-gempabumi-kepulauan-selayar-1-oktober-2026
+    type: html
+    published: 2026-10-01
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: esdm-stok-bbm-nataru
+    title: Antisipasi Kenaikan Kebutuhan Nataru, Pemerintah Tambah Stok BBM sejak...
+    publisher: Kementerian ESDM
+    url: https://www.esdm.go.id/id/media-center/arsip-berita/antisipasi-kenaikan-kebutuhan-nataru-pemerintah-tambah-stok-bbm-sejak-november
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: indosat-rilis-2026-1h
+    title: Indosat Ooredoo Hutchison Delivers Double-Digit Growth, Accelerating Its AI-Led Transformation
+    publisher: PT Indosat Tbk
+    url: https://ioh.co.id/en/contents?slug=indosat-ooredoo-hutchison-delivers-double-digit-growth-accelerating-its-ai-led-transformation
+    type: html
+    period: 1H-2026
+    published: 2026-07-28
+    license_note: Company publication for investors. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jdih-kemenkeu-pmk-78-tahun-2024
+    title: PMK 78 TAHUN 2024 - Ketentuan Pelaksanaan Bea Meterai
+    publisher: Kementerian Keuangan
+    url: https://jdih.kemenkeu.go.id/dok/pmk-78-tahun-2024
+    type: html
+    published: 2024-10-18
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jdih-kemenkeu-pp-3-tahun-2022
+    title: PP 3 TAHUN 2022 - Pemberian Fasilitas Pembebasan dari Pengenaan Bea Meterai
+    publisher: Kementerian Keuangan
+    url: https://jdih.kemenkeu.go.id/dok/pp-3-tahun-2022
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: jdih-kemenkeu-uu-13-tahun-1985
+    title: UU 13 TAHUN 1985
+    publisher: Kementerian Keuangan
+    url: https://jdih.kemenkeu.go.id/dok/uu-13-tahun-1985
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: kemendag-stimulus-ekonomi-2026-2027
+    title: Rapat Koordinasi Pelaksanaan Stimulus Ekonomi 2026–2027 dan Ratifikasi Perjanjian Perdagangan Internasional
+    publisher: Kementerian Perdagangan
+    url: https://www.kemendag.go.id/berita/foto/rapat-koordinasi-pelaksanaan-stimulus-ekonomi-2026-2027-dan-ratifikasi-perjanjian-perdagangan-internasional-1798034024
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-apbn-bantalan-tangga
+    title: 'Dari Bantalan Menjadi Tangga: Memastikan APBN Melindungi dan Menumbuhkan'
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/dari-bantalan-menjadi-tangga-memastikan-apbn-melindungi-dan-menumbuhkan
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-ekonomi-tumbuh-konsumsi-investasi
+    title: Bukan Cuma Belanja Pemerintah, Ekonomi Tumbuh karena Konsumsi dan Investasi
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/bukan-cuma-belanja-pemerintah-ekonomi-tumbuh-karena-konsumsi-dan-investasi
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-pembiayaan-apbn-2025
+    title: Pembiayaan Anggaran dan Pembiayaan Investasi Pada APBN 2025
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/pembiayaan-anggaran-dan-pembiayaan-investasi-pada-apbn-2025
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: mediakeuangan-prospek-ekonomi-2023
+    title: Prospek Cerah Perekonomian Indonesia 2023
+    publisher: Kementerian Keuangan
+    url: https://mediakeuangan.kemenkeu.go.id/article/show/prospek-cerah-perekonomian-indonesia-2023
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: migas-esdm-harga-minyak-mentah-icp
+    title: Harga Minyak Mentah (ICP)
+    publisher: Ditjen Migas Kementerian ESDM
+    url: https://migas.esdm.go.id/post/harga-minyak-mentah
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ojk-pojk-26-tahun-2026
+    title: OJK Perkuat Kepastian Hukum Pengajuan Keberatan Atas Sanksi di Sektor Jasa Keuangan Melalui POJK Nomor 26 Tahun 2026
+    publisher: Otoritas Jasa Keuangan
+    url: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Perkuat-Kepastian-Hukum-Pengajuan-Keberatan-Atas-Sanksi-di-Sektor-Jasa-Keuangan-Melalui-POJK-Nomor-26-Tahun-2026.aspx
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: ojk-sanksi-transaksi-dssa
+    title: OJK Sanksi Tiga Perusahaan Efek dan Delapan Pihak Terkait Transaksi Saham DSSA
+    publisher: Otoritas Jasa Keuangan
+    url: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Sanksi-Tiga-Perusahaan-Efek-Dan-Delapan-Pihak-Terkait-Transaksi-Saham-DSSA.aspx
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code
+
+  - id: setneg-percepatan-pembangunan-papua
+    title: Presiden Prabowo Tegaskan Percepatan Pembangunan Papua, dari Infrastruktur hingga Penguatan Ketahanan Pangan
+    publisher: Kementerian Sekretariat Negara
+    url: https://www.setneg.go.id/baca/index/presiden_prabowo_tegaskan_percepatan_pembangunan_papua_dari_infrastruktur_hingga_penguatan_ketahanan_pangan
+    type: html
+    license_note: Public page of a government body. Used locally for search; the text is not republished.
+    added_by: code

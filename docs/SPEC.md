@@ -367,7 +367,8 @@ layer:
    `cities.csv`. Indonesia has no daylight saving. The model receives the computed facts as a tool result, for example
    `Jayapura (Papua, WIT, UTC+9): Rabu, 16 Desember 2026, 17.30 WIT`.
 3. **Retrieval** (`retrieval.py`): hybrid BM25 plus dense embeddings (`BAAI/bge-m3`), merged by reciprocal rank
-   fusion (k = 60), filtered by `as_of` when present. Returns chunks with URL, publisher, date and period.
+   fusion (k = 60, 50 candidates from each ranking). The corpus is frozen at one snapshot date (section 12), which
+   stands in for a filter by each item's `as_of`. Returns chunks with URL, publisher, date and period.
    An item's own `context_docs` are searched alongside the corpus, so synthetic `periode` items work in layer mode.
 4. **Calculator and period guard** (`period.py`): when the question asks for a quarter and the evidence gives
    year-to-date figures, compute quarter = YTD - previous YTD and pass the working to the model; after generation,
@@ -390,17 +391,34 @@ Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval
 
 ## 12. Corpus
 
-- Sources listed in `configs/corpus.yaml`: `id`, `publisher`, `url`, `type` (pdf, html, json), `period`,
-  `published`, `license_note`, `added_by`.
-- v0.1 sources: quarterly results of about 10 IDX-listed companies from their investor-relations pages
-  (downloaded by Krish), BPS press releases or WebAPI tables (free key from `webapi.bps.go.id`), BMKG earthquake
-  feeds (`https://www.bmkg.go.id/publik/gempa`, `/publik/gempa/m5`, `/publik/gempa/dirasakan`; BMKG must be credited
-  as the data source and the limit is 60 requests per minute per IP), and disaster or forestry agency releases.
-- Pipeline: `indoground corpus fetch` (only sources with `type: json` or an API) -> raw files in
-  `data/corpus/raw/` (gitignored) -> text extraction (`pypdf`, `beautifulsoup4`) -> chunks of about 350 words with
-  50-word overlap, tables kept whole -> `data/corpus/chunks.jsonl` (gitignored) -> indexes in `data/corpus/index/`.
-- Freeze: `corpus build` records a snapshot date; items' `as_of` must be on or before it.
-- Licensing: do not publish raw documents or chunk text. Publish only `configs/corpus.yaml` and the code.
+- Sources are listed in `configs/corpus.yaml`: `id`, `title`, `publisher`, `url`, `type` (pdf, html, json), `fetch`
+  (auto, bps_api, manual), `period`, `published`, `license_note`, `added_by`. Only hosts in
+  `configs/sources_allowlist.yaml` are accepted, and `added_by` is `code` or a person's name.
+- v0.1 sources: the official pages behind the verified items; half-year and nine-month results of 8 IDX-listed
+  companies; BPS press releases through the WebAPI (free key from `webapi.bps.go.id`); the three BMKG earthquake
+  feeds (`autogempa`, `gempaterkini`, `gempadirasakan`); and similar documents that no item uses (other months,
+  years, rules and companies), so that the retrieval test does not choose only among right answers.
+- `corpus fetch` saves the `auto` and `bps_api` sources in `data/corpus/raw/` with a `.meta.json` (final URL, time,
+  sha256). It never saves a page again unless `--force` is given. It reads each site's `robots.txt` first and stays
+  away when the file is closed to it, is unreadable, or asks AI crawlers to stay out. It waits 2 seconds between
+  pages of one host, leaves a host alone after two pages without an answer, checks certificates, and
+  accepts redirects only to official hosts. BMKG allows 60 requests per minute per IP. Sources it may not or
+  cannot read are `manual`: a person opens the link and saves it as `data/corpus/raw/<id>.html` or `<id>.pdf`.
+- Credit: earthquake data is from BMKG. "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+- `corpus build` extracts text (`pypdf`, `beautifulsoup4`), without menus and link lists, and cuts passages of about
+  350 words with a 50-word overlap. A table stays whole up to 500 words; a longer one is cut between rows and
+  repeats its header row. The indexes see each passage with its title, publisher and report period in words
+  (`9M-2026` is also "kuartal III"). Output: `chunks.jsonl` and `snapshot.json`. Pages with little or no text are reported.
+- `corpus embed` makes the vectors with `bge-m3` through Ollama (`configs/retrieval.yaml` pins the file's sha256).
+  They are stored by text hash in `data/corpus/index/vectors.npz`, so only changed passages are embedded again.
+  `notebooks/kaggle_index.ipynb` does this on Kaggle (14.3); without vectors, search uses keywords only and says so.
+- `corpus search "<query>" [--k 5]` prints the best passages. `corpus eval` measures recall@5: the share of ready
+  items for which a document behind the gold answer is among the first 5 passages. Items without a source in the
+  corpus are listed, not counted. Target: 0.8. Settings are not fitted to the questions that are missed.
+- Freeze: `corpus.yaml` carries the snapshot date. Items' `as_of` must be on or before it, and a document saved
+  or published after it is refused.
+- Licensing: everything in `data/corpus/` is gitignored. Do not publish raw documents or passage text; publish only
+  `configs/corpus.yaml`, the code and the scores.
 
 ## 13. Reports and site
 
@@ -454,6 +472,10 @@ added as input. Cells: clone the repo and `uv sync`; collect the runs; per run `
 `score --provider kaggle`, with one more pass if items are incomplete; `report`; and one zip with the scored
 runs, the verdict caches and the report.
 
+`notebooks/kaggle_index.ipynb` makes the vectors for search by meaning. Its input is a private Kaggle dataset with
+`data/corpus/chunks.jsonl`. Cells: the same setup as the generation notebook; copy the passages; pull `bge-m3`;
+`corpus embed`; `corpus eval`; and one zip with the vectors and the retrieval report, without any passage text.
+
 ### 14.4 Secrets
 
 `ANTHROPIC_API_KEY`, `HF_TOKEN`, `BPS_API_KEY`. Local `.env` (gitignored, with `.env.example` committed),
@@ -468,14 +490,15 @@ indoground/
   README.md  LICENSE  DATA_LICENSE  CITATION.cff  pyproject.toml  uv.lock
   .env.example  .gitignore
   .github/workflows/ci.yml  secrets-scan.yml  publish.yml
-  configs/systems/*.yaml  configs/corpus.yaml  configs/sources_allowlist.yaml  configs/layer/*.yaml
+  configs/systems/*.yaml  configs/corpus.yaml  configs/retrieval.yaml  configs/sources_allowlist.yaml
+  configs/layer/*.yaml
   data/items/{waktu,periode,sumber,terkini,format}.jsonl
   data/reference/zones_by_province.csv  data/reference/cities.csv
   data/seed/items.seed.jsonl
   data/cache/            (url status, extractor and judge caches; gitignored)
   data/corpus/           (raw, chunks, index; gitignored)
   docs/SPEC.md  BUILD_PLAN.md  DATA_GUIDE.md  DATASET_CARD.md  RESULTS.md
-  notebooks/kaggle_generate.ipynb  kaggle_score.ipynb
+  notebooks/kaggle_generate.ipynb  kaggle_score.ipynb  kaggle_index.ipynb
   scripts/pull_models.sh
   src/indoground/
     cli.py  schema.py  io.py  sanity.py  parse_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
@@ -486,7 +509,7 @@ indoground/
     runner.py
     checks/     (registry.py, time.py, numbers.py, math.py, format.py, citations.py, facts.py, abstain.py)
     layer/      (router.py, clock.py, retrieval.py, period.py, verifier.py, formatter.py, pipeline.py)
-    corpus/     (fetch.py, extract.py, chunk.py, index.py)
+    corpus/     (cli.py, sources.py, fetch.py, extract.py, chunk.py, build.py, embed.py, index.py, evaluate.py)
     site/       (build.py, templates/)
   tests/  (test_*.py, fixtures/)
   runs/  (gitignored)  results/  (published results)  reports/
@@ -495,8 +518,8 @@ indoground/
 ## 16. Dependencies
 
 Core: `pydantic>=2.7`, `typer>=0.12`, `httpx>=0.27`, `pyyaml>=6`, `numpy>=1.26`, `pandas>=2.2`, `anthropic` (current),
-`python-dotenv>=1.0`.
-Layer and corpus (optional group `layer`): `rank-bm25>=0.2.2`, `sentence-transformers>=3.0`, `transformers>=4.45`,
-`torch` (CPU wheel locally), `pypdf>=4`, `beautifulsoup4>=4.12`.
+`python-dotenv>=1.0`, `pypdf>=7.4.2`, `beautifulsoup4>=4.15.0`, `rank-bm25>=0.2.2`.
+Layer (optional group `layer`, for the verifier in section 11): `transformers>=4.45`, `torch` (CPU wheel locally).
+Embeddings need no Python package: `bge-m3` is served by Ollama, like the benchmark models.
 Dev: `pytest>=8`, `ruff>=0.6`, `pytest-cov`.
 Pin exact versions in `uv.lock`; record `transformers` and `torch` versions in every manifest.

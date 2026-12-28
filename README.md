@@ -25,6 +25,15 @@ uv run pytest -q
 uv run ruff check . && uv run ruff format --check .
 ```
 
+The search corpus is built locally from official pages; its text is not in the repo:
+
+```bash
+uv run indoground corpus fetch    # lists the documents that have to be saved by hand
+uv run indoground corpus build
+uv run indoground corpus search "inflasi November 2026"
+uv run indoground corpus eval
+```
+
 Real model runs happen on Kaggle GPUs; the laptop runs tests and a mock model. API keys go in `.env`
 (see `.env.example`), never in the repo.
 
@@ -44,6 +53,12 @@ Real model runs happen on Kaggle GPUs; the laptop runs tests and a mock model. A
 - [`docs/SPEC.md`](docs/SPEC.md): schemas, checks, scoring, the layer, deployment
 - [`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md): build phases and acceptance checks
 - [`docs/DATA_GUIDE.md`](docs/DATA_GUIDE.md): how items are written and verified
+
+## Data sources
+
+Every document is listed with its publisher and link in [`configs/corpus.yaml`](configs/corpus.yaml).
+Earthquake data: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika).
+Layanan ini menggunakan API Badan Pusat Statistik (BPS).
 
 ## License
 

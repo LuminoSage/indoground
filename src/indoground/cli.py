@@ -21,6 +21,7 @@ from dotenv import load_dotenv
 from indoground import __version__
 from indoground.allowlist import Allowlist
 from indoground.config import load_system_config
+from indoground.corpus.cli import corpus_app
 from indoground.extract import (
     EXTRACTION_SCHEMA,
     EXTRACTOR_EFFORT,
@@ -273,9 +274,6 @@ def sanity(
     items: ItemsOption = ITEMS_DIR,
 ) -> None:
     """Print one answer per category to catch a broken setup before a full run (SPEC 14.3)."""
-    # Model output can hold any character; a legacy Windows code page must not crash the print.
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="replace")
     try:
         config = load_system_config(system)
         every_item = load_items(items)
@@ -551,11 +549,15 @@ def urls_check(
             typer.echo(f"  {entry.verdict:<11} {entry.status or '-'} {entry.url}")
 
 
+# --- corpus ---------------------------------------------------------------------------------
+
+app.add_typer(corpus_app, name="corpus")
+
+
 # --- Stubs ----------------------------------------------------------------------------------
 
 # Subcommand name -> help text. Order is the order shown in --help.
 STUB_COMMANDS: dict[str, str] = {
-    "corpus": "Fetch, build and search the source corpus.",
     "answer": "Answer one question with the grounding layer.",
     "label": "Export items for manual labelling and measure agreement.",
     "site": "Build the static results site.",
@@ -596,5 +598,8 @@ def main(
     ] = False,
 ) -> None:
     """Open benchmark and grounding layer for Indonesian LLM assistants."""
+    # Windows encodes piped output as cp1252. A "?" there is better than a crash on a bullet.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     # API keys come from the environment; a local .env fills in what is not already set.
     load_dotenv(ENV_FILE, override=False)

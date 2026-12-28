@@ -25,8 +25,8 @@ EXPECTED_COMMANDS = [
     "site",
 ]
 # `data` landed in phase 1, `gen` and `runs` in phase 2, `score`, `report` and `urls` in
-# phase 3, `sanity` in phase 4; the rest are stubs until their phase.
-IMPLEMENTED = {"data", "gen", "runs", "score", "report", "urls", "sanity"}
+# phase 3, `sanity` in phase 4, `corpus` in phase 5; the rest are stubs until their phase.
+IMPLEMENTED = {"data", "gen", "runs", "score", "report", "urls", "sanity", "corpus"}
 EXPECTED_STUBS = [name for name in EXPECTED_COMMANDS if name not in IMPLEMENTED]
 
 runner = CliRunner()
@@ -61,7 +61,7 @@ def test_stub_exits_2_with_message(name: str) -> None:
 
 
 def test_stub_accepts_subcommands_and_options() -> None:
-    result = runner.invoke(app, ["corpus", "fetch", "--force"])
+    result = runner.invoke(app, ["site", "build", "--force"])
     assert result.exit_code == 2
     assert "not implemented yet" in result.output
 

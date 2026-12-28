@@ -1,0 +1,21 @@
+# Retrieval settings (SPEC 11 step 3, SPEC 12). Changing passages or the embedder means building
+# the index again; `corpus search` refuses an index that does not match the passages.
+passages:
+  words: 350
+  overlap: 50
+  max_table_words: 500
+
+fusion:
+  k: 60             # reciprocal rank fusion constant
+  candidates: 50    # how many passages each ranking contributes
+top_k: 5
+
+# BAAI/bge-m3 (MIT), served by Ollama as F16 GGUF, 1.16 GB. Looked up 2026-12-29:
+#   https://ollama.com/library/bge-m3, model layer sha256:daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c
+#   upstream https://huggingface.co/BAAI/bge-m3 at 5617a9f61b028005a4858fdac845db406aefb181
+embedder:
+  model: bge-m3
+  model_file_sha256: daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c
+  base_url: http://localhost:11434
+  context_tokens: 8192
+  batch: 16

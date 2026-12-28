@@ -17,10 +17,13 @@ dependencies = [
     # Extractor and judge provider (SPEC 9). Floor = latest on PyPI when pinned (2026-12-16).
     "anthropic>=2.21.0",
     "python-dotenv>=1.0",
+    "pypdf>=7.4.2",
+    "beautifulsoup4>=4.15.0",
+    "rank-bm25>=0.2.2",
 ]
 
 [project.optional-dependencies]
-# Corpus, retrieval and layer dependencies (SPEC 16) are added in phase 5.
+# The verifier's dependencies (SPEC 16) are added in phase 6.
 layer = []
 
 [project.scripts]
