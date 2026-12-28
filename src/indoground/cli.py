@@ -50,6 +50,7 @@ from indoground.paths import (
     JUDGE_CACHE_FILE,
     RUNS_DIR,
     SEED_FILE,
+    URL_DECISIONS_FILE,
     URL_STATUS_FILE,
 )
 from indoground.reference import Gazetteer
@@ -73,7 +74,14 @@ from indoground.runstore import (
 from indoground.sanity import run_sanity
 from indoground.schema import CATEGORIES
 from indoground.scoring import Scorer, score_run
-from indoground.urls import UrlChecker, UrlStatusCache, check_urls, run_urls
+from indoground.urls import (
+    UrlChecker,
+    UrlStatusCache,
+    check_urls,
+    load_decisions,
+    run_urls,
+    settle,
+)
 from indoground.validate import validate_path
 
 app = typer.Typer(
@@ -394,11 +402,15 @@ def score(
     extract_cache: Annotated[Path, typer.Option("--extract-cache")] = EXTRACT_CACHE_FILE,
     judge_cache: Annotated[Path, typer.Option("--judge-cache")] = JUDGE_CACHE_FILE,
     url_status: Annotated[Path, typer.Option("--url-status")] = URL_STATUS_FILE,
+    url_decisions: Annotated[
+        Path, typer.Option("--url-decisions", help="Links settled by hand.")
+    ] = URL_DECISIONS_FILE,
 ) -> None:
     """Score a run's generations (SPEC 8-10) and write runs/<id>/scores.jsonl."""
     try:
         runs_dir, run_id = _resolve_run(runs_dir, run)
         every_item = {item.id: item for item in load_items(items)}
+        decisions = load_decisions(url_decisions)
     except (RunStoreError, OSError, ValueError) as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
@@ -441,7 +453,7 @@ def score(
     scorer = Scorer(
         extractor=extractor,
         judge=judge,
-        url_status=UrlStatusCache(url_status).verdicts(),
+        url_status=settle(UrlStatusCache(url_status).verdicts(), decisions),
         allowed_domains=list(allowed.patterns),
     )
     try:

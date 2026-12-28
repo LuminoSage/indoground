@@ -8,9 +8,18 @@ from pathlib import Path
 import httpx
 import pytest
 
+from indoground.paths import URL_DECISIONS_FILE
 from indoground.runstore import GENERATIONS_FILE, append_generation
 from indoground.schema import Generation
-from indoground.urls import UrlChecker, UrlStatusCache, check_urls, run_urls, verdict_for
+from indoground.urls import (
+    UrlChecker,
+    UrlStatusCache,
+    check_urls,
+    load_decisions,
+    run_urls,
+    settle,
+    verdict_for,
+)
 
 NOW = dt.datetime(2026, 12, 17, tzinfo=dt.UTC)
 
@@ -127,3 +136,54 @@ def test_run_urls_collects_each_url_once(tmp_path: Path) -> None:
             ),
         )
     assert run_urls(tmp_path) == ["https://bps.go.id/a", "https://bps.go.id"]
+
+
+def _decisions(tmp_path: Path, *entries: tuple[str, str]) -> Path:
+    path = tmp_path / "url_decisions.yaml"
+    lines = ["decisions:"]
+    for url, verdict in entries:
+        lines += [
+            f'  - url: "{url}"',
+            f"    verdict: {verdict}",
+            "    checked: 2026-12-28",
+            "    reason: Seen in a browser.",
+        ]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def test_decisions_settle_only_unverified_links(tmp_path: Path) -> None:
+    decisions = load_decisions(
+        _decisions(
+            tmp_path,
+            ("https://a.go.id/", "ok"),
+            ("https://b.go.id/", "fabricated"),
+            ("https://c.go.id/", "ok"),
+            ("https://d.go.id/", "fabricated"),
+            ("https://never-cited.go.id/", "ok"),
+        )
+    )
+    verdicts = {
+        "https://a.go.id/": "unverified",
+        "https://b.go.id/": "unverified",
+        "https://c.go.id/": "fabricated",  # the checker found a 404: it stands
+        "https://d.go.id/": "ok",  # the checker opened it: it stands
+        "https://a.go.id/other": "unverified",  # another page of a settled site
+    }
+    assert settle(verdicts, decisions) == verdicts | {  # type: ignore[arg-type]
+        "https://a.go.id/": "ok",
+        "https://b.go.id/": "fabricated",
+    }
+
+
+def test_decisions_reject_duplicates_and_unknown_verdicts(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="listed twice"):
+        load_decisions(_decisions(tmp_path, ("https://a.go.id/", "ok"), ("https://a.go.id/", "ok")))
+    with pytest.raises(ValueError, match="verdict"):
+        load_decisions(_decisions(tmp_path, ("https://a.go.id/", "unverified")))
+
+
+def test_published_decisions_load() -> None:
+    decisions = load_decisions(URL_DECISIONS_FILE)
+    assert decisions
+    assert all(d.url.startswith("https://") and d.reason for d in decisions.values())

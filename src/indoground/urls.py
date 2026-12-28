@@ -6,6 +6,7 @@ Each URL gets one of three verdicts, cached in `data/cache/url_status.jsonl`:
 - `fabricated`: 404 or 410, or a domain that does not exist (DNS has no such name).
 - `unverified`: anything else (401, 403, 429, 5xx, timeouts, TLS errors). Many government sites
   refuse automated clients, so these are listed for a manual check rather than called invented.
+  What a person then saw is recorded in `configs/url_decisions.yaml`, which settles only these.
 
 HEAD is tried first and GET when the server rejects HEAD. Requests are sequential, with a pause
 between two requests to the same host. Checks read only the cache, never the network.
@@ -23,6 +24,7 @@ from typing import Literal
 from urllib.parse import urlsplit
 
 import httpx
+import yaml
 from pydantic import BaseModel, ConfigDict
 
 from indoground.io import dumps_line, iter_jsonl
@@ -142,6 +144,36 @@ class UrlStatusCache:
         with self.path.open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(dumps_line(entry.model_dump(mode="json")) + "\n")
         self.entries[entry.url] = entry
+
+
+class UrlDecision(BaseModel):
+    """A link looked at by hand after the automatic check could not settle it."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    url: str
+    verdict: Literal["ok", "fabricated"]
+    checked: dt.date
+    reason: str
+
+
+def load_decisions(path: Path) -> dict[str, UrlDecision]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    decisions = [UrlDecision.model_validate(entry) for entry in data.get("decisions") or []]
+    by_url = {decision.url: decision for decision in decisions}
+    if len(by_url) != len(decisions):
+        raise ValueError(f"{path}: the same URL is listed twice")
+    return by_url
+
+
+def settle(
+    verdicts: dict[str, UrlVerdict], decisions: dict[str, UrlDecision]
+) -> dict[str, UrlVerdict]:
+    """Replace `unverified` by the decision made by hand. Automatic findings are never changed."""
+    return {
+        url: decisions[url].verdict if verdict == "unverified" and url in decisions else verdict
+        for url, verdict in verdicts.items()
+    }
 
 
 def run_urls(run_dir: Path) -> list[str]:

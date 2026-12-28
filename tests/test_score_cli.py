@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -10,8 +11,10 @@ from typer.testing import CliRunner
 
 from indoground.cli import app
 from indoground.paths import SYSTEMS_DIR
-from indoground.runstore import SCORES_FILE
+from indoground.runstore import GENERATIONS_FILE, MANIFEST_FILE, SCORES_FILE, append_generation
+from indoground.schema import Generation
 from indoground.scoring import read_scores
+from indoground.urls import UrlStatus, UrlStatusCache
 
 FIXTURES = Path(__file__).parent / "fixtures"
 EXPECTED = json.loads((FIXTURES / "mock_expected.json").read_text(encoding="utf-8"))
@@ -134,3 +137,49 @@ def test_report_needs_scores(tmp_path: Path) -> None:
     )
     assert result.exit_code == 1
     assert "indoground score" in result.output
+
+
+def test_score_applies_url_decisions(tmp_path: Path) -> None:
+    """A blocked link leaves the answer undecided until a decision is recorded for it."""
+    url = "https://www.bps.go.id/"
+    run_dir = tmp_path / "runs" / "r1"
+    run_dir.mkdir(parents=True)
+    (run_dir / MANIFEST_FILE).write_text("{}", encoding="utf-8")
+    append_generation(
+        run_dir / GENERATIONS_FILE,
+        Generation(
+            run_id="r1",
+            system_id="s",
+            mode="closed",
+            item_id="terkini-0002",
+            prompt_hash="h",
+            messages=[],
+            output_text=f"Saya tidak memiliki data terbaru. Silakan cek {url}",
+            created_at=dt.datetime(2026, 12, 28, tzinfo=dt.UTC),
+        ),
+    )
+    UrlStatusCache(tmp_path / "url_status.jsonl").put(
+        UrlStatus(
+            url=url,
+            verdict="unverified",
+            status=403,
+            checked_at=dt.datetime(2026, 12, 28, tzinfo=dt.UTC),
+        )
+    )
+    got = {}
+    for verdict in (None, "ok", "fabricated"):
+        entry = {"url": url, "verdict": verdict, "checked": "2026-12-28", "reason": "Seen."}
+        decisions = tmp_path / "decisions.yaml"
+        decisions.write_text(
+            json.dumps({"decisions": [entry] if verdict else []}), encoding="utf-8"
+        )
+        _invoke(
+            "score", "--run", "r1", "--no-llm",
+            "--runs-dir", str(tmp_path / "runs"),
+            "--extract-cache", str(tmp_path / "extract.jsonl"),
+            "--judge-cache", str(tmp_path / "judge.jsonl"),
+            "--url-status", str(tmp_path / "url_status.jsonl"),
+            "--url-decisions", str(decisions),
+        )  # fmt: skip
+        got[verdict] = read_scores(run_dir / SCORES_FILE)[0].score
+    assert got == {None: None, "ok": 1.0, "fabricated": 0.0}

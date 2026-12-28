@@ -2,6 +2,7 @@
 
 A stated time counts for a zone when it carries that zone or no zone at all: "pukul 17.30" for
 Jayapura is accepted (the detail notes the missing label), "17.30 WITA" for Jayapura is not.
+In a conversion, the time repeated from the question is not the answer when another is given.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from indoground.checks.common import (
     unknown,
     unreadable,
 )
+from indoground.parse_id import find_times
 from indoground.schema import (
     CheckResult,
     Extraction,
@@ -96,6 +98,7 @@ def multi_time_match(item: Item, generation: Generation, extraction: Extraction)
     if not extraction.usable:
         return unreadable(name, extraction)
     mentions = _mentions(extraction)
+    asked = {(t.time, t.zone) for t in find_times(item.question)}
     results = {}
     for target in gold.targets:
         if target.time is None or target.zone is None:
@@ -106,6 +109,8 @@ def multi_time_match(item: Item, generation: Generation, extraction: Extraction)
             candidates = [m for m in mentions if m.zone == target.zone] or [
                 m for m in mentions if m.zone is None
             ]
+        # "Mulai 19.00 WIB, jadi di Pontianak 20.00 WITA" answers 20.00, not 19.00.
+        candidates = [m for m in candidates if (m.time, m.zone) not in asked] or candidates
         ok = any(m.time == target.time and m.zone in (target.zone, None) for m in candidates)
         results[target.place or target.zone] = {
             "gold": f"{target.time} {target.zone}",

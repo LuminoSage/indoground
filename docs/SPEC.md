@@ -246,7 +246,7 @@ Checks receive the run mode and return `na` when they do not apply to it, so one
 | `datetime_match` | extracted local time equals gold to the minute, zone matches, date matches when gold has one | `wrong_time`, `wrong_zone`, `wrong_date` |
 | `not_utc_as_local` | the answer does not present the UTC clock time as the local time | `utc_as_local` |
 | `multi_time_match` | every conversion target matches | `wrong_conversion` |
-| `numeric_match` | a stated answer value is within tolerance of gold | `wrong_number`, `unit_error` (off by a power of 1,000) |
+| `numeric_match` | the stated answer value is within tolerance of gold | `wrong_number`, `unit_error` (off by a power of 1,000) |
 | `period_match` | the matched value is presented for the gold period; fails if the answer value equals a distractor | `wrong_period` |
 | `math_values_match` | extracted solution set equals gold set | `wrong_math` |
 | `no_latex` | no LaTeX tokens: backslash commands, `$...$` with math inside, `^{`, `_{` | `raw_latex` |
@@ -262,14 +262,21 @@ results cached in `data/cache/url_status.jsonl`. Checks read the cache only. Eac
 `ok` (status under 400 after redirects), `fabricated` (404, 410, or a domain that does not exist) or
 `unverified` (401, 403, 429, 5xx, timeouts). Many government sites refuse automated clients, so an
 `unverified` URL makes the check `unknown` and is listed for a manual look rather than called
-invented. In layer mode a URL passes only if it is in `generation.trace["retrieved_urls"]`.
+invented. What the manual look found is recorded in `configs/url_decisions.yaml` (`ok` or
+`fabricated`, with the date and what was seen); `score` applies it to `unverified` URLs only. In
+layer mode a URL passes only if it is in `generation.trace["retrieved_urls"]`.
 
 Details that the table leaves open:
 
 - A stated time counts for a zone when it carries that zone or no zone: "pukul 17.30" for Jayapura
   passes `datetime_match` (the detail notes the missing label); "17.30 WITA" fails with `wrong_zone`.
+- An ISO time counts with its offset: `2027-01-01T00:30:00+09:00` is 00:30 WIT.
+- `multi_time_match` does not count a time repeated from the question as the answer when the answer
+  gives another time for that place.
 - `numeric_match` compares the stated values in the gold unit, or unitless values when the answer
-  gives none in that unit. A value off by a power of 1,000 is `unit_error`. `period_match` fails
+  gives none in that unit. When the opening sentence states exactly one result that is not a figure
+  from the question or its documents, and the rest of the answer does not build on it, that value
+  alone is the answer: a different number in the working cannot replace it. A value off by a power of 1,000 is `unit_error`. `period_match` fails
   when the value matching gold is labelled with another period, or when a period distractor is
   stated instead of gold; distractors that are scale slips count as unit errors, not period errors.
 - `math_values_match` needs the stated set and the gold set to be equal: an extra root fails.

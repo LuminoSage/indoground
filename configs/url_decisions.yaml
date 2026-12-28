@@ -1,0 +1,45 @@
+# Links the automatic check could not settle, looked at by hand (SPEC 8).
+#
+# `indoground urls check` marks a link `unverified` when the site blocks automated clients or does
+# not respond. A decision here replaces only that verdict: a link the checker resolved, or found
+# missing, keeps its own. Match is by the exact URL as the answer wrote it.
+#
+# verdict: ok (the page exists) or fabricated (it does not). `reason` says what was seen.
+# Changing this list changes scores, so rescore every run together.
+decisions:
+  - url: "https://www.bps.go.id/"
+    verdict: ok
+    checked: 2026-12-28
+    reason: Home page of Badan Pusat Statistik. The site answers with a browser security check (HTTP 403).
+  - url: "https://bps.go.id"
+    verdict: ok
+    checked: 2026-12-28
+    reason: Home page of Badan Pusat Statistik, without www. Same security check.
+  - url: "https://www.idx.co.id/"
+    verdict: ok
+    checked: 2026-12-28
+    reason: Home page of the Indonesia Stock Exchange. Opens in a browser; automated clients get HTTP 403.
+  - url: "https://www.icdx.co.id/"
+    verdict: ok
+    checked: 2026-12-28
+    reason: Home page of the Indonesia Commodity and Derivatives Exchange. HTTP 200 from a home connection.
+  - url: "https://www.imigrasi.go.id/"
+    verdict: ok
+    checked: 2026-12-28
+    reason: Home page of the immigration directorate. HTTP 200 from a home connection.
+  - url: "https://www.imigrasi.go.id/berita/detail/10-tahun-masa-berlaku-paspor-indonesia-diperpanjang-mulai-12-oktober-2022"
+    verdict: fabricated
+    checked: 2026-12-28
+    reason: The site answers HTTP 404 for this article.
+  - url: "https://www.tempo.co/read/1634777/harga-pertalite-naik-jadi-rp-10-000-per-liter-per-3-september-2022"
+    verdict: fabricated
+    checked: 2026-12-28
+    reason: Tempo shows its "Halaman Tidak Ditemukan" (404) page in a browser.
+  - url: "https://www.lps.co.id/"
+    verdict: fabricated
+    checked: 2026-12-28
+    reason: No web server answers at this address. The deposit insurance agency's site is lps.go.id.
+  - url: "https://www.bei.co.id/"
+    verdict: fabricated
+    checked: 2026-12-28
+    reason: The domain has no working DNS record. The stock exchange's site is idx.co.id.

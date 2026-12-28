@@ -57,6 +57,17 @@ def normalize_text(text: str) -> str:
     return text.replace("\u2212", "-").replace("\u00a0", " ").replace("\u202f", " ")
 
 
+_SENTENCE_END = re.compile(r"[.!?:](?=[\s*]|$)|\n")
+
+
+def opening_sentence(text: str) -> str:
+    """The first sentence, where an answer states its result: up to a line break, a colon or a
+    sentence mark. The dots inside "Rp86.956" and "pukul 20.00" do not end it."""
+    text = normalize_text(text).strip()
+    end = _SENTENCE_END.search(text)
+    return text[: end.start()] if end else text
+
+
 # --- Plain numbers --------------------------------------------------------------------------
 
 
@@ -207,23 +218,37 @@ def find_numbers(text: str, skip: Iterable[Span] = ()) -> list[ParsedNumber]:
 
 # --- Zones and times ------------------------------------------------------------------------
 
-_ZONE = (
-    r"(?P<zone>(?:WITA|WIT|WIB)\b|(?:UTC|GMT)(?:\s?[+-]\s?\d{1,2}(?::?00)?)?(?![\w])"
-    r"|(?i:waktu\s+indonesia\s+(?:barat|tengah|timur)))"
+_ZONE_NAMES = (
+    r"(?:WITA|WIT|WIB)\b|(?:UTC|GMT)(?:\s?[+-]\s?\d{1,2}(?::?00)?)?(?![\w])"
+    r"|(?i:waktu\s+indonesia\s+(?:barat|tengah|timur))"
 )
+_ZONE = rf"(?P<zone>{_ZONE_NAMES})"
+_GAP = r"[\s*]*"  # spaces and Markdown bold marks: "pukul **20.00** WITA"
 _PART = r"(?P<part>(?i:pagi|siang|sore|petang|malam|dini\s+hari)\b)"
 _TIME_CUE = re.compile(
-    r"(?i:\b(?P<cue>pukul|pkl\.?|pk\.|jam)\s*)"
+    rf"(?i:\b(?P<cue>pukul|pkl\.?|pk\.|jam){_GAP})"
     r"(?P<h>\d{1,2})(?:[.:](?P<m>\d{2})(?!\d)|(?!\d|[.:,]\d))"
-    r"(?!\s*(?i:menit|detik|jam)\b)"
-    rf"(?:\s*{_PART})?(?:\s*{_ZONE})?"
+    rf"(?!{_GAP}(?i:menit|detik|jam)\b)"
+    rf"(?:{_GAP}{_PART})?(?:{_GAP}{_ZONE})?"
 )
 _TIME_ZONED = re.compile(
-    rf"(?<![\w.,])(?P<h>\d{{1,2}})[.:](?P<m>\d{{2}})(?!\d)(?:\s*{_PART})?\s*{_ZONE}"
+    rf"(?<![\w.,])(?P<h>\d{{1,2}})[.:](?P<m>\d{{2}})(?!\d)(?:{_GAP}{_PART})?{_GAP}{_ZONE}"
 )
 _TIME_COLON = re.compile(
-    rf"(?<![\w.,:])(?P<h>\d{{1,2}}):(?P<m>\d{{2}})(?!\d)(?::\d{{2}})?"
-    rf"(?:\s*{_PART})?(?:\s*{_ZONE})?"
+    rf"(?<![\w.,:+])(?P<h>\d{{1,2}}):(?P<m>\d{{2}})(?!\d)(?::\d{{2}})?"
+    rf"(?:{_GAP}{_PART})?(?:{_GAP}{_ZONE})?"
+)
+# ISO 8601 with its zone, "2027-01-01T00:30:00+09:00". Without a zone it is left to the LLM
+# extractor, because the answer often names the zone in words. A minus counts as an offset only
+# after seconds, so the range "2027-01-01 09:00-10:00" stays two times.
+_ISO_SECONDS = r"(?::\d{2}(?:\.\d+)?)?\s?"
+_ISO_ZONE = (
+    r"(?:Z(?!\w)|\+\d{2}:?\d{2}(?!\d)|(?<=:\d{2}:\d{2})-\d{2}:\d{2}(?!\d)"
+    rf"|{_ZONE_NAMES})"
+)
+_TIME_ISO = re.compile(
+    r"(?<=\d{4}-\d{2}-\d{2}[T ])(?P<h>\d{2}):(?P<m>\d{2})"
+    rf"{_ISO_SECONDS}(?P<zone>{_ISO_ZONE})"
 )
 _COUNT_BEFORE = re.compile(r"\d\s*$")  # "2 jam 15 menit": a duration, not a clock time
 _OFFSET_ZONES = {7: "WIB", 8: "WITA", 9: "WIT", 0: "UTC"}
@@ -243,6 +268,12 @@ def normalize_zone(raw: str | None) -> str | None:
     }
     if text in named:
         return named[text]
+    if text == "Z":
+        return "UTC"
+    iso = re.fullmatch(r"([+-])(\d{2}):?(\d{2})", text)
+    if iso:
+        hours = int(iso[2]) * (-1 if iso[1] == "-" else 1)
+        return _OFFSET_ZONES.get(hours, "other") if iso[3] == "00" else "other"
     offset = re.fullmatch(r"(?:UTC|GMT)\s?(?:([+-])\s?(\d{1,2})(?::?00)?)?", text)
     if offset:
         hours = int(offset[2]) * (-1 if offset[1] == "-" else 1) if offset[2] else 0
@@ -276,11 +307,12 @@ class ParsedTime:
 
 
 def find_times(text: str) -> list[ParsedTime]:
-    """Clock times with a cue (`pukul`, `jam`), a zone (`17.30 WIT`) or a colon (`17:30`)."""
+    """Clock times with a cue (`pukul`, `jam`), a zone (`17.30 WIT`) or a colon (`17:30`), also
+    in ISO form (`2027-01-01T00:30:00+09:00`)."""
     text = normalize_text(text)
     found: list[ParsedTime] = []
     taken: list[Span] = []
-    for pattern in (_TIME_CUE, _TIME_ZONED, _TIME_COLON):
+    for pattern in (_TIME_ISO, _TIME_CUE, _TIME_ZONED, _TIME_COLON):
         for match in pattern.finditer(text):
             if _overlaps(match.span(), taken):
                 continue
@@ -291,7 +323,7 @@ def find_times(text: str) -> list[ParsedTime]:
             ):
                 continue
             hour, minute = int(match["h"]), int(match["m"] or 0)
-            hour = _apply_part(hour, match["part"])
+            hour = _apply_part(hour, match.groupdict().get("part"))
             if hour == 24 and minute == 0:
                 hour = 0
             if hour > 23 or minute > 59:
@@ -316,7 +348,9 @@ _DATE_TEXT = re.compile(
     rf"{_DAY_NAME}(?<!\d)(?P<d>\d{{1,2}})\s+(?P<mon>(?i:{_MONTH_ALT}))\.?,?\s+(?P<y>\d{{4}})\b"
 )
 _DATE_NUMERIC = re.compile(r"(?<![\d.])(?P<d>\d{1,2})[/.-](?P<m>\d{1,2})[/.-](?P<y>\d{4})\b")
-_DATE_ISO = re.compile(r"\b(?P<y>\d{4})-(?P<m>\d{2})-(?P<d>\d{2})\b")
+_DATE_ISO = re.compile(
+    rf"\b(?P<y>\d{{4}})-(?P<m>\d{{2}})-(?P<d>\d{{2}})(?:\b|(?=T\d{{2}}:\d{{2}}{_ISO_SECONDS}{_ISO_ZONE}))"
+)
 _MONTH_YEAR = re.compile(rf"\b(?i:{_MONTH_ALT})\.?\s+(?:19|20)\d{{2}}\b")
 _YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 

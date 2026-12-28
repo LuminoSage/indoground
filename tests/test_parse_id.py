@@ -16,9 +16,28 @@ from indoground.parse_id import (
     find_urls,
     has_date_mention,
     normalize_zone,
+    opening_sentence,
     parse_decimal,
     parse_period,
 )
+
+# --- opening_sentence -----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Totalnya Rp86.956 miliar. Rinciannya: ...", "Totalnya Rp86.956 miliar"),
+        ("Mulai pukul **20.00**. Sampai nanti!", "Mulai pukul **20.00**"),
+        ("Hasilnya **Rp8.400.000.**\nRincian", "Hasilnya **Rp8.400.000"),
+        ("Perhitungan:\n* 1 + 1", "Perhitungan"),
+        ("\n\nHasilnya Rp5.000", "Hasilnya Rp5.000"),
+        ("", ""),
+    ],
+)
+def test_opening_sentence(text: str, expected: str) -> None:
+    assert opening_sentence(text) == expected
+
 
 # --- parse_decimal --------------------------------------------------------------------------
 
@@ -180,6 +199,18 @@ def _times(text: str) -> list[tuple[str, str | None]]:
         ("pukul 17.30, lalu", [("17:30", None)]),
         ("pkl. 09.15 WIB", [("09:15", "WIB")]),
         ("17.30 Waktu Indonesia Timur", [("17:30", "WIT")]),
+        ("pukul **20.00 waktu setempat**", [("20:00", None)]),
+        ("pukul **20.00** WITA", [("20:00", "WITA")]),
+        ("**17.30** WIT", [("17:30", "WIT")]),
+        ("2027-01-01T00:30:00+09:00", [("00:30", "WIT")]),
+        ("**2026-12-16T18:55:00+08:00**.", [("18:55", "WITA")]),
+        ("2026-12-16T22:30+0700", [("22:30", "WIB")]),
+        ("2026-12-16 22:30:00+07:00", [("22:30", "WIB")]),
+        ("2026-12-16T11:10:00Z", [("11:10", "UTC")]),
+        ("2027-01-01T00:30:00 WIT", [("00:30", "WIT")]),
+        ("2026-12-16T10:00:00-05:00", [("10:00", "other")]),
+        ("2026-12-16T10:00:00+05:30", [("10:00", "other")]),
+        ("2026-12-16 09:00-10:00 WIB", [("09:00", None), ("10:00", "WIB")]),
         (
             "di Makassar pukul 10.00 WITA, di Jayapura pukul 11.00 WIT.",
             [("10:00", "WITA"), ("11:00", "WIT")],
@@ -199,6 +230,9 @@ def test_find_times(text: str, expected: list[tuple[str, str | None]]) -> None:
         "pukul 25.00",
         "jam 10 menit",
         "naik 17.30%",
+        "zona waktu UTC+09:00",
+        "2026-12-16T08:45:00",
+        "jam **10** menit",
     ],
 )
 def test_find_times_ignores_non_times(text: str) -> None:
@@ -222,6 +256,7 @@ def test_find_times_dated_text_keeps_cue_after_day_number() -> None:
         ("16/12/2026", dt.date(2026, 12, 16)),
         ("16-12-2026", dt.date(2026, 12, 16)),
         ("2026-12-16", dt.date(2026, 12, 16)),
+        ("2026-12-16T11:10:00+09:00", dt.date(2026, 12, 16)),
         ("Jumat, 1 Agustus 2025", dt.date(2025, 8, 1)),
         ("5 Nopember 2026", dt.date(2026, 11, 5)),
     ],
