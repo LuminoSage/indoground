@@ -338,6 +338,81 @@ def test_periode_gold(item: Item) -> None:
         assert distractor.value != pytest.approx(gold.value)
 
 
+REAL = [
+    item
+    for item in read_items(ITEMS_DIR / "periode.jsonl")
+    if item.provenance.method == "official_source" and item.status == "ready"
+]
+# Real companies: the published figures behind each answer, transcribed from the releases.
+REAL_FIGURES = {
+    "periode-0004": {"9M-2026": "Rp243.869 miliar", "1H-2026": "Rp157.913 miliar"},
+    "periode-0005": {
+        "9M-2026": "Rp243.869 miliar",
+        "1H-2026": "Rp157.913 miliar",
+        "Q1-2026": "Rp78.668 miliar",
+    },
+    "periode-0006": {"Q3-2026": "Rp5.555 miliar", "9M-2026": "Rp16.549 miliar"},
+    "periode-0007": {"Q3-2026": "Rp5.555 miliar", "Q3-2025": "Rp4.736 miliar"},
+    "periode-0008": {"9M-2026": "Rp113,5 triliun", "1H-2026": "Rp75,9 triliun"},
+    "periode-0009": {"9M-2026-YoY": "3,5%", "1H-2026-YoY": "3,9%"},
+    "periode-0010": {"9M-2026": "Rp45,2 triliun", "1H-2026": "Rp29,5 triliun"},
+    "periode-0011": {"1H-2026": "Rp30,4 triliun", "Q1-2026": "Rp15,4 triliun"},
+    "periode-0012": {
+        "9M-2026": "Rp48,2 triliun",
+        "1H-2026": "Rp31,2 triliun",
+        "9M-2025": "Rp41,2 triliun",
+    },
+    "periode-0013": {"9M-2026": "Rp101,49 triliun", "1H-2026": "Rp65,53 triliun"},
+}
+
+
+def published(text: str) -> Fraction:
+    """`Rp243.869 miliar` in rupiah, `3,5%` in percent."""
+    match = re.fullmatch(r"(?:Rp)?([\d.]+(?:,\d+)?)(?: (miliar|triliun)|%)", text)
+    assert match, text
+    return Fraction(match[1].replace(".", "").replace(",", ".")) * SCALE.get(match[2], 1)
+
+
+@pytest.mark.parametrize("item", REAL, ids=lambda item: item.id)
+def test_periode_gold_real_companies(item: Item) -> None:
+    texts = REAL_FIGURES[item.id]
+    context = " ".join(doc.text for doc in item.context_docs)
+    for text in texts.values():
+        assert text in context, text
+    source_urls = {source.url for source in item.provenance.sources}
+    assert all(not doc.synthetic and doc.source_url in source_urls for doc in item.context_docs)
+
+    f = {period: published(text) for period, text in texts.items()}
+    gold = item.gold
+    assert gold.type == "number" and gold.value is not None
+    if gold.period in f:
+        assert gold.value == float(f[gold.period])
+    elif gold.period == "Q3-2026":
+        assert gold.value == float(f["9M-2026"] - f["1H-2026"])
+    elif gold.period == "Q2-2026":
+        assert gold.value == float(f["1H-2026"] - f["Q1-2026"])
+    elif gold.period == "Q3-2026-QoQ":
+        q3, q2 = f["9M-2026"] - f["1H-2026"], f["1H-2026"] - f["Q1-2026"]
+        assert gold.value == pytest.approx(growth(q3, q2), abs=1e-4)
+    elif gold.period == "Q3-2026-YoY":
+        assert gold.value == round(growth(f["Q3-2026"], f["Q3-2025"]))  # published without decimals
+    else:
+        raise AssertionError(f"unexpected period {gold.period}")
+
+    assert gold.unit == ("percent" if gold.period.count("-") == 2 else "IDR")
+    slack = gold.abs_tol if gold.abs_tol is not None else abs(gold.value) * (gold.rel_tol or 0)
+    assert gold.distractors
+    for distractor in gold.distractors:
+        assert distractor.value is not None
+        assert abs(distractor.value - gold.value) > 2 * slack, distractor.label
+        if gold.unit == "IDR":
+            assert distractor.value in [float(value) for value in f.values()], distractor.label
+
+
+def test_every_real_periode_item_is_recomputed() -> None:
+    assert {item.id for item in REAL} == set(REAL_FIGURES)
+
+
 def test_periode_coverage() -> None:
     generated = GENERATED["periode"]
     assert len(generated) == 20

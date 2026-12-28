@@ -7,6 +7,13 @@ patterns:
   - "idx.co.id"        # Indonesia Stock Exchange filings
 company_ir:
   ISAT: ["ioh.co.id"]  # Indosat Ooredoo Hutchison
+  ASII: ["astra.co.id"]  # Astra International
+  BBCA: ["bca.co.id"]  # Bank Central Asia
+  BBRI: ["bri.co.id"]  # Bank Rakyat Indonesia
+  BMRI: ["bankmandiri.co.id"]  # Bank Mandiri
+  GOTO: ["gotocompany.com"]  # GoTo Gojek Tokopedia
+  INDF: ["indofood.com"]  # Indofood Sukses Makmur
+  TLKM: ["telkom.co.id"]  # Telkom Indonesia
   # Add each company's own investor-relations domain when you add its report to configs/corpus.yaml.
 
 # Official publishers an answer can cite by name instead of a URL ("menurut BPS", "BMKG mencatat").

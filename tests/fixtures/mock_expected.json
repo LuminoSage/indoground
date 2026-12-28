@@ -623,6 +623,67 @@
       "score": 1.0,
       "failure_tags": []
     },
+    "periode-0004": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-0005": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-0006": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-0007": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-0008": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-0009": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-0010": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-0011": {
+      "score": 1.0,
+      "failure_tags": []
+    },
+    "periode-0012": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
+    "periode-0013": {
+      "score": 0.0,
+      "failure_tags": [
+        "wrong_number",
+        "wrong_period"
+      ]
+    },
     "periode-1001": {
       "score": 1.0,
       "failure_tags": []
