@@ -147,7 +147,7 @@ def fingerprint() -> str:
     part of the cache key: answers made by older layer code are not reused."""
     package = Path(__file__).parent
     files = [
-        *(path for path in sorted(package.glob("*.py")) if path.name != "cli.py"),
+        *(p for p in sorted(package.glob("*.py")) if p.name not in ("cli.py", "trial.py")),
         *(PROMPTS_DIR / name for name in ("layer.txt", "router.txt")),
         *(package.parent / f"{name}.py" for name in ("format_id", "parse_id", "reference")),
         *sorted(REFERENCE_DIR.glob("*.csv")),

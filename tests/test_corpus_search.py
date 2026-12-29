@@ -371,7 +371,7 @@ def run(root: Path, *args: str):
     options = ["--corpus-dir", str(root / "corpus")]
     if args[0] in ("build", "eval"):
         options += ["--config", str(root / "corpus.yaml"), "--items", str(root / "items.jsonl")]
-    if args[0] == "embed":
+    if args[0] in ("embed", "check"):
         options += ["--items", str(root / "items.jsonl")]
     return CliRunner().invoke(app, ["corpus", *args, *options])
 
@@ -421,6 +421,34 @@ def test_embed_then_search_with_both(corpus: Path, monkeypatch: pytest.MonkeyPat
     save_raw(corpus / "corpus" / "raw", "gempa", "<p>Gempa magnitudo 6,2 (dimutakhirkan).</p>")
     run(corpus, "build")
     assert "the passages have no vectors" in run(corpus, "search", "gempa").output
+
+
+def test_check_stops_a_run_that_would_search_by_keywords_only(
+    corpus: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class Served(FakeEmbedder):
+        def check_model(self) -> None: ...
+
+    monkeypatch.setattr(corpus_cli.OllamaEmbedder, "create", lambda settings: Served())
+    assert run(corpus, "check").exit_code == 1  # nothing built
+    run(corpus, "build")
+    assert "no vectors" in run(corpus, "check").output
+    run(corpus, "embed", "--no-questions")
+    assert "3 of 3 questions have no vector" in run(corpus, "check").output
+    run(corpus, "embed")
+    good = run(corpus, "check")
+    assert good.exit_code == 0 and "4 passages and 3 questions" in good.output
+
+    digest = good.output.split("sha256: ")[1].strip()
+    assert run(corpus, "check", "--sha256", digest).exit_code == 0
+    save_raw(corpus / "corpus" / "raw", "gempa", "<p>Gempa magnitudo 6,2 (dimutakhirkan).</p>")
+    run(corpus, "build")
+    assert "1 of 4 passages have no vector" in run(corpus, "check").output
+    other = run(corpus, "check", "--sha256", digest)
+    assert other.exit_code == 1 and "another version of the passages" in other.output
+
+    monkeypatch.setattr(Served, "model_id", "another@model")
+    assert "not another@model" in run(corpus, "check").output
 
 
 def test_search_and_eval_without_a_corpus_say_what_to_run(corpus: Path) -> None:

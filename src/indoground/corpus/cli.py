@@ -12,6 +12,7 @@ from pydantic import ValidationError
 
 from indoground.allowlist import Allowlist
 from indoground.corpus.build import (
+    CHUNKS_FILE,
     RAW,
     VECTORS_FILE,
     CorpusNotBuilt,
@@ -34,6 +35,7 @@ from indoground.corpus.sources import (
     config_problems,
     load_corpus_config,
 )
+from indoground.io import sha256_file
 from indoground.itemstore import ItemStoreError
 from indoground.paths import ALLOWLIST_FILE, CORPUS_DIR, CORPUS_FILE, ITEMS_DIR, RETRIEVAL_FILE
 from indoground.runner import load_items
@@ -211,6 +213,43 @@ def corpus_embed(
     except (CorpusNotBuilt, EmbedError) as exc:
         raise _fail(str(exc)) from exc
     typer.echo(f"{made} new vectors, {len(store.vectors)} stored: {path}")
+
+
+@corpus_app.command("check")
+def corpus_check(
+    sha256: Annotated[
+        str | None, typer.Option("--sha256", help="The passages file must be exactly this one.")
+    ] = None,
+    retrieval: RetrievalOption = RETRIEVAL_FILE,
+    corpus_dir: CorpusDirOption = CORPUS_DIR,
+    items: ItemsOption = ITEMS_DIR,
+) -> None:
+    """Stop unless every passage and every question has a stored vector.
+
+    A layer run without them would quietly search by keywords only.
+    """
+    settings = _retrieval(retrieval)
+    try:
+        chunks = read_chunks(corpus_dir)
+        store = VectorStore.load(corpus_dir / VECTORS_FILE)
+    except (CorpusNotBuilt, EmbedError) as exc:
+        raise _fail(str(exc)) from exc
+    found = sha256_file(corpus_dir / CHUNKS_FILE)
+    if sha256 is not None and found != sha256:
+        raise _fail(f"another version of the passages: sha256 {found}, not {sha256}")
+    if store is None:
+        raise _fail(f"no vectors: {corpus_dir / VECTORS_FILE}")
+    wanted = OllamaEmbedder.create(settings.embedder).model_id
+    if store.model_id != wanted:
+        raise _fail(f"the vectors are from {store.model_id}, not {wanted}")
+    questions = [item.question for item in _items(items) if item.status == "ready"]
+    for name, texts in (("passages", [c.search_text() for c in chunks]), ("questions", questions)):
+        missing = store.missing(texts)
+        if missing:
+            raise _fail(f"{len(missing)} of {len(texts)} {name} have no vector")
+    typer.echo(f"{len(chunks)} passages and {len(questions)} questions, each with a vector")
+    typer.echo(f"Embedder: {store.model_id}")
+    typer.echo(f"Passages sha256: {found}")
 
 
 @corpus_app.command("search")

@@ -50,7 +50,7 @@ from indoground.runstore import (
     write_generations,
     write_latest,
 )
-from indoground.schema import Generation, Item, RunCounts, RunManifest
+from indoground.schema import CATEGORIES, Generation, Item, RunCounts, RunManifest
 
 DEFAULT_RETRIES = 2
 
@@ -72,6 +72,7 @@ class RunRequest:
     cache_dir: Path
     category: str | None = None
     limit: int | None = None
+    per_category: int | None = None
     run_id: str | None = None
     force: bool = False
     concurrency: int = 1
@@ -104,7 +105,11 @@ def load_items(path: Path) -> list[Item]:
 
 
 def select_items(
-    items: list[Item], mode: str, category: str | None = None, limit: int | None = None
+    items: list[Item],
+    mode: str,
+    category: str | None = None,
+    limit: int | None = None,
+    per_category: int | None = None,
 ) -> list[Item]:
     chosen = sorted(
         (
@@ -116,6 +121,11 @@ def select_items(
         ),
         key=lambda item: item.id,
     )
+    if per_category is not None:
+        by_category = [[i for i in chosen if i.category == name] for name in CATEGORIES]
+        chosen = sorted(
+            (item for group in by_category for item in group[:per_category]), key=lambda i: i.id
+        )
     return chosen[:limit] if limit is not None else chosen
 
 
@@ -274,7 +284,9 @@ def run_generation(
     system = request.system
     serving = check_serving(system, model)
     every_item = items if items is not None else load_items(request.items_path)
-    selected = select_items(every_item, request.mode, request.category, request.limit)
+    selected = select_items(
+        every_item, request.mode, request.category, request.limit, request.per_category
+    )
 
     if request.run_id:
         run_id = resolve_run_id(request.runs_dir, request.run_id)
@@ -332,7 +344,12 @@ def run_generation(
         seed=request.settings.seed,
         max_tokens=request.settings.max_tokens,
         context_tokens=system.context_tokens,
-        filters={"category": request.category, "limit": request.limit, "force": request.force},
+        filters={
+            "category": request.category,
+            "limit": request.limit,
+            "per_category": request.per_category,
+            "force": request.force,
+        },
         layer=about_layer,
         started_at=previous.started_at if previous else now(),
         host=host_description(),

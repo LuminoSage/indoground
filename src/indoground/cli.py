@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 
 from indoground import __version__
 from indoground.allowlist import Allowlist
+from indoground.compare import company_groups
 from indoground.config import load_system_config
 from indoground.corpus.cli import corpus_app
 from indoground.extract import (
@@ -38,7 +39,7 @@ from indoground.itemstore import (
     replace_generated,
 )
 from indoground.judge import JUDGE_EFFORT, JUDGE_MODEL, JUDGE_SCHEMA, Judge
-from indoground.layer.cli import CorpusDirOption, LayerOption, answer
+from indoground.layer.cli import CorpusDirOption, LayerOption, answer, verifier_trial
 from indoground.layer.config import load_layer_config
 from indoground.layer.pipeline import build_pipeline
 from indoground.layer.verifier import NliError
@@ -69,16 +70,18 @@ from indoground.runner import (
     summarize,
 )
 from indoground.runstore import (
+    GENERATIONS_FILE,
     MANIFEST_FILE,
     SCORES_FILE,
     RunStoreError,
     pack_run,
+    read_generations,
     resolve_run_id,
     unpack_run,
     write_latest,
 )
 from indoground.sanity import run_sanity
-from indoground.schema import CATEGORIES
+from indoground.schema import CATEGORIES, Generation
 from indoground.scoring import Scorer, score_run
 from indoground.urls import (
     UrlChecker,
@@ -222,6 +225,9 @@ def gen(
     items: Annotated[Path, typer.Option("--items", help="Items folder or JSONL file.")] = ITEMS_DIR,
     category: Annotated[str | None, typer.Option("--category", help="Only this category.")] = None,
     limit: Annotated[int | None, typer.Option("--limit", min=1, help="First N items.")] = None,
+    per_category: Annotated[
+        int | None, typer.Option("--per-category", min=1, help="First N items of each category.")
+    ] = None,
     run_id: Annotated[
         str | None, typer.Option("--run-id", help="Resume this run (or `latest`).")
     ] = None,
@@ -264,6 +270,7 @@ def gen(
             cache_dir=cache_dir,
             category=category,
             limit=limit,
+            per_category=per_category,
             run_id=run_id,
             force=force,
             concurrency=concurrency,
@@ -282,6 +289,7 @@ def gen(
 
 
 app.command("answer")(answer)
+app.command("verifier-trial")(verifier_trial)
 
 
 # --- sanity ---------------------------------------------------------------------------------
@@ -346,6 +354,30 @@ def runs_pack(
     typer.echo(f"Packed {resolved} -> {path}")
 
 
+@runs_app.command("same")
+def runs_same(
+    run: Annotated[str, typer.Argument(help="Run id, run folder or `latest`.")],
+    others: Annotated[list[str], typer.Argument(help="Runs to compare its answers with.")],
+    runs_dir: Annotated[Path, typer.Option("--runs-dir")] = RUNS_DIR,
+) -> None:
+    """Count the items that got word for word the same answer in earlier runs.
+
+    A repeated run at temperature 0 should give the same answers. Many differences mean that
+    something else changed: the model file, its server or the prompts.
+    """
+    try:
+        answers = {g.item_id: g.output_text for g in _generations(runs_dir, run)}
+        earlier = {g.item_id: g.output_text for o in others for g in _generations(runs_dir, o)}
+    except (RunStoreError, OSError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    shared = sorted(answers.keys() & earlier.keys())
+    changed = [i for i in shared if answers[i] != earlier[i]]
+    typer.echo(f"Same answer: {len(shared) - len(changed)} of {len(shared)} shared items")
+    if changed:
+        typer.echo(f"Different: {' '.join(changed)}")
+
+
 @runs_app.command("unpack")
 def runs_unpack(
     archive: Annotated[Path, typer.Argument(help="Zip made by `runs pack`.")],
@@ -383,6 +415,11 @@ def _resolve_run(runs_dir: Path, reference: str) -> tuple[Path, str]:
     if not (runs_dir / run_id / MANIFEST_FILE).is_file():
         raise RunStoreError(f"no run {run_id} in {runs_dir}")
     return runs_dir, run_id
+
+
+def _generations(runs_dir: Path, reference: str) -> list[Generation]:
+    folder, run_id = _resolve_run(runs_dir, reference)
+    return read_generations(folder / run_id / GENERATIONS_FILE)
 
 
 @app.command("score")
@@ -513,6 +550,13 @@ def report(
         typer.Option("--runs", help="Run ids, run folders or `latest`; list them after --runs."),
     ],
     out: Annotated[Path, typer.Option("--out", help="Folder for the report files.")],
+    compare: Annotated[
+        str | None,
+        typer.Option(
+            "--compare", help="A layer setup, such as `base`: show each system's change from it."
+        ),
+    ] = None,
+    items: ItemsOption = ITEMS_DIR,
     runs_dir: RunsDirOption = RUNS_DIR,
 ) -> None:
     """Write summary.json, report.md and items.csv for one or more scored runs (SPEC 13)."""
@@ -522,7 +566,8 @@ def report(
         for reference in references:
             folder, run_id = _resolve_run(runs_dir, reference)
             loaded.append(load_run(folder, run_id))
-        paths = write_report(loaded, out)
+        groups = company_groups(load_items(items)) if compare else None
+        paths = write_report(loaded, out, compare=compare, groups=groups)
     except (RunStoreError, ReportError, OSError, ValueError) as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(code=1) from exc

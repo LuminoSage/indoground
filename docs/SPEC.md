@@ -226,7 +226,8 @@ notes: "Community GGUF of GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
 ## 7. Runner
 
 - `indoground gen --system <yaml> --mode <closed|context|layer> [--layer configs/layer/full.yaml]
-  [--items data/items] [--category c] [--limit N] [--run-id id] [--force] [--concurrency 1]`
+  [--items data/items] [--category c] [--limit N] [--per-category N] [--run-id id] [--force]
+  [--concurrency 1]`
 - Layer mode needs `--layer`; its run ids end in the setup's name (`-layer-full`). The prompt hash then also covers
   the setup, the layer's code, prompts and place tables, the verifier and the links of the passages, and the
   manifest records them with the corpus hash. A run is resumed only with the same setup, code and corpus. Single
@@ -239,6 +240,8 @@ notes: "Community GGUF of GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
   stops if the server cannot be reached, if the hash differs from the config's `model_file_sha256`, or
   if a resumed run used another file.
 - `indoground runs pack <run_id>` and `unpack <zip>` move runs between Kaggle and the laptop.
+- `indoground runs same <run> <earlier run> [more ...]` counts the items that got word for word the same answer.
+  The `base` setup sends the prompts of closed and context mode, so it should repeat those runs.
 
 ## 8. Checks
 
@@ -413,6 +416,11 @@ system never needs the NLI packages: it runs with the figure test only.
 
 Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval+verifier`, `full`.
 
+`indoground verifier-trial --system <yaml> [--max-rejected 2] [--out <json>]` tests the verifier before a run: it
+gets the verified key facts of `sumber` and `terkini` with the passages from their official source, and fails when it
+rejects more than two. Three made-up contradictions show whether its NLI model can reject at all. No language model
+is asked.
+
 ## 12. Corpus
 
 - Sources are listed in `configs/corpus.yaml`: `id`, `title`, `publisher`, `url`, `type` (pdf, html, json), `fetch`
@@ -450,7 +458,12 @@ Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval
 - `report` writes `summary.json`, `report.md` (tables per category with CIs, failure tags, paired deltas) and
   `items.csv` (one row per item and system, with the checks and the output text for manual review).
   `indoground report --runs <id|folder|latest> [more ...] --out reports/<name>`; every run must be scored
-  first. Paired deltas compare two runs on the items both scored.
+  first. Paired deltas compare two runs on the items both scored. `terkini` is left out of a delta between a closed
+  run and a layer run, because the two are scored by different rules (section 10).
+- `report --compare base` replaces the paired deltas with the change from that layer setup to each other setup of the
+  same system: per category with a paired bootstrap CI, how many items got better or worse, and the failure tags
+  before and after. `periode` is also shown apart for real and made-up companies, because the layer's calculator was
+  developed with those items in view.
 - `site build --runs ... --out site/` writes a static site: `index.html`, `app.js`, `style.css`, `data/*.json`.
   Pages: leaderboard; category view with bars and CIs; failure explorer with filters by category, tag and system;
   item view with side-by-side outputs and the layer trace. No server code; works from any static host.
@@ -491,11 +504,19 @@ needed) through the real prompt builder and settings. It fails on an empty answe
 text, and warns when an answer hits the token limit, repeats the system prompt or has no common Indonesian words.
 Nothing is scored or saved.
 
+`notebooks/kaggle_layer.ipynb` runs the layer setups. Its inputs are the private dataset with `chunks.jsonl` and the
+output of the index notebook. Before it pulls a model it runs `corpus check --sha256`, which stops unless the passages
+are the pinned version and every passage and question has a vector (a run without them would quietly search by
+keywords only), and `verifier-trial`. Then per system: pull, `sanity`, and per setup `gen --mode layer` and `runs pack`;
+after `base` also `runs same` against the published baseline runs. `TRIAL` asks the first system a few questions per
+category; `None` runs everything. The NLI model runs on the CPU: the graphics memory stays free for the language
+model, and the pinned PyTorch no longer supports the P100.
+
 `notebooks/kaggle_score.ipynb` scores those runs without a paid API key. It must be imported into a notebook made
 at `kaggle.com/benchmarks/tasks/new`, the only kind with access to the model proxy, with the generation notebook
 added as input. Cells: clone the repo and `uv sync`; collect the runs; per run `urls check` and
-`score --provider kaggle`, with one more pass if items are incomplete; `report`; and one zip with the scored
-runs, the verdict caches and the report.
+`score --provider kaggle`, with one more pass if items are incomplete; `report`, for layer runs with `--compare base`;
+and one zip with the scored runs, the verdict caches and the report.
 
 `notebooks/kaggle_index.ipynb` makes the vectors for search by meaning. Its input is a private Kaggle dataset with
 `data/corpus/chunks.jsonl`. Cells: the same setup as the generation notebook; copy the passages; pull `bge-m3`;
@@ -524,18 +545,18 @@ indoground/
   data/cache/            (url status, extractor and judge caches; gitignored)
   data/corpus/           (raw, chunks, index; gitignored)
   docs/SPEC.md  BUILD_PLAN.md  DATA_GUIDE.md  DATASET_CARD.md  RESULTS.md
-  notebooks/kaggle_generate.ipynb  kaggle_score.ipynb  kaggle_index.ipynb
+  notebooks/kaggle_generate.ipynb  kaggle_layer.ipynb  kaggle_score.ipynb  kaggle_index.ipynb
   scripts/pull_models.sh
   src/indoground/
     cli.py  schema.py  io.py  sanity.py  parse_id.py  format_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
-    report.py  urls.py
+    report.py  compare.py  urls.py
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
     prompts/    (closed.txt, context.txt, layer.txt, router.txt, extractor.txt, judge.txt)
     runner.py
     checks/     (registry.py, time.py, numbers.py, math.py, format.py, citations.py, facts.py, abstain.py)
     layer/      (router.py, clock.py, retrieval.py, period.py, verifier.py, formatter.py, pipeline.py, config.py,
-                 passages.py, sentences.py, cli.py)
+                 passages.py, sentences.py, trial.py, cli.py)
     corpus/     (cli.py, sources.py, fetch.py, extract.py, chunk.py, build.py, embed.py, index.py, evaluate.py)
     site/       (build.py, templates/)
   tests/  (test_*.py, fixtures/)

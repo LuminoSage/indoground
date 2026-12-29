@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import zipfile
 from pathlib import Path
 
@@ -100,6 +101,25 @@ def test_unpack_refuses_unsafe_archives(tmp_path: Path) -> None:
         )
         assert result.exit_code == 1, name
     assert not (tmp_path / "evil.txt").exists()
+
+
+def test_runs_same_counts_identical_answers(tmp_path: Path) -> None:
+    ids = []
+    for limit in ("3", "2"):
+        code, out = _gen(tmp_path, "--limit", limit)
+        assert code == 0
+        ids.append((tmp_path / "runs" / "LATEST").read_text().strip())
+    options = ["--runs-dir", str(tmp_path / "runs")]
+    same = runner.invoke(app, ["runs", "same", *ids, *options])
+    assert same.exit_code == 0 and same.output == "Same answer: 2 of 2 shared items\n"
+
+    path = tmp_path / "runs" / ids[1] / "generations.jsonl"
+    first, *rest = path.read_text(encoding="utf-8").splitlines()
+    row = json.loads(first) | {"output_text": "lain"}
+    path.write_text("\n".join([json.dumps(row), *rest]) + "\n", encoding="utf-8")
+    changed = runner.invoke(app, ["runs", "same", *ids, *options])
+    assert "Same answer: 1 of 2" in changed.output and row["item_id"] in changed.output
+    assert runner.invoke(app, ["runs", "same", ids[0], "nope", *options]).exit_code == 1
 
 
 def test_pack_missing_run(tmp_path: Path) -> None:

@@ -80,8 +80,9 @@ class FakeKaggle:
             lines = "\n".join(json.dumps(row) for row in rows)
             (self.repo / "runs" / run_id / "scores.jsonl").write_text(lines + "\n")
         if " report " in command:
-            (self.repo / "reports" / "baseline").mkdir(parents=True)
-            (self.repo / "reports" / "baseline" / "report.md").write_text("# Laporan")
+            folder = self.repo / re.search(r"--out (\S+)", command)[1]
+            folder.mkdir(parents=True)
+            (folder / "report.md").write_text("# Laporan")
 
     def run(self, monkeypatch: pytest.MonkeyPatch, *cells: str, **parameters: Any) -> dict:
         display = ModuleType("IPython.display")
@@ -109,12 +110,26 @@ def test_scores_every_run_and_packs_the_result(
     kinds = [re.search(r"indoground (\w+(?: check| unpack)?)", c)[1] for c in kaggle.commands]
     assert kinds == ["runs unpack", "urls check", "score", "urls check", "score", "report"]
     assert all("--provider kaggle" in c for c in kaggle.commands if " score " in c)
-    assert "--runs a-closed b-closed --out reports/baseline" in kaggle.commands[-1]
+    assert kaggle.commands[-1].endswith("--runs a-closed b-closed --out reports/baseline")
     with zipfile.ZipFile(kaggle.out / "baseline-scored.zip") as archive:
         assert {"runs/a-closed/scores.jsonl", "reports/baseline/report.md"} <= set(
             archive.namelist()
         )
     assert kaggle.shown == ["# Laporan"]
+
+
+def test_layer_runs_are_compared_with_a_setup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    kaggle = FakeKaggle(tmp_path)
+    kaggle.add_run("a-layer-base")
+    kaggle.add_run("a-layer-full")
+    kaggle.run(monkeypatch, REPORT="reports/layer", COMPARE="base")
+    assert kaggle.commands[-1].endswith(
+        "--runs a-layer-base a-layer-full --out reports/layer --compare base"
+    )
+    with zipfile.ZipFile(kaggle.out / "layer-scored.zip") as archive:
+        assert "reports/layer/report.md" in archive.namelist()
 
 
 def test_incomplete_items_get_one_more_pass(

@@ -73,6 +73,14 @@ class CrashAfter(MockModel):
         return super().chat(messages, **kwargs)
 
 
+def test_select_a_few_items_of_each_category() -> None:
+    chosen = select_items(SEEDS, "layer", per_category=1)
+    categories = [item.category for item in chosen]
+    ready = {i.category for i in SEEDS if i.status == "ready" and "layer" in i.modes}
+    assert len(categories) == len(set(categories)) and set(categories) == ready
+    assert [i.id for i in chosen] == sorted(i.id for i in chosen)
+
+
 def test_select_items() -> None:
     assert [i.id for i in select_items(SEEDS, "closed")] == sorted(CLOSED_IDS)
     assert [i.id for i in select_items(SEEDS, "context")] == [
@@ -155,7 +163,12 @@ def test_manifest_and_latest(tmp_path: Path) -> None:
     assert manifest.items_file_hashes and all(
         len(h) == 64 for h in manifest.items_file_hashes.values()
     )
-    assert manifest.filters == {"category": None, "limit": 2, "force": False}
+    assert manifest.filters == {
+        "category": None,
+        "limit": 2,
+        "per_category": None,
+        "force": False,
+    }
     assert manifest.counts.selected == 2 and manifest.counts.new == 2
     assert manifest.finished_at is not None and manifest.finished_at >= manifest.started_at
     node = platform.node()

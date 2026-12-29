@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Annotated, Any
@@ -13,6 +14,7 @@ from indoground.config import GENERATION, load_system_config
 from indoground.corpus.build import CorpusNotBuilt
 from indoground.layer.config import load_layer_config
 from indoground.layer.pipeline import LayerInput, LayerPipeline, Messages, build_pipeline
+from indoground.layer.trial import run_trial, trial_lines
 from indoground.layer.verifier import NliError
 from indoground.models import build_model
 from indoground.models.base import ChatResult, ModelError
@@ -121,3 +123,36 @@ def answer(
         typer.echo("\nTrace")
         for line in trace_lines(result.trace):
             typer.echo(line)
+
+
+def verifier_trial(
+    system: Annotated[Path, typer.Option("--system", help="System config YAML.")],
+    layer: Annotated[
+        Path, typer.Option("--layer", help="A setup with search and the verifier.")
+    ] = LAYERS_DIR / "full.yaml",
+    max_rejected: Annotated[
+        int, typer.Option("--max-rejected", min=0, help="Fail above this many false alarms.")
+    ] = 2,
+    out: Annotated[Path | None, typer.Option("--out", help="JSON file with every score.")] = None,
+    corpus_dir: CorpusDirOption = CORPUS_DIR,
+) -> None:
+    """Give the sentence checker facts known to be true, and fail if it rejects too many."""
+    try:
+        pipeline = build_pipeline(
+            load_layer_config(layer), load_system_config(system), corpus_dir=corpus_dir
+        )
+        trial = run_trial(pipeline, load_items(ITEMS_DIR))
+    except (OSError, ValueError, NliError) as exc:
+        raise _fail(str(exc)) from exc
+    for line in trial_lines(trial):
+        typer.echo(line)
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(trial.as_dict(), indent=1, ensure_ascii=False)
+        out.write_text(text + "\n", encoding="utf-8", newline="\n")
+    if not trial.kept:
+        raise _fail("no sentence was tested")
+    if len(trial.rejected) > max_rejected:
+        raise _fail(f"{len(trial.rejected)} true sentences rejected; at most {max_rejected} may be")
+    if not trial.caught:
+        typer.echo("WARNING: the checker caught none of the made-up contradictions.")
