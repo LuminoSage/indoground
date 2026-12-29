@@ -39,6 +39,7 @@ from indoground.itemstore import (
     replace_generated,
 )
 from indoground.judge import JUDGE_EFFORT, JUDGE_MODEL, JUDGE_SCHEMA, Judge
+from indoground.label_cli import label_app
 from indoground.layer.cli import CorpusDirOption, LayerOption, answer, verifier_trial
 from indoground.layer.config import load_layer_config
 from indoground.layer.pipeline import build_pipeline
@@ -72,9 +73,9 @@ from indoground.runner import (
 )
 from indoground.runstore import (
     GENERATIONS_FILE,
-    MANIFEST_FILE,
     SCORES_FILE,
     RunStoreError,
+    locate_run,
     pack_run,
     read_generations,
     resolve_run_id,
@@ -405,7 +406,7 @@ def runs_publish(
     """Copy scored runs to results/, without document text that a model copied into an answer."""
     try:
         for reference in runs:
-            folder, run_id = _resolve_run(runs_dir, reference)
+            folder, run_id = locate_run(runs_dir, reference)
             published = publish_run(folder / run_id, out, corpus_dir)
             typer.echo(f"Published {run_id} -> {published.folder}")
             if published.cleaned:
@@ -427,19 +428,8 @@ class Provider(StrEnum):
     kaggle = "kaggle"
 
 
-def _resolve_run(runs_dir: Path, reference: str) -> tuple[Path, str]:
-    """Accept `latest`, a run id, or a path to a run folder (`runs/<id>`)."""
-    as_path = Path(reference)
-    if reference != "latest" and (as_path / MANIFEST_FILE).is_file():
-        return as_path.parent, as_path.name
-    run_id = resolve_run_id(runs_dir, reference)
-    if not (runs_dir / run_id / MANIFEST_FILE).is_file():
-        raise RunStoreError(f"no run {run_id} in {runs_dir}")
-    return runs_dir, run_id
-
-
 def _generations(runs_dir: Path, reference: str) -> list[Generation]:
-    folder, run_id = _resolve_run(runs_dir, reference)
+    folder, run_id = locate_run(runs_dir, reference)
     return read_generations(folder / run_id / GENERATIONS_FILE)
 
 
@@ -483,7 +473,7 @@ def score(
 ) -> None:
     """Score a run's generations (SPEC 8-10) and write runs/<id>/scores.jsonl."""
     try:
-        runs_dir, run_id = _resolve_run(runs_dir, run)
+        runs_dir, run_id = locate_run(runs_dir, run)
         every_item = {item.id: item for item in load_items(items)}
         decisions = load_decisions(url_decisions)
     except (RunStoreError, OSError, ValueError) as exc:
@@ -585,7 +575,7 @@ def report(
     try:
         loaded = []
         for reference in references:
-            folder, run_id = _resolve_run(runs_dir, reference)
+            folder, run_id = locate_run(runs_dir, reference)
             loaded.append(load_run(folder, run_id))
         groups = company_groups(load_items(items)) if compare else None
         paths = write_report(loaded, out, compare=compare, groups=groups)
@@ -611,7 +601,7 @@ def urls_check(
 ) -> None:
     """Resolve every URL cited in a run; results go to data/cache/url_status.jsonl."""
     try:
-        runs_dir, run_id = _resolve_run(runs_dir, run)
+        runs_dir, run_id = locate_run(runs_dir, run)
     except RunStoreError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
@@ -637,13 +627,13 @@ def urls_check(
 # --- corpus ---------------------------------------------------------------------------------
 
 app.add_typer(corpus_app, name="corpus")
+app.add_typer(label_app, name="label")
 
 
 # --- Stubs ----------------------------------------------------------------------------------
 
 # Subcommand name -> help text. Order is the order shown in --help.
 STUB_COMMANDS: dict[str, str] = {
-    "label": "Export items for manual labelling and measure agreement.",
     "site": "Build the static results site.",
 }
 

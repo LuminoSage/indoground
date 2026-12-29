@@ -1,4 +1,4 @@
-"""Bootstrap confidence intervals and paired differences (SPEC 10).
+"""Bootstrap confidence intervals, paired differences and Cohen's kappa (SPEC 9, 10).
 
 All resampling is over items, 10,000 resamples, with a fixed seed so every report is
 reproducible. Intervals are percentile intervals (2.5th and 97.5th percentiles).
@@ -6,7 +6,7 @@ reproducible. Intervals are percentile intervals (2.5th and 97.5th percentiles).
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -79,3 +79,34 @@ def paired_difference(
     index = rng.integers(0, len(diff), size=(n_resamples, len(diff)))
     low, high = _interval(diff[index].mean(axis=1), alpha)
     return Estimate(float(diff.mean()), low, high, len(diff))
+
+
+def _kappas(first: np.ndarray, second: np.ndarray, classes: int) -> np.ndarray:
+    """Cohen's kappa per row; not a number where chance alone explains full agreement."""
+    observed = (first == second).mean(axis=1)
+    chance = sum((first == c).mean(axis=1) * (second == c).mean(axis=1) for c in range(classes))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(chance < 1, (observed - chance) / (1 - chance), np.nan)
+
+
+def bootstrap_kappa(
+    first: Sequence[Hashable],
+    second: Sequence[Hashable],
+    n_resamples: int = N_RESAMPLES,
+    seed: int = SEED,
+    alpha: float = ALPHA,
+) -> Estimate | None:
+    """Agreement of two raters beyond chance. None when both only ever used one same verdict."""
+    if len(first) != len(second):
+        raise ValueError("both raters must have the same length")
+    if not first:
+        return None
+    names = {name: i for i, name in enumerate(dict.fromkeys([*first, *second]))}
+    a, b = (np.asarray([names[v] for v in rater])[None, :] for rater in (first, second))
+    value = float(_kappas(a, b, len(names))[0])
+    if np.isnan(value):
+        return None
+    index = np.random.default_rng(seed).integers(0, len(first), size=(n_resamples, len(first)))
+    samples = _kappas(a[0][index], b[0][index], len(names))
+    low, high = _interval(samples[~np.isnan(samples)], alpha)
+    return Estimate(value, low, high, len(first))

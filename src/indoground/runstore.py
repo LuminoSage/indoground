@@ -110,6 +110,17 @@ class GenerationCache:
         return len(self._entries)
 
 
+def locate_run(runs_dir: Path, reference: str) -> tuple[Path, str]:
+    """Accept `latest`, a run id, or a path to a run folder (`runs/<id>`)."""
+    as_path = Path(reference)
+    if reference != "latest" and (as_path / MANIFEST_FILE).is_file():
+        return as_path.parent, as_path.name
+    run_id = resolve_run_id(runs_dir, reference)
+    if not (runs_dir / run_id / MANIFEST_FILE).is_file():
+        raise RunStoreError(f"no run {run_id} in {runs_dir}")
+    return runs_dir, run_id
+
+
 # --- Pack and unpack ------------------------------------------------------------------------
 
 

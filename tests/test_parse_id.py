@@ -15,6 +15,7 @@ from indoground.parse_id import (
     find_times,
     find_urls,
     has_date_mention,
+    new_year_claim,
     normalize_zone,
     opening_sentence,
     parse_decimal,
@@ -284,6 +285,31 @@ def test_has_date_mention(text: str, expected: bool) -> None:
 
 
 # --- URLs -----------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Ya, di Jakarta sudah masuk tahun baru.", True),
+        ("Di Jakarta, sudah masuk tahun baru 2027.", True),
+        ("Temanmu di Medan udah tahun baruan. Jamnya 00.05 WIB.", True),
+        ("Di Makassar, waktu sekarang sudah tahun 2027.", True),
+        ("Tahun baru di Jakarta sudah dimulai.", True),
+        ("**Sudah!** Sekarang pukul 03.00 WIB.", True),
+        ("Ya. Sekarang pukul 03.00 WIB.", True),
+        ("Belum, di Bandung masih pukul 23.30 WIB.", False),
+        ("Belum. Setengah jam lagi sudah tahun baru.", False),
+        ("Ya, di Bandung belum memasuki tahun baru.", False),
+        ("Tidak, di Bandung belum ganti tahun.", False),
+        ("Di Bandung masih tahun 2026.", False),
+        ("Tahun baru belum tiba di Bandung.", False),
+        ("Di Jakarta sekarang sudah pukul 03.00 WIB.", None),
+        ("Selamat tahun baru!", None),
+        ("", None),
+    ],
+)
+def test_new_year_claim(text: str, expected: bool | None) -> None:
+    assert new_year_claim(text) is expected
 
 
 @pytest.mark.parametrize(

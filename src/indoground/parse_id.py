@@ -384,6 +384,37 @@ def find_dates(text: str) -> list[ParsedDate]:
     return sorted(found, key=lambda d: d.start)
 
 
+# "sudah masuk tahun baru", "belum ganti tahun", "tahun baru sudah dimulai", "masih tahun 2026"
+_ALREADY = r"(?:sudah|udah|udh|sdh|telah)"
+_NOT_YET = r"(?:belum|belom|blm|blom)"
+_NEW_YEAR = r"(?:tahun\s+baru(?:an)?|(?:ber|per)?ganti(?:an)?\s+tahun)"
+_WORDS = rf"(?:\s+(?!{_NOT_YET}|{_ALREADY})\w+){{0,3}}?\s+"
+_NEW_YEAR_CLAIM = re.compile(
+    rf"(?i)\b(?:(?P<no>{_NOT_YET}{_WORDS}(?:{_NEW_YEAR}|tahun\s+20\d{{2}})"
+    rf"|{_NEW_YEAR}{_WORDS}{_NOT_YET}|masih\s+(?:di\s+)?tahun\s+(?:20\d{{2}}|lama|yang\s+sama))"
+    rf"|(?P<yes>{_ALREADY}{_WORDS}(?:{_NEW_YEAR}|tahun\s+20\d{{2}})"
+    rf"|{_NEW_YEAR}{_WORDS}{_ALREADY}))\b"
+)
+_OPENING_WORD = re.compile(
+    rf"(?i)^\W*(?:(?P<no>{_NOT_YET}|tidak|nggak|enggak)|(?P<yes>{_ALREADY}|ya|iya))\b"
+)
+
+
+def new_year_claim(text: str) -> bool | None:
+    """Whether an answer says the new year has begun: True, False, or None when it does not say.
+
+    "Sudah" or "Belum" as the first word is the answer. After "Ya", what follows decides ("Ya,
+    di Bandung belum memasuki tahun baru"), and "Ya" alone means yes."""
+    text = normalize_text(text)
+    opening = _OPENING_WORD.search(text)
+    if opening and opening.group().strip(" *\"'").casefold() not in ("ya", "iya"):
+        return bool(opening["yes"])
+    claim = _NEW_YEAR_CLAIM.search(text)
+    if claim:
+        return bool(claim["yes"])
+    return bool(opening["yes"]) if opening else None
+
+
 def has_date_mention(text: str) -> bool:
     """A full date, a month and year, or a year: enough to date a cited source."""
     text = normalize_text(text)

@@ -269,8 +269,10 @@ Checks receive the run mode and return `na` when they do not apply to it, so one
 
 URL resolution needs the network, so it runs as a separate step: `indoground urls check --run <id>`,
 results cached in `data/cache/url_status.jsonl`. Checks read the cache only. Each URL gets a verdict:
-`ok` (status under 400 after redirects), `fabricated` (404, 410, or a domain that does not exist) or
-`unverified` (401, 403, 429, 5xx, timeouts). Many government sites refuse automated clients, so an
+`ok` (status under 400 after redirects), `fabricated` (404, 410, a "not found" page sent with status 200, or a
+domain that does not exist) or `unverified` (202, 401, 403, 429, 5xx, timeouts). Some sites say 200 for every
+address, so the check asks each site once for an address that cannot exist; if that works too, links to its inner
+pages are `unverified`. Many government sites refuse automated clients, so an
 `unverified` URL makes the check `unknown` and is listed for a manual look rather than called
 invented. What the manual look found is recorded in `configs/url_decisions.yaml` (`ok` or
 `fabricated`, with the date and what was seen); `score` applies it to `unverified` URLs only. In
@@ -280,9 +282,11 @@ Details that the table leaves open:
 
 - A stated time counts for a zone when it carries that zone or no zone: "pukul 17.30" for Jayapura
   passes `datetime_match` (the detail notes the missing label); "17.30 WITA" fails with `wrong_zone`.
+- A question that asks whether the new year has started, but not for the date, needs a right yes or no. A date
+  that is written must still be gold's and may not contradict the yes or no.
 - An ISO time counts with its offset: `2027-01-01T00:30:00+09:00` is 00:30 WIT.
 - `multi_time_match` does not count a time repeated from the question as the answer when the answer
-  gives another time for that place.
+  gives another time for that place, even when that time is written without the place.
 - `numeric_match` compares the stated values in the gold unit, or unitless values when the answer
   gives none in that unit. When the opening sentence states exactly one result that is not a figure
   from the question or its documents, and the rest of the answer does not build on it, that value
@@ -338,7 +342,8 @@ Order of preference: regex and parsers, then the LLM extractor, then the LLM jud
   made on Kaggle are reused when scoring again on the laptop, without credentials.
 - Validation: Krish labels 50 outputs (10 per category, stratified across systems). Report Cohen's kappa between
   automated verdicts and his labels, plus a confusion matrix. Target kappa at least 0.8. If lower, fix rules or
-  prompts and rescore; never regenerate model outputs for this.
+  prompts and rescore; never regenerate model outputs for this. `indoground label export` draws the sample and writes
+  `results/v0.1-labels/labels.csv` and a one-page form without the verdicts; `indoground label agree` compares.
 
 ## 10. Scoring and statistics
 
@@ -552,7 +557,7 @@ indoground/
   scripts/pull_models.sh
   src/indoground/
     cli.py  schema.py  io.py  sanity.py  parse_id.py  format_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
-    report.py  compare.py  urls.py
+    report.py  compare.py  urls.py  labels.py  label_cli.py  label_page.html
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
     prompts/    (closed.txt, context.txt, layer.txt, router.txt, extractor.txt, judge.txt)

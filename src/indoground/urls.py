@@ -3,10 +3,12 @@
 Each URL gets one of three verdicts, cached in `data/cache/url_status.jsonl`:
 
 - `ok`: HTTP status under 400 (after redirects).
-- `fabricated`: 404 or 410, or a domain that does not exist (DNS has no such name).
-- `unverified`: anything else (401, 403, 429, 5xx, timeouts, TLS errors). Many government sites
-  refuse automated clients, so these are listed for a manual check rather than called invented.
-  What a person then saw is recorded in `configs/url_decisions.yaml`, which settles only these.
+- `fabricated`: 404 or 410, a redirect to the site's own "not found" page (bi.go.id answers 200
+  there), or a domain that does not exist (DNS has no such name).
+- `unverified`: anything else (202, 401, 403, 429, 5xx, timeouts, TLS errors), and any page of a
+  site that also answers "ok" for a page that cannot exist. Many government sites refuse automated
+  clients, so these are listed for a manual check rather than called invented. What was then seen
+  is recorded in `configs/url_decisions.yaml`, which settles only these.
 
 HEAD is tried first and GET when the server rejects HEAD. Requests are sequential, with a pause
 between two requests to the same host. Checks read only the cache, never the network.
@@ -15,13 +17,14 @@ between two requests to the same host. Checks read only the cache, never the net
 from __future__ import annotations
 
 import datetime as dt
+import re
 import socket
 import time
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 import yaml
@@ -37,6 +40,12 @@ DEFAULT_TIMEOUT_S = 20.0
 SAME_HOST_PAUSE_S = 1.0
 FABRICATED_STATUSES = frozenset({404, 410})
 RETRY_WITH_GET = frozenset({400, 403, 405, 429, 501})
+ACCEPTED = 202  # kompas.com sends it with an empty page, for real and invented addresses alike
+CONTROL_PAGE = "halaman-ini-tidak-ada-93817"  # "this page does not exist"
+_NOT_FOUND_PAGE = re.compile(
+    r"(?i)(?:^|/)(?:e|error[-_]?)?404(?:\.\w+)?/?$"
+    r"|(?:^|/)(?:page[-_]?)?not[-_]?found(?:\.\w+)?/?$|(?:^|/)halaman[-_]tidak[-_]ditemukan/?$"
+)
 
 
 class UrlStatus(BaseModel):
@@ -50,12 +59,23 @@ class UrlStatus(BaseModel):
     checked_at: dt.datetime
 
 
-def verdict_for(status: int | None, dns_missing: bool = False) -> UrlVerdict:
+def is_not_found_page(url: str, final_url: str | None) -> bool:
+    """The request was sent on to a page that says "not found"."""
+    if final_url is None or final_url == url:
+        return False
+    return bool(_NOT_FOUND_PAGE.search(urlsplit(final_url).path))
+
+
+def verdict_for(
+    status: int | None, dns_missing: bool = False, not_found_page: bool = False
+) -> UrlVerdict:
     if dns_missing:
         return "fabricated"
-    if status is None:
+    if status is None or status == ACCEPTED:
         return "unverified"
     if status < 400:
+        if not_found_page:
+            return "fabricated"
         return "ok"
     if status in FABRICATED_STATUSES:
         return "fabricated"
@@ -82,6 +102,7 @@ class UrlChecker:
     sleep: Callable[[float], None] = time.sleep
     now: Callable[[], dt.datetime] = lambda: dt.datetime.now(dt.UTC).replace(microsecond=0)
     _last_host: str | None = field(default=None, init=False)
+    _answers_everything: dict[str, bool] = field(default_factory=dict, init=False)
 
     @classmethod
     def create(cls, timeout_s: float = DEFAULT_TIMEOUT_S) -> UrlChecker:
@@ -96,17 +117,12 @@ class UrlChecker:
         with self.client.stream("GET", url) as response:
             return response
 
-    def check(self, url: str) -> UrlStatus:
-        host = urlsplit(url).hostname or ""
-        if host and host == self._last_host:
+    def _fetch(self, url: str) -> tuple[int | None, str | None, str | None]:
+        """(status, final address, error)."""
+        host = urlsplit(url).hostname
+        if host == self._last_host:
             self.sleep(SAME_HOST_PAUSE_S)
         self._last_host = host
-        if not host:
-            return UrlStatus(url=url, verdict="fabricated", error="no host", checked_at=self.now())
-        if self.dns_missing(host):
-            return UrlStatus(
-                url=url, verdict="fabricated", error="domain does not exist", checked_at=self.now()
-            )
         status, final_url, error = None, None, None
         for method in ("HEAD", "GET"):
             try:
@@ -117,9 +133,36 @@ class UrlChecker:
             status, final_url, error = response.status_code, str(response.url), None
             if status not in RETRY_WITH_GET:
                 break
+        return status, final_url, error
+
+    def answers_everything(self, url: str) -> bool:
+        """Whether the site says "ok" for a page beside this one that cannot exist. Then its
+        "ok" says nothing. Asked once per site."""
+        host = urlsplit(url).hostname or ""
+        if host not in self._answers_everything:
+            control = urljoin(url, CONTROL_PAGE)
+            status, final_url, _ = self._fetch(control)
+            verdict = verdict_for(status, not_found_page=is_not_found_page(control, final_url))
+            self._answers_everything[host] = verdict == "ok"
+        return self._answers_everything[host]
+
+    def check(self, url: str) -> UrlStatus:
+        host = urlsplit(url).hostname or ""
+        if not host:
+            return UrlStatus(url=url, verdict="fabricated", error="no host", checked_at=self.now())
+        if self.dns_missing(host):
+            return UrlStatus(
+                url=url, verdict="fabricated", error="domain does not exist", checked_at=self.now()
+            )
+        status, final_url, error = self._fetch(url)
+        verdict = verdict_for(status, not_found_page=is_not_found_page(url, final_url))
+        parts = urlsplit(url)
+        is_home = not parts.path.strip("/") and not parts.query
+        if verdict == "ok" and not is_home and self.answers_everything(url):
+            verdict, error = "unverified", "the site also answers ok for a page that cannot exist"
         return UrlStatus(
             url=url,
-            verdict=verdict_for(status),
+            verdict=verdict,
             status=status,
             final_url=final_url,
             error=error,

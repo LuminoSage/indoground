@@ -26,6 +26,7 @@ from indoground.parse_id import (
     find_numbers,
     find_times,
     find_urls,
+    new_year_claim,
     normalize_text,
     normalize_zone,
 )
@@ -141,10 +142,11 @@ def _main_time(times: list[TimeMention]) -> TimeMention | None:
     return None
 
 
-def _usable(item: Item, extraction: Extraction, clear_answer_type: bool) -> bool:
+def _usable(item: Item, text: str, extraction: Extraction, clear_answer_type: bool) -> bool:
     gold = item.gold
     if isinstance(gold, LocalDatetimeGold):
-        return bool(extraction.times) and (gold.date is None or bool(extraction.dates))
+        dated = gold.date is None or bool(extraction.dates) or new_year_claim(text) is not None
+        return bool(extraction.times) and dated
     if isinstance(gold, TimeConversionGold):
         return len(extraction.times) >= max(1, len(gold.targets or []))
     if isinstance(gold, NumberGold):
@@ -191,7 +193,7 @@ def regex_extract(
         urls=[u.url for u in urls],
         named_sources=find_named_sources(text, publishers),
     )
-    usable = _usable(item, extraction, clear)
+    usable = _usable(item, text, extraction, clear)
     return extraction.model_copy(update={"usable": usable})
 
 

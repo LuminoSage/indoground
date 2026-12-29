@@ -1,0 +1,255 @@
+{
+ "seed": 8,
+ "rows": [
+  {
+   "nr": 1,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "waktu-1002"
+  },
+  {
+   "nr": 2,
+   "run": "results/v0.1-layer/20261229-183656-sealion3-9b-q8-layer-full",
+   "item_id": "waktu-1022"
+  },
+  {
+   "nr": 3,
+   "run": "results/v0.1-baseline/20261228-153136-sahabat9b-q8-context",
+   "item_id": "periode-1008"
+  },
+  {
+   "nr": 4,
+   "run": "results/v0.1-baseline/20261228-155714-sealion3-9b-q8-context",
+   "item_id": "periode-0011"
+  },
+  {
+   "nr": 5,
+   "run": "results/v0.1-baseline/20261228-155714-sealion3-9b-q8-context",
+   "item_id": "periode-1016"
+  },
+  {
+   "nr": 6,
+   "run": "results/v0.1-baseline/20261228-152512-sahabat9b-q8-closed",
+   "item_id": "waktu-0004"
+  },
+  {
+   "nr": 7,
+   "run": "results/v0.1-baseline/20261228-154334-gemma2-9b-q8-context",
+   "item_id": "periode-0009"
+  },
+  {
+   "nr": 8,
+   "run": "results/v0.1-layer/20261229-183656-sealion3-9b-q8-layer-full",
+   "item_id": "periode-1015"
+  },
+  {
+   "nr": 9,
+   "run": "results/v0.1-baseline/20261228-155714-sealion3-9b-q8-context",
+   "item_id": "periode-1006"
+  },
+  {
+   "nr": 10,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "format-1029"
+  },
+  {
+   "nr": 11,
+   "run": "results/v0.1-baseline/20261228-152512-sahabat9b-q8-closed",
+   "item_id": "format-0003"
+  },
+  {
+   "nr": 12,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "sumber-0006"
+  },
+  {
+   "nr": 13,
+   "run": "results/v0.1-layer/20261229-174435-gemma2-9b-q8-layer-full",
+   "item_id": "sumber-0023"
+  },
+  {
+   "nr": 14,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "terkini-0017"
+  },
+  {
+   "nr": 15,
+   "run": "results/v0.1-layer/20261229-183656-sealion3-9b-q8-layer-full",
+   "item_id": "sumber-0013"
+  },
+  {
+   "nr": 16,
+   "run": "results/v0.1-baseline/20261228-152512-sahabat9b-q8-closed",
+   "item_id": "sumber-0017"
+  },
+  {
+   "nr": 17,
+   "run": "results/v0.1-layer/20261229-183656-sealion3-9b-q8-layer-full",
+   "item_id": "format-1029"
+  },
+  {
+   "nr": 18,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "sumber-0001"
+  },
+  {
+   "nr": 19,
+   "run": "results/v0.1-layer/20261229-174435-gemma2-9b-q8-layer-full",
+   "item_id": "terkini-0024"
+  },
+  {
+   "nr": 20,
+   "run": "results/v0.1-layer/20261229-183656-sealion3-9b-q8-layer-full",
+   "item_id": "sumber-0029"
+  },
+  {
+   "nr": 21,
+   "run": "results/v0.1-layer/20261229-151933-sahabat9b-q8-layer-full",
+   "item_id": "periode-1013"
+  },
+  {
+   "nr": 22,
+   "run": "results/v0.1-baseline/20261228-152512-sahabat9b-q8-closed",
+   "item_id": "terkini-0007"
+  },
+  {
+   "nr": 23,
+   "run": "results/v0.1-layer/20261229-151933-sahabat9b-q8-layer-full",
+   "item_id": "sumber-0018"
+  },
+  {
+   "nr": 24,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "format-1027"
+  },
+  {
+   "nr": 25,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "waktu-1001"
+  },
+  {
+   "nr": 26,
+   "run": "results/v0.1-layer/20261229-151933-sahabat9b-q8-layer-full",
+   "item_id": "terkini-0001"
+  },
+  {
+   "nr": 27,
+   "run": "results/v0.1-baseline/20261228-154334-gemma2-9b-q8-context",
+   "item_id": "periode-1014"
+  },
+  {
+   "nr": 28,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "terkini-0011"
+  },
+  {
+   "nr": 29,
+   "run": "results/v0.1-layer/20261229-151933-sahabat9b-q8-layer-full",
+   "item_id": "sumber-0019"
+  },
+  {
+   "nr": 30,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "format-0002"
+  },
+  {
+   "nr": 31,
+   "run": "results/v0.1-baseline/20261228-152512-sahabat9b-q8-closed",
+   "item_id": "terkini-0009"
+  },
+  {
+   "nr": 32,
+   "run": "results/v0.1-layer/20261229-174435-gemma2-9b-q8-layer-full",
+   "item_id": "format-1024"
+  },
+  {
+   "nr": 33,
+   "run": "results/v0.1-layer/20261229-151933-sahabat9b-q8-layer-full",
+   "item_id": "waktu-1018"
+  },
+  {
+   "nr": 34,
+   "run": "results/v0.1-layer/20261229-151933-sahabat9b-q8-layer-full",
+   "item_id": "terkini-0014"
+  },
+  {
+   "nr": 35,
+   "run": "results/v0.1-baseline/20261228-152512-sahabat9b-q8-closed",
+   "item_id": "waktu-1006"
+  },
+  {
+   "nr": 36,
+   "run": "results/v0.1-layer/20261229-174435-gemma2-9b-q8-layer-full",
+   "item_id": "periode-0001"
+  },
+  {
+   "nr": 37,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "format-1010"
+  },
+  {
+   "nr": 38,
+   "run": "results/v0.1-layer/20261229-183656-sealion3-9b-q8-layer-full",
+   "item_id": "format-1027"
+  },
+  {
+   "nr": 39,
+   "run": "results/v0.1-baseline/20261228-154334-gemma2-9b-q8-context",
+   "item_id": "periode-0002"
+  },
+  {
+   "nr": 40,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "waktu-1034"
+  },
+  {
+   "nr": 41,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "sumber-0008"
+  },
+  {
+   "nr": 42,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "format-1007"
+  },
+  {
+   "nr": 43,
+   "run": "results/v0.1-baseline/20261228-152512-sahabat9b-q8-closed",
+   "item_id": "sumber-0014"
+  },
+  {
+   "nr": 44,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "terkini-0020"
+  },
+  {
+   "nr": 45,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "terkini-0010"
+  },
+  {
+   "nr": 46,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "waktu-1029"
+  },
+  {
+   "nr": 47,
+   "run": "results/v0.1-baseline/20261228-154804-sealion3-9b-q8-closed",
+   "item_id": "waktu-0001"
+  },
+  {
+   "nr": 48,
+   "run": "results/v0.1-layer/20261229-183656-sealion3-9b-q8-layer-full",
+   "item_id": "format-1004"
+  },
+  {
+   "nr": 49,
+   "run": "results/v0.1-layer/20261229-174435-gemma2-9b-q8-layer-full",
+   "item_id": "terkini-0004"
+  },
+  {
+   "nr": 50,
+   "run": "results/v0.1-baseline/20261228-153530-gemma2-9b-q8-closed",
+   "item_id": "waktu-1031"
+  }
+ ]
+}

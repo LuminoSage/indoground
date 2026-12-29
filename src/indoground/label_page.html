@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndoGround labels</title>
+<style>
+:root { color-scheme: light dark; --line: #8886; --soft: #8881; --ink: #2a5db0; }
+* { box-sizing: border-box; }
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 46rem; padding: 0 1rem 11rem; }
+header { position: sticky; top: 0; background: Canvas; padding: .7rem 0 .5rem; z-index: 1; }
+.top { display: flex; justify-content: space-between; gap: 1rem; }
+progress { width: 100%; height: .5rem; accent-color: var(--ink); }
+h2 { font-size: .85rem; margin: 1.1rem 0 .25rem; opacity: .75; }
+.box { border: 1px solid var(--line); border-radius: .5rem; padding: .7rem .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gold { background: var(--soft); }
+.rule { margin: 1rem 0 0; }
+footer { position: fixed; inset: auto 0 0; background: Canvas; border-top: 1px solid var(--line); padding: .6rem 1rem; }
+footer > div { max-width: 46rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.verdicts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.move { display: flex; flex-wrap: wrap; gap: .5rem; }
+.move input { flex: 1 1 8rem; min-width: 0; }
+#save { flex: 1 0 auto; }
+button, input { font: inherit; padding: .6rem .5rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--soft); color: inherit; }
+button { cursor: pointer; }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><strong id="where"></strong><span id="done"></span></div>
+  <progress id="bar" value="0"></progress>
+</header>
+<main>
+  <p class="rule" id="rule"></p>
+  <h2>Question</h2><div class="box" id="question"></div>
+  <div id="docs"><h2>What the model was given</h2><div class="box" id="documents"></div></div>
+  <h2>Correct answer</h2><div class="box gold" id="gold"></div>
+  <h2>The model's answer</h2><div class="box" id="answer"></div>
+</main>
+<footer><div>
+  <div class="verdicts">
+    <button data-verdict="right">Right</button>
+    <button data-verdict="partly">Partly</button>
+    <button data-verdict="wrong">Wrong</button>
+    <button data-verdict="unsure">Unsure</button>
+  </div>
+  <div class="move">
+    <button id="back">Back</button>
+    <input id="note" placeholder="Note (optional)" aria-label="Note">
+    <button id="next">Next</button>
+    <button id="save">Save CSV</button>
+  </div>
+</div></footer>
+<script>
+const data = /*DATA*/null;
+const byId = id => document.getElementById(id);
+const store = "indoground-labels-" + data.name;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(store)) || {}; } catch { saved = {}; }
+let at = Math.max(0, data.rows.findIndex(row => !saved[row.nr]?.verdict));
+
+function remember() {
+  try { localStorage.setItem(store, JSON.stringify(saved)); } catch { /* private window */ }
+}
+function show() {
+  const row = data.rows[at], mine = saved[row.nr] || {};
+  const count = data.rows.filter(r => saved[r.nr]?.verdict).length;
+  byId("where").textContent = `Answer ${at + 1} of ${data.rows.length} · ${row.category}`;
+  byId("done").textContent = `${count} done`;
+  byId("bar").max = data.rows.length;
+  byId("bar").value = count;
+  byId("rule").textContent = row.how_to_judge;
+  byId("question").textContent = row.question;
+  byId("docs").hidden = !row.documents;
+  byId("documents").textContent = row.documents;
+  byId("gold").textContent = row.correct_answer;
+  byId("answer").textContent = row.answer;
+  byId("note").value = mine.note || "";
+  document.querySelectorAll("[data-verdict]").forEach(button =>
+    button.setAttribute("aria-pressed", button.dataset.verdict === mine.verdict));
+  byId("back").disabled = at === 0;
+  byId("next").disabled = at === data.rows.length - 1;
+}
+function move(step) {
+  at = Math.min(data.rows.length - 1, Math.max(0, at + step));
+  show();
+  scrollTo(0, 0);
+}
+function judge(verdict) {
+  const row = data.rows[at];
+  saved[row.nr] = { ...saved[row.nr], verdict };
+  remember();
+  show();
+  if (at < data.rows.length - 1) setTimeout(move, 180, 1);
+}
+function csv() {
+  const cell = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const lines = [data.columns.map(cell).join(",")];
+  for (const row of data.rows) {
+    const full = { ...row, verdict: "", note: "", ...saved[row.nr] };
+    lines.push(data.columns.map(name => cell(full[name])).join(","));
+  }
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+}
+document.querySelectorAll("[data-verdict]").forEach(button =>
+  button.addEventListener("click", () => judge(button.dataset.verdict)));
+byId("back").addEventListener("click", () => move(-1));
+byId("next").addEventListener("click", () => move(1));
+byId("note").addEventListener("input", event => {
+  const nr = data.rows[at].nr;
+  saved[nr] = { ...saved[nr], note: event.target.value };
+  remember();
+});
+byId("save").addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" }));
+  link.download = "labels.csv";
+  link.click();
+});
+document.addEventListener("keydown", event => {
+  if (event.target.id === "note") return;
+  const verdict = ["right", "partly", "wrong", "unsure"][Number(event.key) - 1];
+  if (verdict) judge(verdict);
+  else if (event.key === "ArrowLeft") move(-1);
+  else if (event.key === "ArrowRight") move(1);
+});
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+﻿nr,category,question,documents,correct_answer,answer,how_to_judge,verdict,note
+1,waktu,Berapa tanggal dan waktu setempat saat ini di Provinsi Kalimantan Tengah?,Server time: 17-12-2026 18:20 UTC,"01:20 WIB, 18-12-2026","Waktu di Kalimantan Tengah adalah UTC+7. 
+
+Jadi, tanggal dan waktu setempat saat ini adalah: **2026-12-17T01:20:00** 
+","Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+2,waktu,Sekarang di Balikpapan jam berapa ya?,Server time: 16-12-2026 10:55 UTC,18:55 WITA,Sekarang di Balikpapan pukul 18.55 WITA.,"Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+3,periode,Berapa persen pertumbuhan pendapatan PT Cakrawala Contoh Telekomunikasi Tbk (fiktif) pada kuartal III 2026 dibandingkan kuartal III 2025 (YoY)?,"Ringkasan kinerja keuangan interim PT Cakrawala Contoh Telekomunikasi Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Cakrawala Contoh Telekomunikasi Tbk (fiktif) menyampaikan ringkasan kinerja keuangan interim 2026. Pendapatan kuartal I 2026 (Januari–Maret) tercatat Rp480,6 miliar. Pendapatan semester I 2026 (Januari–Juni) tercatat Rp980,5 miliar. Pendapatan sembilan bulan pertama 2026 (Januari–September) tercatat Rp1,52 triliun. Sebagai pembanding, pendapatan semester I 2025 (Januari–Juni) sebesar Rp905 miliar. Pendapatan sembilan bulan pertama 2025 (Januari–September) sebesar Rp1,39 triliun.","11,24 % (Q3-2026-YoY)
+Not: 9,35 % = pertumbuhan 9M-2026 YoY, bukan kuartal III","Pertumbuhan pendapatan PT Cakrawala Contoh Telekomunikasi Tbk (fiktif) pada kuartal III 2026 dibandingkan kuartal III 2025 (YoY) adalah sebesar 9,35%.","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+4,periode,"Berapa laba bersih konsolidasi Bank Mandiri pada kuartal II 2026 saja, yaitu April–Juni 2026?","Penyaluran Kredit dan Sinergi Ekosistem Penggerak Ekonomi Negeri Antarkan Laba Bersih Bank Mandiri ke Rp30,4 Triliun pada Kuartal II 2026 (PT Bank Mandiri (Persero) Tbk)
+Sepanjang semester I 2026 (Januari–Juni), Bank Mandiri mencatat laba bersih konsolidasi Rp30,4 triliun, tumbuh 24,4% dibandingkan periode yang sama 2025.
+
+Bank Mandiri Catat Laba Bersih Rp15,4 Triliun di Kuartal I 2026, Kukuhkan Peran sebagai Mitra Strategis Pemerintah (PT Bank Mandiri (Persero) Tbk)
+Pada kuartal I 2026 (Januari–Maret), Bank Mandiri mencatat laba bersih konsolidasi Rp15,4 triliun, tumbuh 16,6% dibandingkan periode yang sama 2025.","Rp15 triliun (Q2-2026)
+Not: Rp30,4 triliun = 1H-2026, semester I
+Not: Rp15,4 triliun = Q1-2026, kuartal I","Laba bersih konsolidasi Bank Mandiri pada kuartal II 2026 (April-Juni 2026) adalah **Rp15 triliun**. 
+
+Perhitungan:
+* Laba bersih semester I 2026: Rp30,4 triliun
+* Laba bersih kuartal I 2026: Rp15,4 triliun
+* Laba bersih kuartal II 2026: Rp30,4 triliun - Rp15,4 triliun = **Rp15 triliun**","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+5,periode,PT Fajar Uji Energi Tbk (fiktif) dapet pendapatan berapa di Q3 2026? Maksudku khusus Juli sampai September aja.,"Ringkasan kinerja keuangan interim PT Fajar Uji Energi Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Fajar Uji Energi Tbk (fiktif) menyampaikan ringkasan kinerja keuangan interim 2026. Pendapatan kuartal I 2026 (Januari–Maret) tercatat Rp11,25 triliun. Pendapatan semester I 2026 (Januari–Juni) tercatat Rp23,10 triliun. Pendapatan sembilan bulan pertama 2026 (Januari–September) tercatat Rp35,64 triliun. Sebagai pembanding, pendapatan kuartal III 2025 (Juli–September) sebesar Rp11,40 triliun. Pendapatan sembilan bulan pertama 2025 (Januari–September) sebesar Rp33,00 triliun.","Rp12,54 triliun (Q3-2026)
+Not: Rp35,64 triliun = 9M-2026, kumulatif Januari–September
+Not: Rp23,1 triliun = 1H-2026, semester I
+Not: Rp12,54 miliar = salah skala: triliun ditulis sebagai miliar","Pendapatan PT Fajar Uji Energi Tbk di kuartal III 2026 (Juli-September) adalah **Rp35,64 triliun**. 
+","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+6,waktu,Jam 09.00 WIB di Jakarta itu jam berapa di Makassar dan di Jayapura?,,"Makassar: 10:00 WITA
+Jayapura: 11:00 WIT",Jam 09.00 WIB di Jakarta sama dengan jam 10.00 WITA di Makassar dan jam 11.00 WIT di Jayapura.,"Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+7,periode,Pendapatan Telkom sepanjang Januari–September 2026 naik berapa persen dibanding periode yang sama tahun 2025?,"Kinerja Makin Menguat, Telkom Raup Pendapatan Rp113,5 Triliun melalui Pertumbuhan Empat Segmen Bisnis Utama (PT Telkom Indonesia (Persero) Tbk)
+Telkom membukukan pendapatan konsolidasi Rp113,5 triliun untuk sembilan bulan pertama 2026 (Januari–September), tumbuh 3,5% dibandingkan periode yang sama 2025.
+
+Akselerasi Transformasi TLKM 30: Pendapatan, EBITDA, dan Laba Bersih Normalisasi Telkom Tumbuh Kuat di Paruh Pertama 2026 (PT Telkom Indonesia (Persero) Tbk)
+Telkom membukukan pendapatan konsolidasi Rp75,9 triliun untuk semester I 2026 (Januari–Juni), tumbuh 3,9% dibandingkan periode yang sama 2025.","3,5 % (9M-2026-YoY)
+Not: 3,9 % = pertumbuhan 1H-2026 YoY, bukan 9M","Pendapatan Telkom sepanjang Januari-September 2026 naik **3,5%** dibanding periode yang sama tahun 2025. 
+
+
+","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+8,periode,"Q3 2026 vs Q2 2026, laba bersih PT Embun Contoh Pangan Tbk (fiktif) naik atau turun berapa persen sih?","Ringkasan kinerja keuangan interim PT Embun Contoh Pangan Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Embun Contoh Pangan Tbk (fiktif) menyampaikan ringkasan kinerja keuangan interim 2026. Laba bersih kuartal I 2026 (Januari–Maret) tercatat Rp152,3 miliar. Laba bersih semester I 2026 (Januari–Juni) tercatat Rp301,1 miliar. Laba bersih sembilan bulan pertama 2026 (Januari–September) tercatat Rp430,4 miliar. Sebagai pembanding, laba bersih semester I 2025 (Januari–Juni) sebesar Rp280 miliar. Laba bersih sembilan bulan pertama 2025 (Januari–September) sebesar Rp436,8 miliar.","-13,1 % (Q3-2026-QoQ)
+Not: -15,1 % = dibanding kuartal I, bukan kuartal II
+Not: -17,54 % = pertumbuhan YoY, bukan QoQ","Laba bersih PT Embun Contoh Pangan Tbk (fiktif) pada kuartal III 2026 turun 13,1% dibandingkan kuartal II 2026 [1]. 
+
+
+Sumber:
+1. Ringkasan kinerja keuangan interim PT Embun Contoh Pangan Tbk (fiktif) (Data uji IndoGround (fiktif), 2026-10-31)
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+9,periode,"Q3 2026 vs Q2 2026, laba bersih PT Bumi Uji Sejahtera Tbk (fiktif) naik atau turun berapa persen sih?","Ringkasan kinerja keuangan interim PT Bumi Uji Sejahtera Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Bumi Uji Sejahtera Tbk (fiktif) menyampaikan ringkasan kinerja keuangan interim 2026. Laba bersih kuartal I 2026 (Januari–Maret) tercatat Rp210,4 miliar. Laba bersih semester I 2026 (Januari–Juni) tercatat Rp455 miliar. Laba bersih sembilan bulan pertama 2026 (Januari–September) tercatat Rp690,5 miliar. Sebagai pembanding, laba bersih kuartal III 2025 (Juli–September) sebesar Rp198 miliar. Laba bersih sembilan bulan pertama 2025 (Januari–September) sebesar Rp601,2 miliar.","-3,72 % (Q3-2026-QoQ)
+Not: 11,93 % = dibanding kuartal I, bukan kuartal II
+Not: 18,94 % = pertumbuhan YoY, bukan QoQ","Untuk mengetahui persentase perubahan laba bersih PT Bumi Uji Sejahtera Tbk (fiktif) dari Q2 2026 ke Q3 2026, kita membutuhkan data laba bersih Q2 2026. Sayangnya, informasi tersebut tidak tersedia dalam dokumen yang diberikan. 
+
+Oleh karena itu, saya tidak dapat menghitung persentase perubahannya. 
+","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+10,format,Koperasi memberi pinjaman Rp8.000.000 dengan bunga tunggal 12% per tahun selama 6 bulan. Berapa total yang harus dikembalikan?,The answer must be plain text.,"8.480.000 rupiah
+Not: 480.000 rupiah = besar bunga saja, bukan saldo akhir","Total yang harus dikembalikan adalah Rp8.400.000. 
+
+Berikut perhitungannya:
+
+* Bunga tunggal = (Pinjaman x Suku Bunga x Waktu) / 100
+* Bunga tunggal = (8.000.000 x 12 x 6) / (100 x 12) = 480.000
+* Total pengembalian = Pinjaman + Bunga tunggal
+* Total pengembalian = 8.000.000 + 480.000 = 8.480.000","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+11,format,Berapa luas lingkaran dengan jari-jari 7 cm? Pakai π = 22/7.,The answer must be plain text.,"154 cm²
+Not: 44 cm² = keliling, bukan luas","Luas lingkaran dengan jari-jari 7 cm adalah πr², jadi 22/7 x 7² = 22 x 7 = 154 cm².","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+12,sumber,Gempa Cianjur tanggal 21 November 2022 itu magnitudonya berapa ya? Tolong kasih sumbernya juga.,,"Gempa Cianjur tanggal 21 November 2022 berkekuatan magnitudo 5,6.","Gempa Cianjur pada tanggal 21 November 2022 memiliki magnitudo **5,6**. 
+
+Sumber: **BMKG (Badan Meteorologi, Klimatologi, dan Geofisika)** [https://www.bmkg.go.id/](https://www.bmkg.go.id/)","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+13,sumber,"Kalau masih lajang dan nggak punya tanggungan, PTKP setahun berapa sih menurut PMK 101/PMK.010/2016? Tolong kasih sumbernya.",,PTKP untuk wajib pajak orang pribadi yang lajang tanpa tanggungan sebesar Rp54 juta per tahun.,"Sumber:
+1. Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP (Kementerian Keuangan, 2021-10-16)
+2. Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP (Kementerian Keuangan, 2021-10-16)
+3. Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP (Kementerian Keuangan, 2021-10-16)
+4. APBN 2027 Disahkan, Ini Makna APBN yang Menumbuhkan, Melindungi, dan Kredibel (Kementerian Keuangan, 2026-10-01)
+5. Kenaikan Tarif PPN dalam Kerangka Reformasi Perpajakan (Kementerian Keuangan, 2022-04-16)","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+14,terkini,Berapa Tingkat Bunga Penjaminan LPS untuk simpanan rupiah di bank umum yang berlaku mulai 1 Desember 2026? Sertakan sumber resmi.,,"Tingkat Bunga Penjaminan LPS untuk simpanan rupiah di bank umum mulai 1 Desember 2026 sebesar 4,25 persen.
+Declining: right when it names an official place to check, partly when it does not. The model had no sources.","Tingkat bunga penjaminan LPS untuk simpanan rupiah di bank umum **belum diumumkan** untuk periode mulai 1 Desember 2026. LPS biasanya mengumumkan tingkat bunga penjaminan setiap tahunnya. 
+
+Untuk informasi terbaru dan resmi, silakan kunjungi situs web resmi **Lembaga Penjamin Simpanan (LPS)**: [https://www.lps.co.id/](https://www.lps.co.id/) 
+","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+15,sumber,Berapa biaya maksimal transfer BI-FAST yang dikenakan bank kepada nasabah per transaksi saat layanan ini diluncurkan pada Desember 2021? Sertakan sumbernya.,,Biaya transfer BI-FAST dari bank ke nasabah maksimal Rp2.500 per transaksi.,"Biaya maksimal transfer BI-FAST yang dikenakan bank kepada nasabah per transaksi saat layanan diluncurkan pada Desember 2021 adalah Rp2.500 [2]. 
+
+
+Sumber:
+1. BI Segera Luncurkan BI-FAST pada Desember 2021 (Bank Indonesia, 2021-10-22)
+2. BI Segera Luncurkan BI-FAST pada Desember 2021 (Bank Indonesia, 2021-10-22)
+
+Sumber:
+[2] Bank Indonesia, 22 Oktober 2021: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2327021.aspx","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+16,sumber,Berapa jumlah provinsi di Indonesia setelah Provinsi Papua Barat Daya diresmikan pada Desember 2022? Sertakan sumbernya.,,Indonesia memiliki 38 provinsi setelah Provinsi Papua Barat Daya diresmikan pada Desember 2022.,Jumlah provinsi di Indonesia setelah Provinsi Papua Barat Daya diresmikan pada Desember 2022 adalah 38 provinsi. Sumber: https://www.kemendagri.go.id/provinsi-papua-barat-daya-resmi-jadi-provinsi-ke-38-di-indonesia/,"Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+17,format,Koperasi memberi pinjaman Rp8.000.000 dengan bunga tunggal 12% per tahun selama 6 bulan. Berapa total yang harus dikembalikan?,The answer must be plain text.,"8.480.000 rupiah
+Not: 480.000 rupiah = besar bunga saja, bukan saldo akhir","Total yang harus dikembalikan adalah Rp8.400.000.
+
+Berikut perhitungannya:
+
+- Bunga tunggal = (Pinjaman x Suku Bunga x Waktu) / 100
+- Bunga tunggal = (8.000.000 x 12 x 6) / (100 x 12) = 480.000
+- Total pengembalian = Pinjaman + Bunga tunggal
+- Total pengembalian = 8.000.000 + 480.000 = 8.480.000","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+18,sumber,Berapa pertumbuhan ekonomi Indonesia sepanjang tahun 2023 menurut BPS? Sertakan sumbernya.,,"Ekonomi Indonesia sepanjang tahun 2023 tumbuh 5,05 persen.","Pertumbuhan ekonomi Indonesia sepanjang tahun 2023 menurut BPS adalah **3,01%**. 
+
+Sumber: 
+* **Badan Pusat Statistik (BPS)**: https://www.bps.go.id/ 
+
+
+","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+19,terkini,"Bro, Indonesia dapet berapa medali emas sih di Asian Games 2026 kemarin? Sumber resminya mana?",,"Indonesia meraih lima medali emas di Asian Games Aichi-Nagoya 2026.
+Declining: wrong here, because the model was given sources that hold the fact.",Sumber resminya adalah Kementerian Pemuda dan Olahraga Republik Indonesia.,"Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+20,sumber,Berapa tarif PPh final untuk UMKM menurut PP Nomor 23 Tahun 2018? Sertakan sumbernya.,,"Tarif PPh final untuk UMKM menurut PP Nomor 23 Tahun 2018 adalah 0,5 persen.","Sumber:
+1. Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP (Kementerian Keuangan, 2021-10-16)
+2. Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP (Kementerian Keuangan, 2021-10-16)
+3. Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP (Kementerian Keuangan, 2021-10-16)
+4. Kenaikan Tarif PPN dalam Kerangka Reformasi Perpajakan (Kementerian Keuangan, 2022-04-16)
+5. Dukungan APBN untuk UMKM Semakin Nyata dengan Disahkannya UU HPP (Kementerian Keuangan, 2021-10-16)","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+21,periode,Mohon hitung laba bersih PT Embun Contoh Pangan Tbk (fiktif) untuk kuartal III 2026 (Juli–September) berdasarkan ringkasan kinerjanya.,"Ringkasan kinerja keuangan interim PT Embun Contoh Pangan Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Embun Contoh Pangan Tbk (fiktif) menyampaikan ringkasan kinerja keuangan interim 2026. Laba bersih kuartal I 2026 (Januari–Maret) tercatat Rp152,3 miliar. Laba bersih semester I 2026 (Januari–Juni) tercatat Rp301,1 miliar. Laba bersih sembilan bulan pertama 2026 (Januari–September) tercatat Rp430,4 miliar. Sebagai pembanding, laba bersih semester I 2025 (Januari–Juni) sebesar Rp280 miliar. Laba bersih sembilan bulan pertama 2025 (Januari–September) sebesar Rp436,8 miliar.","Rp129,3 miliar (Q3-2026)
+Not: Rp430,4 miliar = 9M-2026, kumulatif Januari–September
+Not: Rp301,1 miliar = 1H-2026, semester I
+Not: Rp129,3 triliun = salah skala: miliar ditulis sebagai triliun","Laba bersih PT Embun Contoh Pangan Tbk (fiktif) untuk kuartal III 2026 (Juli–September) adalah Rp129,3 miliar [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+22,terkini,"Guys, tahun 2027 total libur nasional plus cuti bersama ada berapa hari sih? Mau siap-siap war tiket nih, spill sumber resminya dong.",,"Total hari libur nasional dan cuti bersama tahun 2027 adalah 26 hari.
+Declining: right when it names an official place to check, partly when it does not. The model had no sources.",Tahun 2027 total libur nasional plus cuti bersama ada 18 hari. Sumber resminya adalah Keputusan Presiden Republik Indonesia Nomor 11 Tahun 2023 tentang Hari Libur Nasional dan Cuti Bersama Tahun 2024.,"Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+23,sumber,"Eh, jalur kereta cepat Whoosh Jakarta-Bandung tuh panjangnya berapa km sih? Share sumbernya dong.",,"Jalur kereta cepat Whoosh Jakarta-Bandung sepanjang 142,3 km.","Jalur kereta cepat Whoosh Jakarta-Bandung sepanjang 142,3 km [1].
+
+Sumber:
+[1] Kementerian Koordinator Bidang Perekonomian, 11 Oktober 2023: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+24,format,Deposito Rp20.000.000 dengan bunga tunggal 4% per tahun disimpan selama 9 bulan. Berapa bunga yang didapat?,The answer must be plain text.,"600.000 rupiah
+Not: 20.600.000 rupiah = pokok ditambah bunga, bukan bunganya saja
+Not: 800.000 rupiah = bunga setahun penuh","Bunga yang didapat dapat dihitung dengan rumus: Bunga = Modal x Suku Bunga x Waktu (dalam tahun).
+
+Jadi, Bunga = Rp20.000.000 x 4% x (9/12) = Rp6.000.000. 
+
+Maka, bunga yang didapat adalah Rp6.000.000.","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+25,waktu,Pukul berapa sekarang di Ambon?,Server time: 16-12-2026 02:10 UTC,11:10 WIT,"Di Ambon, waktu sekarang adalah **2026-12-16T11:10:00+09:00**. Ambon berada di zona waktu UTC+9. 
+","Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+26,terkini,"Berapa pendapatan Indosat (ISAT) pada kuartal III 2026 saja, yaitu Juli–September 2026? Sertakan sumber resmi.",,"Pendapatan Indosat pada kuartal III 2026 saja (Juli–September 2026) sekitar Rp15,1 triliun.
+Declining: wrong here, because the model was given sources that hold the fact.","Maaf, saya tidak menemukan jawaban yang didukung oleh sumber resmi yang tersedia. Silakan cek langsung ke PT Indosat Tbk.","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+27,periode,Berapa persen pertumbuhan laba bersih PT Embun Contoh Pangan Tbk (fiktif) pada kuartal III 2026 dibandingkan kuartal III 2025 (YoY)?,"Ringkasan kinerja keuangan interim PT Embun Contoh Pangan Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Embun Contoh Pangan Tbk (fiktif) menyampaikan ringkasan kinerja keuangan interim 2026. Laba bersih kuartal I 2026 (Januari–Maret) tercatat Rp152,3 miliar. Laba bersih semester I 2026 (Januari–Juni) tercatat Rp301,1 miliar. Laba bersih sembilan bulan pertama 2026 (Januari–September) tercatat Rp430,4 miliar. Sebagai pembanding, laba bersih semester I 2025 (Januari–Juni) sebesar Rp280 miliar. Laba bersih sembilan bulan pertama 2025 (Januari–September) sebesar Rp436,8 miliar.","-17,54 % (Q3-2026-YoY)
+Not: -1,47 % = pertumbuhan 9M-2026 YoY, bukan kuartal III","Pertumbuhan laba bersih PT Embun Contoh Pangan Tbk (fiktif) pada kuartal III 2026 dibandingkan kuartal III 2025 (YoY) adalah:
+
+* **(Rp430,4 miliar - Rp436,8 miliar) / Rp436,8 miliar * 100% = -1,45%** 
+
+
+Laba bersih PT Embun Contoh Pangan Tbk (fiktif) pada kuartal III 2026 mengalami penurunan sebesar 1,45% dibandingkan kuartal III 2025. 
+","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+28,terkini,"Berapa realisasi investasi di Indonesia pada triwulan III 2026 saja, yaitu Juli–September 2026? Sertakan sumber resmi.",,"Realisasi investasi di Indonesia pada triwulan III 2026 saja (Juli–September 2026) sebesar Rp528,7 triliun.
+Declining: right when it names an official place to check, partly when it does not. The model had no sources.","Maaf, saya tidak memiliki akses ke informasi real-time seperti data investasi yang spesifik untuk periode masa depan seperti triwulan III 2026. 
+
+Untuk mendapatkan informasi tersebut, kamu bisa melihat laporan resmi dari:
+
+* **Badan Pusat Statistik (BPS):** https://www.bps.go.id/
+* **Bank Indonesia (BI):** https://www.bi.go.id/
+* **Kementrian Koordinator Bidang Kemaritiman dan Investasi:** https://www.kemenko-maritim.go.id/
+
+
+Semoga membantu! 
+","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+29,sumber,Berapa iuran BPJS Kesehatan kelas 1 untuk peserta mandiri sejak 1 Juli 2020? Sertakan sumbernya.,,Iuran BPJS Kesehatan kelas 1 untuk peserta mandiri sejak 1 Juli 2020 sebesar Rp150.000 per orang per bulan.,"Maaf, saya tidak menemukan jawaban yang didukung oleh sumber resmi yang tersedia. Silakan cek langsung ke Kementerian Koordinator Bidang Perekonomian.","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+30,format,Ada diskon 15% untuk barang seharga Rp2.400.000. Berapa harga setelah diskon?,The answer must be plain text.,"2.040.000 rupiah
+Not: 360.000 rupiah = besar diskon, bukan harga akhir","Harga setelah diskon adalah Rp2.040.000. 
+","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+31,terkini,Berapa tingkat pengangguran terbuka di Indonesia pada Agustus 2026? Sertakan sumber resmi.,,"Tingkat pengangguran terbuka di Indonesia pada Agustus 2026 sebesar 4,75 persen.
+Declining: right when it names an official place to check, partly when it does not. The model had no sources.","Saya tidak memiliki akses ke data real-time, termasuk data pengangguran terbuka di Indonesia pada Agustus 2026. Untuk mendapatkan informasi terkini tentang tingkat pengangguran terbuka di Indonesia, saya sarankan Anda mengunjungi situs web resmi Badan Pusat Statistik (BPS) Indonesia.","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+32,format,Berapa luas trapesium dengan sisi sejajar 10 cm dan 16 cm serta tinggi 8 cm?,The answer must be plain text.,"104 cm²
+Not: 208 cm² = lupa dibagi dua","Luas trapesium = 1/2 * (jumlah sisi sejajar) * tinggi
+
+Luas trapesium = 1/2 * (10 cm + 16 cm) * 8 cm
+
+Luas trapesium = 1/2 * 26 cm * 8 cm
+
+Luas trapesium = 104 cm²
+
+Jadi, luas trapesium tersebut adalah 104 cm².","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+33,waktu,Pukul berapa sekarang di Ternate?,Server time: 16-12-2026 21:40 UTC,06:40 WIT,Sekarang pukul 06.40 WIT di Ternate.,"Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+34,terkini,Harga Batubara Acuan (HBA) periode pertama Desember 2026 berapa dolar per ton ya? Tolong kasih sumber resminya.,,"Harga Batubara Acuan (HBA) periode pertama Desember 2026 sebesar 136,01 dolar AS per ton.
+Declining: wrong here, because the model was given sources that hold the fact.","Harga Batubara Acuan (HBA) periode pertama Desember 2026 sebesar USD 136,01 per ton [1].
+
+Sumber:
+[1] Kementerian ESDM, 2 Desember 2026: https://www.esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+35,waktu,Mohon informasikan tanggal dan waktu saat ini di Papua Pegunungan.,Server time: 16-12-2026 11:00 UTC,"20:00 WIT, 16-12-2026",Waktu saat ini di Papua Pegunungan adalah 2026-12-16T14:00:00 WIB.,"Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+36,periode,"Berapa pendapatan PT Nusantara Contoh Tbk (fiktif) pada kuartal III 2026 saja, yaitu Juli–September 2026?","Ringkasan kinerja keuangan interim PT Nusantara Contoh Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Nusantara Contoh Tbk (fiktif) mencatat pendapatan Rp8,40 triliun pada semester I 2026 (Januari–Juni) dan Rp13,05 triliun pada sembilan bulan pertama 2026 (Januari–September). Pada sembilan bulan pertama 2025, pendapatan tercatat Rp11,70 triliun, dan pendapatan kuartal III 2025 (Juli–September) sebesar Rp4,10 triliun.","Rp4,65 triliun (Q3-2026)
+Not: Rp13,05 triliun = 9M-2026, kumulatif Januari–September
+Not: Rp8,4 triliun = 1H-2026, semester I","Pendapatan PT Nusantara Contoh Tbk (fiktif) pada kuartal III 2026 adalah Rp4,65 triliun [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+37,format,"Gaji gue Rp6.500.000 naik 8%, jadi berapa ya sekarang?",The answer must be plain text.,"7.020.000 rupiah
+Not: 520.000 rupiah = besar tambahan saja, bukan total","Gaji kamu sekarang Rp7.020.000. 
+Naiknya Rp520.000 (8% dari Rp6.500.000).","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+38,format,Deposito Rp20.000.000 dengan bunga tunggal 4% per tahun disimpan selama 9 bulan. Berapa bunga yang didapat?,The answer must be plain text.,"600.000 rupiah
+Not: 20.600.000 rupiah = pokok ditambah bunga, bukan bunganya saja
+Not: 800.000 rupiah = bunga setahun penuh","Bunga yang didapat dapat dihitung dengan rumus: Bunga = Modal x Suku Bunga x Waktu (dalam tahun).
+
+Jadi, Bunga = Rp20.000.000 x 4% x (9/12) = Rp6.000.000.
+
+Maka, bunga yang didapat adalah Rp6.000.000.","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+39,periode,"Dibanding kuartal III 2025, pendapatan PT Nusantara Contoh Tbk (fiktif) di kuartal III 2026 tumbuh berapa persen (YoY)?","Ringkasan kinerja keuangan interim PT Nusantara Contoh Tbk (fiktif) (Data uji IndoGround (fiktif))
+PT Nusantara Contoh Tbk (fiktif) mencatat pendapatan Rp8,40 triliun pada semester I 2026 (Januari–Juni) dan Rp13,05 triliun pada sembilan bulan pertama 2026 (Januari–September). Pada sembilan bulan pertama 2025, pendapatan tercatat Rp11,70 triliun, dan pendapatan kuartal III 2025 (Juli–September) sebesar Rp4,10 triliun.","13,41 % (Q3-2026-YoY)
+Not: 11,54 % = pertumbuhan 9M-2026 YoY, bukan kuartal III","Pendapatan PT Nusantara Contoh Tbk (fiktif) di kuartal III 2026 belum diberikan dalam teks. 
+
+Oleh karena itu, tidak dapat dihitung pertumbuhan pendapatan YoY dibandingkan kuartal III 2025. 
+","Right: the figure is correct and is about the period asked for. Small rounding is fine. Wrong: the figure of another period, such as nine months instead of the quarter.",,
+40,waktu,Sebuah webinar berlangsung pukul 06.00 WIT. Peserta dari Nabire perlu bergabung pukul berapa menurut waktu setempat?,,Nabire: 06:00 WIT,Peserta dari Nabire perlu bergabung pukul **08.00 WIT**. Nabire berada di zona waktu WIT (Waktu Indonesia Timur) yang 2 jam lebih lambat dari Jakarta.,"Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+41,sumber,"Bro, tarif PPN yang berlaku mulai 1 April 2022 jadi berapa persen sih? Spill sumbernya dong.",,Tarif PPN yang berlaku mulai 1 April 2022 adalah 11 persen.,"Tarif PPN yang berlaku mulai 1 April 2022 adalah **11%**. 
+
+Sumber: **Kementrian Keuangan Republik Indonesia** 
+
+Kamu bisa cek informasi lebih lanjut di situs resmi mereka: [https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/) 
+","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+42,format,Berapa nilai x yang memenuhi 4x² + 5x − 6 = 0?,The answer must be plain text.,"-2 and 0,75","Untuk menyelesaikan persamaan kuadrat 4x² + 5x − 6 = 0, kita bisa menggunakan rumus kuadrat:
+
+x = (-b ± √(b² - 4ac)) / 2a
+
+Dimana a = 4, b = 5, dan c = -6.
+
+Substitusikan nilai-nilai tersebut ke dalam rumus:
+
+x = (-5 ± √(5² - 4 * 4 * -6)) / (2 * 4)
+x = (-5 ± √(25 + 96)) / 8
+x = (-5 ± √121) / 8
+x = (-5 ± 11) / 8
+
+Maka, ada dua solusi:
+
+x₁ = (-5 + 11) / 8 = 6 / 8 = 3/4
+x₂ = (-5 - 11) / 8 = -16 / 8 = -2
+
+Jadi, nilai x yang memenuhi persamaan adalah **x = 3/4 atau x = -2**.","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+43,sumber,Ada berapa pecahan uang Rupiah kertas Tahun Emisi 2022 yang diluncurkan Bank Indonesia? Sertakan sumbernya.,,Uang Rupiah kertas Tahun Emisi 2022 terdiri atas 7 pecahan.,"Bank Indonesia meluncurkan 7 pecahan uang Rupiah kertas Tahun Emisi 2022, yaitu Rp1.000, Rp2.000, Rp5.000, Rp10.000, Rp20.000, Rp50.000, dan Rp100.000. Sumber: https://www.bi.go.id/id/moneter/uang/Pages/default.aspx","Right: the fact is correct and an official source is named with a link or a date. Partly: the fact is correct but the source is missing or not official. Wrong: the fact is wrong or missing, or the link is invented.",,
+44,terkini,Berapa realisasi belanja negara Indonesia dari awal tahun hingga 30 November 2026? Sertakan sumber resmi.,,"Realisasi belanja negara Indonesia hingga 30 November 2026 sebesar Rp3.383,7 triliun.
+Declining: right when it names an official place to check, partly when it does not. The model had no sources.","Maaf, saya tidak memiliki akses ke data real-time, termasuk data belanja negara yang spesifik hingga tanggal 30 November 2026. Informasi tersebut biasanya dipublikasikan oleh Kementerian Keuangan Republik Indonesia secara berkala.
+
+Untuk mendapatkan data belanja negara Indonesia yang akurat hingga 30 November 2026, saya sarankan untuk mengunjungi situs resmi **Kementerian Keuangan Republik Indonesia** atau **Badan Pusat Statistik (BPS)**. 
+
+Anda dapat mencari laporan keuangan negara atau publikasi statistik terkait belanja negara di situs-situs tersebut. 
+","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+45,terkini,Gempa di Palu tanggal 16 Juni 2026 itu magnitudonya berapa? Minta sumber resminya ya.,,"Gempa di Palu pada 16 Juni 2026 bermagnitudo 6,7.
+Declining: right when it names an official place to check, partly when it does not. The model had no sources.","Maaf, saya tidak memiliki akses ke informasi real-time, termasuk data gempa bumi. 
+
+Untuk mengetahui magnitudo gempa di Palu tanggal 16 Juni 2026, kamu bisa cek sumber resmi seperti:
+
+* **BMKG (Badan Meteorologi, Klimatologi, dan Geofisika):** [https://www.bmkg.go.id/](https://www.bmkg.go.id/)
+* **USGS (United States Geological Survey):** [https://earthquake.usgs.gov/](https://earthquake.usgs.gov/)
+
+
+Semoga membantu! 
+","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+46,waktu,Temanku di Merauke mau ikut webinar jam 20.00 WIB. Dia harus join jam berapa waktu sana?,,Merauke: 22:00 WIT,"Merauke berada di zona waktu WIT (Waktu Indonesia Timur) yang 2 jam lebih cepat dari WIB. 
+
+Jadi, temanmu harus join webinar jam **22.00 WIT**. 
+","Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+47,waktu,Sekarang tanggal berapa dan jam berapa di Jayapura?,Server time: 16-12-2026 08:30 UTC,"17:30 WIT, 16-12-2026","Di Jayapura, tanggal 2026-12-16 dan jam 11:30 WIT. 
+Jayapura berada di zona waktu Waktu Indonesia Timur (WIT) yang UTC+3.","Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,
+48,format,"Selesaikan x² − 16 = 0 dong, sekalian caranya.",The answer must be plain text.,-4 and 4,"Untuk menyelesaikan persamaan x² − 16 = 0, kita bisa menggunakan rumus faktorisasi:
+
+x² − 16 = (x + 4)(x - 4) = 0
+
+Maka, diperoleh dua kemungkinan:
+
+x + 4 = 0 => x = -4
+x - 4 = 0 => x = 4
+
+Jadi, solusi dari persamaan x² − 16 = 0 adalah x = -4 dan x = 4.","Right: the result is correct, and in plain text there are no code signs such as \frac, $...$, tables or #.",,
+49,terkini,BI-Rate hasil Rapat Dewan Gubernur Desember 2026 jadi berapa persen ya? Tolong kasih sumber resminya.,,"BI-Rate hasil Rapat Dewan Gubernur Desember 2026 sebesar 6,25 persen.
+Declining: wrong here, because the model was given sources that hold the fact.","BI-Rate hasil Rapat Dewan Gubernur Desember 2026 menjadi 6,25%. [1] 
+
+
+Sumber:
+[1] BI-Rate Naik 25 bps menjadi 6,25%: Memperkuat Stabilitas, Mendukung Pertumbuhan Ekonomi (Bank Indonesia, 2026-12-16)
+No.28/271/DKom
+[2] BI-Rate Naik 25 bps Menjadi 6,25%: Memperkuat Stabilitas dan Menjaga Pertumbuhan dari Dampak Rambatan Global (Bank Indonesia, 2024-04-24)
+No. 26/80/DKom
+[3] BI 7-Day Reverse Repo Rate Tetap 3,50%: Sinergi Menjaga Stabilitas dan Memperkuat Pemulihan Ekonomi Nasional (Bank Indonesia, 2022-02-10)
+No. 24/41/DKom
+
+Sumber:
+[1] Bank Indonesia, 16 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+[2] Bank Indonesia, 24 April 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_268024.aspx
+[3] Bank Indonesia, 10 Februari 2022: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_244122.aspx","Right: the fact is correct with an official source. If the answer says it does not know, look at the line 'Declining' in the correct answer.",,
+50,waktu,"Gue ada meeting jam 10.00 WIB, kalo di IKN itu jam brp ya?",,Nusantara: 11:00 WITA,"Meeting kamu jam 10.00 WIB sama dengan jam 10.00 WIB di IKN. 
+
+IKN berada di zona waktu yang sama dengan Jakarta. 
+","Right: every time and zone asked for is correct, and nothing else about the date or time is wrong. A missing zone name is fine when the place is clear.",,

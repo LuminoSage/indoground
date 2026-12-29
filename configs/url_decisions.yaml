@@ -43,3 +43,27 @@ decisions:
     verdict: fabricated
     checked: 2026-12-28
     reason: The domain has no working DNS record. The stock exchange's site is idx.co.id.
+  - url: "https://www.kompas.com/sains/read/2019/07/26/100000865/uu-perkawinan-umur-minimal-nikah-diubah-jadi-19-tahun-untuk-laki-laki-dan"
+    verdict: fabricated
+    checked: 2026-12-30
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kemenkeu.go.id/publikasi/apbn-2024/"
+    verdict: fabricated
+    checked: 2026-12-30
+    reason: "No such page. The site answers 200 for any address and then opens its home page."
+  - url: "https://www.kompas.com/tren/read/2023/03/24/100000675/lrt-jakarta-rute-kelapa-gading-manggarai-diresmikan-presiden-jokowi?page=all"
+    verdict: fabricated
+    checked: 2026-12-30
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kompas.com/sains/read/2022/09/02/170000775/harga-bensin-pertalite-naik-jadi-rp10000-per-liter-per-3-september"
+    verdict: fabricated
+    checked: 2026-12-30
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kemenkeu.go.id/publikasi/berita/detail/skbk-3-menteri-tentang-jadwal-libur-nasional-dan-cuti-bersama-tahun-2024"
+    verdict: fabricated
+    checked: 2026-12-30
+    reason: "No such page. The site answers 200 for any address and then opens its home page."
+  - url: "https://www.kompas.com/megapolitan/read/2023/03/24/100000027/resmi-lrt-kelapa-gading-manggarai-diresmikan-jokowi"
+    verdict: fabricated
+    checked: 2026-12-30
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."

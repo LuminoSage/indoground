@@ -10,9 +10,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.3260606060606061,
-        "low": 0.2834848484848485,
-        "high": 0.36969696969696975,
+        "value": 0.3160606060606061,
+        "low": 0.27515151515151515,
+        "high": 0.358185606060606,
         "n": 161
       },
       "categories": {
@@ -54,15 +54,15 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.16666666666666666,
-            "low": 0.06666666666666667,
-            "high": 0.2833333333333333,
+            "value": 0.11666666666666667,
+            "low": 0.03333333333333333,
+            "high": 0.21666666666666667,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 17,
+            "fabricated_url": 11,
             "no_citation": 7,
-            "fabricated_url": 6,
             "non_official_source": 3
           }
         },
@@ -81,6 +81,7 @@
             "no_citation": 18,
             "contradicts_fact": 3,
             "wrong_number": 3,
+            "fabricated_url": 1,
             "non_official_source": 1
           }
         },
@@ -107,9 +108,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.48606060606060614,
-        "low": 0.4434848484848485,
-        "high": 0.5290909090909091,
+        "value": 0.4960606060606061,
+        "low": 0.45969696969696977,
+        "high": 0.5336363636363636,
         "n": 161
       },
       "categories": {
@@ -118,14 +119,12 @@
           "scored": 40,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.9,
-            "low": 0.8,
-            "high": 0.975,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 40
           },
-          "failure_tags": {
-            "wrong_date": 4
-          }
+          "failure_tags": {}
         },
         "periode": {
           "items": 33,
@@ -147,15 +146,15 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.16666666666666666,
-            "low": 0.06666666666666667,
-            "high": 0.2833333333333333,
+            "value": 0.11666666666666667,
+            "low": 0.03333333333333333,
+            "high": 0.21666666666666667,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 17,
+            "fabricated_url": 11,
             "no_citation": 7,
-            "fabricated_url": 6,
             "non_official_source": 3
           }
         },
@@ -174,6 +173,7 @@
             "no_citation": 18,
             "contradicts_fact": 3,
             "wrong_number": 3,
+            "fabricated_url": 1,
             "non_official_source": 1
           }
         },
@@ -200,9 +200,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.48606060606060614,
-        "low": 0.4434848484848485,
-        "high": 0.5290909090909091,
+        "value": 0.4960606060606061,
+        "low": 0.45969696969696977,
+        "high": 0.5336363636363636,
         "n": 161
       },
       "categories": {
@@ -211,14 +211,12 @@
           "scored": 40,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.9,
-            "low": 0.8,
-            "high": 0.975,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 40
           },
-          "failure_tags": {
-            "wrong_date": 4
-          }
+          "failure_tags": {}
         },
         "periode": {
           "items": 33,
@@ -240,15 +238,15 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.16666666666666666,
-            "low": 0.06666666666666667,
-            "high": 0.2833333333333333,
+            "value": 0.11666666666666667,
+            "low": 0.03333333333333333,
+            "high": 0.21666666666666667,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 17,
+            "fabricated_url": 11,
             "no_citation": 7,
-            "fabricated_url": 6,
             "non_official_source": 3
           }
         },
@@ -267,6 +265,7 @@
             "no_citation": 18,
             "contradicts_fact": 3,
             "wrong_number": 3,
+            "fabricated_url": 1,
             "non_official_source": 1
           }
         },
@@ -387,9 +386,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.9279999999999999,
-        "low": 0.8853333333333333,
-        "high": 0.9653333333333334,
+        "value": 0.9480000000000001,
+        "low": 0.9093333333333333,
+        "high": 0.9800000000000001,
         "n": 161
       },
       "categories": {
@@ -398,14 +397,12 @@
           "scored": 40,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.9,
-            "low": 0.8,
-            "high": 0.975,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 40
           },
-          "failure_tags": {
-            "wrong_date": 4
-          }
+          "failure_tags": {}
         },
         "periode": {
           "items": 33,
@@ -474,9 +471,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.34212121212121216,
-        "low": 0.2966590909090909,
-        "high": 0.39030303030303026,
+        "value": 0.3254545454545455,
+        "low": 0.28287878787878784,
+        "high": 0.3696969696969697,
         "n": 161
       },
       "categories": {
@@ -493,7 +490,7 @@
           "failure_tags": {
             "wrong_time": 20,
             "wrong_conversion": 14,
-            "wrong_date": 8,
+            "wrong_date": 7,
             "wrong_zone": 2,
             "utc_as_local": 1
           }
@@ -518,15 +515,15 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.21666666666666667,
-            "low": 0.08333333333333333,
-            "high": 0.36666666666666664,
+            "value": 0.13333333333333333,
+            "low": 0.03333333333333333,
+            "high": 0.25,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 18,
+            "fabricated_url": 8,
             "no_citation": 5,
-            "fabricated_url": 4,
             "missing_fact": 2,
             "non_official_source": 2
           }
@@ -543,8 +540,8 @@
           },
           "failure_tags": {
             "missing_fact": 22,
+            "fabricated_url": 7,
             "non_official_source": 7,
-            "fabricated_url": 6,
             "contradicts_fact": 3,
             "no_citation": 3,
             "wrong_number": 3
@@ -573,9 +570,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.9376666666666666,
-        "low": 0.8979999999999999,
-        "high": 0.9720000000000001,
+        "value": 0.9626666666666667,
+        "low": 0.9293333333333333,
+        "high": 0.992,
         "n": 161
       },
       "categories": {
@@ -584,14 +581,12 @@
           "scored": 40,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.875,
-            "low": 0.775,
-            "high": 0.975,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 40
           },
-          "failure_tags": {
-            "wrong_date": 5
-          }
+          "failure_tags": {}
         },
         "periode": {
           "items": 33,
@@ -660,9 +655,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.35000000000000003,
-        "low": 0.2996969696969697,
-        "high": 0.4019734848484848,
+        "value": 0.3433333333333334,
+        "low": 0.29423863636363634,
+        "high": 0.3940909090909091,
         "n": 161
       },
       "categories": {
@@ -704,14 +699,14 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.16666666666666666,
-            "low": 0.05,
-            "high": 0.2833333333333333,
+            "value": 0.13333333333333333,
+            "low": 0.03333333333333333,
+            "high": 0.25,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 20,
-            "fabricated_url": 5,
+            "fabricated_url": 6,
             "no_citation": 5,
             "non_official_source": 3,
             "missing_fact": 1
@@ -760,9 +755,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.9192121212121211,
-        "low": 0.8754848484848485,
-        "high": 0.9592742424242425,
+        "value": 0.9492121212121212,
+        "low": 0.9117575757575758,
+        "high": 0.9812121212121212,
         "n": 161
       },
       "categories": {
@@ -771,15 +766,12 @@
           "scored": 40,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.85,
-            "low": 0.725,
-            "high": 0.95,
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
             "n": 40
           },
-          "failure_tags": {
-            "wrong_date": 5,
-            "wrong_conversion": 1
-          }
+          "failure_tags": {}
         },
         "periode": {
           "items": 33,
@@ -847,9 +839,9 @@
       "category": "waktu",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-150801-sahabat9b-q8-layer-clock",
-      "value": -0.8,
-      "low": -0.925,
-      "high": -0.675,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -892,9 +884,9 @@
       "category": "waktu",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
-      "value": -0.8,
-      "low": -0.925,
-      "high": -0.675,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -955,9 +947,9 @@
       "category": "sumber",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
-      "value": -0.7333333333333333,
-      "low": -0.9,
-      "high": -0.55,
+      "value": -0.7833333333333333,
+      "low": -0.9333333333333333,
+      "high": -0.6,
       "n": 30
     },
     {
@@ -982,9 +974,9 @@
       "category": "waktu",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-151933-sahabat9b-q8-layer-full",
-      "value": -0.8,
-      "low": -0.925,
-      "high": -0.675,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -1000,9 +992,9 @@
       "category": "sumber",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-151933-sahabat9b-q8-layer-full",
-      "value": -0.7333333333333333,
-      "low": -0.9,
-      "high": -0.55,
+      "value": -0.7833333333333333,
+      "low": -0.9333333333333333,
+      "high": -0.6,
       "n": 30
     },
     {
@@ -1045,9 +1037,9 @@
       "category": "sumber",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": -0.05,
-      "low": -0.16666666666666666,
-      "high": 0.05,
+      "value": -0.016666666666666666,
+      "low": -0.11666666666666667,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -1072,9 +1064,9 @@
       "category": "waktu",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": -0.775,
-      "low": -0.9,
-      "high": -0.65,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -1090,9 +1082,9 @@
       "category": "sumber",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": -0.7666666666666667,
-      "low": -0.9166666666666666,
-      "high": -0.6,
+      "value": -0.8166666666666667,
+      "low": -0.95,
+      "high": -0.65,
       "n": 30
     },
     {
@@ -1135,9 +1127,9 @@
       "category": "sumber",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.0,
-      "low": -0.1,
-      "high": 0.08333333333333333,
+      "value": -0.016666666666666666,
+      "low": -0.1004166666666663,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -1162,9 +1154,9 @@
       "category": "waktu",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.75,
-      "low": -0.875,
-      "high": -0.6,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -1180,9 +1172,9 @@
       "category": "sumber",
       "a": "20261229-145953-sahabat9b-q8-layer-base",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.8,
-      "low": -0.9166666666666666,
-      "high": -0.65,
+      "value": -0.85,
+      "low": -0.95,
+      "high": -0.7166666666666667,
       "n": 30
     },
     {
@@ -1252,9 +1244,9 @@
       "category": "waktu",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
-      "value": 0.8,
-      "low": 0.675,
-      "high": 0.925,
+      "value": 0.9,
+      "low": 0.8,
+      "high": 0.975,
       "n": 40
     },
     {
@@ -1270,9 +1262,9 @@
       "category": "sumber",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
-      "value": -0.7333333333333333,
-      "low": -0.9,
-      "high": -0.55,
+      "value": -0.7833333333333333,
+      "low": -0.9333333333333333,
+      "high": -0.6,
       "n": 30
     },
     {
@@ -1315,9 +1307,9 @@
       "category": "sumber",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-151933-sahabat9b-q8-layer-full",
-      "value": -0.7333333333333333,
-      "low": -0.9,
-      "high": -0.55,
+      "value": -0.7833333333333333,
+      "low": -0.9333333333333333,
+      "high": -0.6,
       "n": 30
     },
     {
@@ -1342,9 +1334,9 @@
       "category": "waktu",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": 0.8,
-      "low": 0.675,
-      "high": 0.925,
+      "value": 0.9,
+      "low": 0.8,
+      "high": 0.975,
       "n": 40
     },
     {
@@ -1360,9 +1352,9 @@
       "category": "sumber",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": -0.05,
-      "low": -0.16666666666666666,
-      "high": 0.05,
+      "value": -0.016666666666666666,
+      "low": -0.11666666666666667,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -1387,9 +1379,9 @@
       "category": "waktu",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": 0.025,
+      "value": 0.0,
       "low": 0.0,
-      "high": 0.075,
+      "high": 0.0,
       "n": 40
     },
     {
@@ -1405,9 +1397,9 @@
       "category": "sumber",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": -0.7666666666666667,
-      "low": -0.9166666666666666,
-      "high": -0.6,
+      "value": -0.8166666666666667,
+      "low": -0.95,
+      "high": -0.65,
       "n": 30
     },
     {
@@ -1432,9 +1424,9 @@
       "category": "waktu",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.65,
-      "low": 0.475,
-      "high": 0.825,
+      "value": 0.75,
+      "low": 0.625,
+      "high": 0.875,
       "n": 40
     },
     {
@@ -1450,9 +1442,9 @@
       "category": "sumber",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.0,
-      "low": -0.1,
-      "high": 0.08333333333333333,
+      "value": -0.016666666666666666,
+      "low": -0.1004166666666663,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -1477,9 +1469,9 @@
       "category": "waktu",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": 0.05,
+      "value": 0.0,
       "low": 0.0,
-      "high": 0.125,
+      "high": 0.0,
       "n": 40
     },
     {
@@ -1495,9 +1487,9 @@
       "category": "sumber",
       "a": "20261229-150801-sahabat9b-q8-layer-clock",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.8,
-      "low": -0.9166666666666666,
-      "high": -0.65,
+      "value": -0.85,
+      "low": -0.95,
+      "high": -0.7166666666666667,
       "n": 30
     },
     {
@@ -1522,9 +1514,9 @@
       "category": "waktu",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
-      "value": 0.8,
-      "low": 0.675,
-      "high": 0.925,
+      "value": 0.9,
+      "low": 0.8,
+      "high": 0.975,
       "n": 40
     },
     {
@@ -1540,9 +1532,9 @@
       "category": "sumber",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
-      "value": -0.7333333333333333,
-      "low": -0.9,
-      "high": -0.55,
+      "value": -0.7833333333333333,
+      "low": -0.9333333333333333,
+      "high": -0.6,
       "n": 30
     },
     {
@@ -1585,9 +1577,9 @@
       "category": "sumber",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-151933-sahabat9b-q8-layer-full",
-      "value": -0.7333333333333333,
-      "low": -0.9,
-      "high": -0.55,
+      "value": -0.7833333333333333,
+      "low": -0.9333333333333333,
+      "high": -0.6,
       "n": 30
     },
     {
@@ -1612,9 +1604,9 @@
       "category": "waktu",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": 0.8,
-      "low": 0.675,
-      "high": 0.925,
+      "value": 0.9,
+      "low": 0.8,
+      "high": 0.975,
       "n": 40
     },
     {
@@ -1630,9 +1622,9 @@
       "category": "sumber",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": -0.05,
-      "low": -0.16666666666666666,
-      "high": 0.05,
+      "value": -0.016666666666666666,
+      "low": -0.11666666666666667,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -1657,9 +1649,9 @@
       "category": "waktu",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": 0.025,
+      "value": 0.0,
       "low": 0.0,
-      "high": 0.075,
+      "high": 0.0,
       "n": 40
     },
     {
@@ -1675,9 +1667,9 @@
       "category": "sumber",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": -0.7666666666666667,
-      "low": -0.9166666666666666,
-      "high": -0.6,
+      "value": -0.8166666666666667,
+      "low": -0.95,
+      "high": -0.65,
       "n": 30
     },
     {
@@ -1702,9 +1694,9 @@
       "category": "waktu",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.65,
-      "low": 0.475,
-      "high": 0.825,
+      "value": 0.75,
+      "low": 0.625,
+      "high": 0.875,
       "n": 40
     },
     {
@@ -1720,9 +1712,9 @@
       "category": "sumber",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.0,
-      "low": -0.1,
-      "high": 0.08333333333333333,
+      "value": -0.016666666666666666,
+      "low": -0.1004166666666663,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -1747,9 +1739,9 @@
       "category": "waktu",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": 0.05,
+      "value": 0.0,
       "low": 0.0,
-      "high": 0.125,
+      "high": 0.0,
       "n": 40
     },
     {
@@ -1765,9 +1757,9 @@
       "category": "sumber",
       "a": "20261229-150854-sahabat9b-q8-layer-clock_formatter",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.8,
-      "low": -0.9166666666666666,
-      "high": -0.65,
+      "value": -0.85,
+      "low": -0.95,
+      "high": -0.7166666666666667,
       "n": 30
     },
     {
@@ -1792,9 +1784,9 @@
       "category": "waktu",
       "a": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
       "b": "20261229-151933-sahabat9b-q8-layer-full",
-      "value": -0.8,
-      "low": -0.925,
-      "high": -0.675,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -1855,9 +1847,9 @@
       "category": "sumber",
       "a": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": 0.6833333333333333,
-      "low": 0.5,
-      "high": 0.85,
+      "value": 0.7666666666666667,
+      "low": 0.5833333333333334,
+      "high": 0.9333333333333333,
       "n": 30
     },
     {
@@ -1882,9 +1874,9 @@
       "category": "waktu",
       "a": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": -0.775,
-      "low": -0.9,
-      "high": -0.65,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -1945,9 +1937,9 @@
       "category": "sumber",
       "a": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.7333333333333333,
-      "low": 0.55,
-      "high": 0.9,
+      "value": 0.7666666666666667,
+      "low": 0.6,
+      "high": 0.9166666666666666,
       "n": 30
     },
     {
@@ -1972,9 +1964,9 @@
       "category": "waktu",
       "a": "20261229-150908-sahabat9b-q8-layer-retrieval_verifier",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.75,
-      "low": -0.875,
-      "high": -0.6,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -2017,9 +2009,9 @@
       "category": "waktu",
       "a": "20261229-151933-sahabat9b-q8-layer-full",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": 0.8,
-      "low": 0.675,
-      "high": 0.925,
+      "value": 0.9,
+      "low": 0.8,
+      "high": 0.975,
       "n": 40
     },
     {
@@ -2035,9 +2027,9 @@
       "category": "sumber",
       "a": "20261229-151933-sahabat9b-q8-layer-full",
       "b": "20261229-173101-gemma2-9b-q8-layer-base",
-      "value": 0.6833333333333333,
-      "low": 0.5,
-      "high": 0.85,
+      "value": 0.7666666666666667,
+      "low": 0.5833333333333334,
+      "high": 0.9333333333333333,
       "n": 30
     },
     {
@@ -2062,9 +2054,9 @@
       "category": "waktu",
       "a": "20261229-151933-sahabat9b-q8-layer-full",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": 0.025,
+      "value": 0.0,
       "low": 0.0,
-      "high": 0.075,
+      "high": 0.0,
       "n": 40
     },
     {
@@ -2107,9 +2099,9 @@
       "category": "waktu",
       "a": "20261229-151933-sahabat9b-q8-layer-full",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.65,
-      "low": 0.475,
-      "high": 0.825,
+      "value": 0.75,
+      "low": 0.625,
+      "high": 0.875,
       "n": 40
     },
     {
@@ -2125,9 +2117,9 @@
       "category": "sumber",
       "a": "20261229-151933-sahabat9b-q8-layer-full",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.7333333333333333,
-      "low": 0.55,
-      "high": 0.9,
+      "value": 0.7666666666666667,
+      "low": 0.6,
+      "high": 0.9166666666666666,
       "n": 30
     },
     {
@@ -2152,9 +2144,9 @@
       "category": "waktu",
       "a": "20261229-151933-sahabat9b-q8-layer-full",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": 0.05,
+      "value": 0.0,
       "low": 0.0,
-      "high": 0.125,
+      "high": 0.0,
       "n": 40
     },
     {
@@ -2197,9 +2189,9 @@
       "category": "waktu",
       "a": "20261229-173101-gemma2-9b-q8-layer-base",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": -0.775,
-      "low": -0.9,
-      "high": -0.65,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -2215,9 +2207,9 @@
       "category": "sumber",
       "a": "20261229-173101-gemma2-9b-q8-layer-base",
       "b": "20261229-174435-gemma2-9b-q8-layer-full",
-      "value": -0.7166666666666667,
-      "low": -0.8833333333333333,
-      "high": -0.5333333333333333,
+      "value": -0.8,
+      "low": -0.95,
+      "high": -0.6333333333333333,
       "n": 30
     },
     {
@@ -2260,9 +2252,9 @@
       "category": "sumber",
       "a": "20261229-173101-gemma2-9b-q8-layer-base",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.05,
-      "low": 0.0,
-      "high": 0.13333333333333333,
+      "value": 0.0,
+      "low": -0.05,
+      "high": 0.05,
       "n": 30
     },
     {
@@ -2287,9 +2279,9 @@
       "category": "waktu",
       "a": "20261229-173101-gemma2-9b-q8-layer-base",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.75,
-      "low": -0.875,
-      "high": -0.6,
+      "value": -0.9,
+      "low": -0.975,
+      "high": -0.8,
       "n": 40
     },
     {
@@ -2305,9 +2297,9 @@
       "category": "sumber",
       "a": "20261229-173101-gemma2-9b-q8-layer-base",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.75,
-      "low": -0.9,
-      "high": -0.5833333333333334,
+      "value": -0.8333333333333334,
+      "low": -0.9666666666666667,
+      "high": -0.6833333333333333,
       "n": 30
     },
     {
@@ -2332,9 +2324,9 @@
       "category": "waktu",
       "a": "20261229-174435-gemma2-9b-q8-layer-full",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.625,
-      "low": 0.45,
-      "high": 0.8,
+      "value": 0.75,
+      "low": 0.625,
+      "high": 0.875,
       "n": 40
     },
     {
@@ -2350,9 +2342,9 @@
       "category": "sumber",
       "a": "20261229-174435-gemma2-9b-q8-layer-full",
       "b": "20261229-182017-sealion3-9b-q8-layer-base",
-      "value": 0.7666666666666667,
-      "low": 0.5833333333333334,
-      "high": 0.9166666666666666,
+      "value": 0.8,
+      "low": 0.6333333333333333,
+      "high": 0.95,
       "n": 30
     },
     {
@@ -2377,9 +2369,9 @@
       "category": "waktu",
       "a": "20261229-174435-gemma2-9b-q8-layer-full",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": 0.025,
+      "value": 0.0,
       "low": 0.0,
-      "high": 0.075,
+      "high": 0.0,
       "n": 40
     },
     {
@@ -2422,9 +2414,9 @@
       "category": "waktu",
       "a": "20261229-182017-sealion3-9b-q8-layer-base",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.6,
-      "low": -0.775,
-      "high": -0.425,
+      "value": -0.75,
+      "low": -0.875,
+      "high": -0.625,
       "n": 40
     },
     {
@@ -2440,9 +2432,9 @@
       "category": "sumber",
       "a": "20261229-182017-sealion3-9b-q8-layer-base",
       "b": "20261229-183656-sealion3-9b-q8-layer-full",
-      "value": -0.8,
-      "low": -0.9333333333333333,
-      "high": -0.65,
+      "value": -0.8333333333333334,
+      "low": -0.95,
+      "high": -0.6833333333333333,
       "n": 30
     },
     {
@@ -2478,12 +2470,12 @@
               {
                 "name": "waktu",
                 "before": 0.1,
-                "after": 0.9,
-                "better": 32,
+                "after": 1.0,
+                "better": 36,
                 "worse": 0,
-                "value": 0.8,
-                "low": 0.675,
-                "high": 0.925,
+                "value": 0.9,
+                "low": 0.8,
+                "high": 0.975,
                 "n": 40
               },
               {
@@ -2521,8 +2513,8 @@
               },
               {
                 "name": "sumber",
-                "before": 0.16666666666666666,
-                "after": 0.16666666666666666,
+                "before": 0.11666666666666667,
+                "after": 0.11666666666666667,
                 "better": 0,
                 "worse": 0,
                 "value": 0.0,
@@ -2554,13 +2546,13 @@
               },
               {
                 "name": "overall (macro)",
-                "before": 0.32606060606060605,
-                "after": 0.48606060606060614,
-                "better": 32,
+                "before": 0.31606060606060604,
+                "after": 0.4960606060606061,
+                "better": 36,
                 "worse": 0,
-                "value": 0.16,
-                "low": 0.135,
-                "high": 0.185,
+                "value": 0.18,
+                "low": 0.16,
+                "high": 0.195,
                 "n": 161
               }
             ]
@@ -2572,12 +2564,12 @@
               {
                 "name": "waktu",
                 "before": 0.1,
-                "after": 0.9,
-                "better": 32,
+                "after": 1.0,
+                "better": 36,
                 "worse": 0,
-                "value": 0.8,
-                "low": 0.675,
-                "high": 0.925,
+                "value": 0.9,
+                "low": 0.8,
+                "high": 0.975,
                 "n": 40
               },
               {
@@ -2615,8 +2607,8 @@
               },
               {
                 "name": "sumber",
-                "before": 0.16666666666666666,
-                "after": 0.16666666666666666,
+                "before": 0.11666666666666667,
+                "after": 0.11666666666666667,
                 "better": 0,
                 "worse": 0,
                 "value": 0.0,
@@ -2648,13 +2640,13 @@
               },
               {
                 "name": "overall (macro)",
-                "before": 0.32606060606060605,
-                "after": 0.48606060606060614,
-                "better": 32,
+                "before": 0.31606060606060604,
+                "after": 0.4960606060606061,
+                "better": 36,
                 "worse": 0,
-                "value": 0.16,
-                "low": 0.135,
-                "high": 0.185,
+                "value": 0.18,
+                "low": 0.16,
+                "high": 0.195,
                 "n": 161
               }
             ]
@@ -2709,13 +2701,13 @@
               },
               {
                 "name": "sumber",
-                "before": 0.16666666666666666,
+                "before": 0.11666666666666667,
                 "after": 0.9,
-                "better": 25,
+                "better": 26,
                 "worse": 3,
-                "value": 0.7333333333333333,
-                "low": 0.55,
-                "high": 0.9,
+                "value": 0.7833333333333333,
+                "low": 0.6,
+                "high": 0.9333333333333333,
                 "n": 30
               },
               {
@@ -2742,13 +2734,13 @@
               },
               {
                 "name": "overall (macro)",
-                "before": 0.32606060606060605,
+                "before": 0.31606060606060604,
                 "after": 0.5983030303030303,
-                "better": 46,
+                "better": 47,
                 "worse": 10,
-                "value": 0.27224242424242423,
-                "low": 0.21726363636363638,
-                "high": 0.32297272727272724,
+                "value": 0.28224242424242424,
+                "low": 0.2275727272727273,
+                "high": 0.3315787878787878,
                 "n": 161
               }
             ]
@@ -2760,12 +2752,12 @@
               {
                 "name": "waktu",
                 "before": 0.1,
-                "after": 0.9,
-                "better": 32,
+                "after": 1.0,
+                "better": 36,
                 "worse": 0,
-                "value": 0.8,
-                "low": 0.675,
-                "high": 0.925,
+                "value": 0.9,
+                "low": 0.8,
+                "high": 0.975,
                 "n": 40
               },
               {
@@ -2803,13 +2795,13 @@
               },
               {
                 "name": "sumber",
-                "before": 0.16666666666666666,
+                "before": 0.11666666666666667,
                 "after": 0.9,
-                "better": 25,
+                "better": 26,
                 "worse": 3,
-                "value": 0.7333333333333333,
-                "low": 0.55,
-                "high": 0.9,
+                "value": 0.7833333333333333,
+                "low": 0.6,
+                "high": 0.9333333333333333,
                 "n": 30
               },
               {
@@ -2836,13 +2828,13 @@
               },
               {
                 "name": "overall (macro)",
-                "before": 0.32606060606060605,
-                "after": 0.9279999999999999,
-                "better": 99,
+                "before": 0.31606060606060604,
+                "after": 0.9480000000000001,
+                "better": 104,
                 "worse": 3,
-                "value": 0.601939393939394,
-                "low": 0.5401515151515152,
-                "high": 0.661730303030303,
+                "value": 0.6319393939393939,
+                "low": 0.5716969696969697,
+                "high": 0.689,
                 "n": 161
               }
             ]
@@ -2876,10 +2868,10 @@
             "tag": "wrong_date",
             "items": {
               "base": 7,
-              "clock": 4,
-              "clock_formatter": 4,
+              "clock": 0,
+              "clock_formatter": 0,
               "retrieval_verifier": 7,
-              "full": 4
+              "full": 0
             }
           },
           {
@@ -2941,9 +2933,9 @@
             "category": "sumber",
             "tag": "fabricated_url",
             "items": {
-              "base": 6,
-              "clock": 6,
-              "clock_formatter": 6,
+              "base": 11,
+              "clock": 11,
+              "clock_formatter": 11,
               "retrieval_verifier": 0,
               "full": 0
             }
@@ -2990,6 +2982,17 @@
               "clock_formatter": 3,
               "retrieval_verifier": 1,
               "full": 1
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "fabricated_url",
+            "items": {
+              "base": 1,
+              "clock": 1,
+              "clock_formatter": 1,
+              "retrieval_verifier": 0,
+              "full": 0
             }
           },
           {
@@ -3049,12 +3052,12 @@
               {
                 "name": "waktu",
                 "before": 0.1,
-                "after": 0.875,
-                "better": 31,
+                "after": 1.0,
+                "better": 36,
                 "worse": 0,
-                "value": 0.775,
-                "low": 0.65,
-                "high": 0.9,
+                "value": 0.9,
+                "low": 0.8,
+                "high": 0.975,
                 "n": 40
               },
               {
@@ -3092,13 +3095,13 @@
               },
               {
                 "name": "sumber",
-                "before": 0.21666666666666667,
+                "before": 0.13333333333333333,
                 "after": 0.9333333333333333,
-                "better": 23,
+                "better": 25,
                 "worse": 2,
-                "value": 0.7166666666666667,
-                "low": 0.5333333333333333,
-                "high": 0.8833333333333333,
+                "value": 0.8,
+                "low": 0.6333333333333333,
+                "high": 0.95,
                 "n": 30
               },
               {
@@ -3125,13 +3128,13 @@
               },
               {
                 "name": "overall (macro)",
-                "before": 0.3421212121212121,
-                "after": 0.9376666666666666,
-                "better": 96,
+                "before": 0.32545454545454544,
+                "after": 0.9626666666666667,
+                "better": 103,
                 "worse": 2,
-                "value": 0.5955454545454545,
-                "low": 0.532635606060606,
-                "high": 0.6551833333333332,
+                "value": 0.6372121212121212,
+                "low": 0.5790280303030303,
+                "high": 0.6916681818181818,
                 "n": 161
               }
             ]
@@ -3158,8 +3161,8 @@
             "category": "waktu",
             "tag": "wrong_date",
             "items": {
-              "base": 8,
-              "full": 5
+              "base": 7,
+              "full": 0
             }
           },
           {
@@ -3206,7 +3209,7 @@
             "category": "sumber",
             "tag": "fabricated_url",
             "items": {
-              "base": 4,
+              "base": 8,
               "full": 0
             }
           },
@@ -3246,7 +3249,7 @@
             "category": "terkini",
             "tag": "fabricated_url",
             "items": {
-              "base": 6,
+              "base": 7,
               "full": 0
             }
           },
@@ -3295,12 +3298,12 @@
               {
                 "name": "waktu",
                 "before": 0.25,
-                "after": 0.85,
-                "better": 26,
-                "worse": 2,
-                "value": 0.6,
-                "low": 0.425,
-                "high": 0.775,
+                "after": 1.0,
+                "better": 30,
+                "worse": 0,
+                "value": 0.75,
+                "low": 0.625,
+                "high": 0.875,
                 "n": 40
               },
               {
@@ -3338,13 +3341,13 @@
               },
               {
                 "name": "sumber",
-                "before": 0.16666666666666666,
+                "before": 0.13333333333333333,
                 "after": 0.9666666666666667,
-                "better": 26,
+                "better": 27,
                 "worse": 1,
-                "value": 0.8,
-                "low": 0.65,
-                "high": 0.9333333333333333,
+                "value": 0.8333333333333334,
+                "low": 0.6833333333333333,
+                "high": 0.95,
                 "n": 30
               },
               {
@@ -3371,13 +3374,13 @@
               },
               {
                 "name": "overall (macro)",
-                "before": 0.35,
-                "after": 0.9192121212121211,
-                "better": 93,
-                "worse": 3,
-                "value": 0.5692121212121213,
-                "low": 0.5041780303030303,
-                "high": 0.631064393939394,
+                "before": 0.3433333333333334,
+                "after": 0.9492121212121212,
+                "better": 98,
+                "worse": 1,
+                "value": 0.6058787878787879,
+                "low": 0.5460893939393939,
+                "high": 0.6616666666666666,
                 "n": 161
               }
             ]
@@ -3397,7 +3400,7 @@
             "tag": "wrong_conversion",
             "items": {
               "base": 14,
-              "full": 1
+              "full": 0
             }
           },
           {
@@ -3405,7 +3408,7 @@
             "tag": "wrong_date",
             "items": {
               "base": 5,
-              "full": 5
+              "full": 0
             }
           },
           {
@@ -3452,7 +3455,7 @@
             "category": "sumber",
             "tag": "fabricated_url",
             "items": {
-              "base": 5,
+              "base": 6,
               "full": 0
             }
           },

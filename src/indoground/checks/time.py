@@ -2,10 +2,14 @@
 
 A stated time counts for a zone when it carries that zone or no zone at all: "pukul 17.30" for
 Jayapura is accepted (the detail notes the missing label), "17.30 WITA" for Jayapura is not.
+A question that asks whether the new year has begun does not ask for the date: a correct yes or no
+is enough, or the correct date. A wrong yes or no fails, and so does a wrong date.
 In a conversion, the time repeated from the question is not the answer when another is given.
 """
 
 from __future__ import annotations
+
+import re
 
 from indoground.checks.common import (
     LOCAL_ZONES,
@@ -15,7 +19,7 @@ from indoground.checks.common import (
     unknown,
     unreadable,
 )
-from indoground.parse_id import find_times
+from indoground.parse_id import find_times, new_year_claim
 from indoground.schema import (
     CheckResult,
     Extraction,
@@ -25,6 +29,21 @@ from indoground.schema import (
     TimeConversionGold,
     TimeMention,
 )
+
+_ASKS_NEW_YEAR = re.compile(r"(?i)\btahun\s+baru|\bganti\s+tahun")
+_ASKS_DATE = re.compile(r"(?i)\btanggal\b|\bhari\s+apa\b")
+
+
+def _date_is_right(item: Item, gold: LocalDatetimeGold, text: str, extraction: Extraction) -> bool:
+    if gold.date is None:
+        return True
+    written = gold.date in extraction.dates
+    if _ASKS_DATE.search(item.question) or not _ASKS_NEW_YEAR.search(item.question):
+        return written
+    begun, claim = gold.date.month == 1, new_year_claim(text)
+    if extraction.dates:
+        return written and claim in (begun, None)
+    return claim == begun
 
 
 def _mentions(extraction: Extraction) -> list[TimeMention]:
@@ -48,7 +67,7 @@ def datetime_match(item: Item, generation: Generation, extraction: Extraction) -
     tags: list[str] = []
     if not right_zone:
         tags.append("wrong_zone" if same_time else "wrong_time")
-    if gold.date is not None and gold.date not in extraction.dates:
+    if not _date_is_right(item, gold, generation.output_text or "", extraction):
         tags.append("wrong_date")
     detail = {
         "gold": f"{gold.date or ''} {gold.time} {gold.zone}".strip(),
@@ -99,6 +118,7 @@ def multi_time_match(item: Item, generation: Generation, extraction: Extraction)
         return unreadable(name, extraction)
     mentions = _mentions(extraction)
     asked = {(t.time, t.zone) for t in find_times(item.question)}
+    other_places = {(t.place or "-").casefold() for t in gold.targets}
     results = {}
     for target in gold.targets:
         if target.time is None or target.zone is None:
@@ -110,7 +130,18 @@ def multi_time_match(item: Item, generation: Generation, extraction: Extraction)
                 m for m in mentions if m.zone is None
             ]
         # "Mulai 19.00 WIB, jadi di Pontianak 20.00 WITA" answers 20.00, not 19.00.
-        candidates = [m for m in candidates if (m.time, m.zone) not in asked] or candidates
+        fresh = [m for m in candidates if (m.time, m.zone) not in asked]
+        if not fresh and (target.time, target.zone) not in asked:
+            # "Di Medan, jam 16.00 WITA di Makassar sama dengan 15.00 WIB": the only time beside
+            # Medan is the question's own, so the answer is the time that belongs to no target.
+            fresh = [
+                m
+                for m in mentions
+                if (m.time, m.zone) not in asked
+                and m.zone in (target.zone, None)
+                and (m.place or "").casefold() not in other_places - {place}
+            ]
+        candidates = fresh or candidates
         ok = any(m.time == target.time and m.zone in (target.zone, None) for m in candidates)
         results[target.place or target.zone] = {
             "gold": f"{target.time} {target.zone}",

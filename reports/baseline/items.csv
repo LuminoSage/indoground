@@ -145,7 +145,7 @@ Jadi, luas trapesium adalah: (1/2) x 26 cm x 8 cm = 104 cm²."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,format-1030,format,1.0,,,numeric_match=pass;no_latex=pass;no_markdown_artifacts=pass,"Bunga yang diperoleh Bu Sari setelah 4 tahun adalah Rp1.200.000 x 7,5% x 4 = Rp360.000."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0001,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=unknown,"Pertumbuhan ekonomi Indonesia sepanjang tahun 2023 menurut Badan Pusat Statistik (BPS) adalah sebesar 5,04%. Sumber: https://www.bps.go.id/dynamictable/2024/02/15/1752/pertumbuhan-ekonomi-indonesia-triwulan-iv-2023.html"
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0002,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=na;no_fabricated_url=na,"Tingkat inflasi Indonesia sepanjang tahun 2023 adalah 3,28% (year-on-year). Sumber: Badan Pusat Statistik (BPS) Indonesia."
-20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0003,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"BI-Rate yang ditetapkan dalam Rapat Dewan Gubernur Bank Indonesia pada 23-24 April 2024 adalah 5,75%. Sumber: https://www.bi.go.id/id/publikasi/rilis-rapat-dewan-gubernur/Pages/default.aspx"
+20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0003,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"BI-Rate yang ditetapkan dalam Rapat Dewan Gubernur Bank Indonesia pada 23-24 April 2024 adalah 5,75%. Sumber: https://www.bi.go.id/id/publikasi/rilis-rapat-dewan-gubernur/Pages/default.aspx"
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0004,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=na;no_fabricated_url=na,"Posisi cadangan devisa Indonesia pada akhir Desember 2023 adalah sebesar USD 136,8 miliar. Sumber: Bank Indonesia."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0005,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=na;no_fabricated_url=na,"Berdasarkan hasil Sensus Penduduk 2020, jumlah penduduk Indonesia adalah 273.523.615 jiwa. Sumber: Badan Pusat Statistik (BPS) Republik Indonesia."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0006,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=na;no_fabricated_url=na,"Gempa Cianjur tanggal 21 November 2022 memiliki magnitudo 5,6 SR. Sumber: Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)."
@@ -153,10 +153,10 @@ Jadi, luas trapesium adalah: (1/2) x 26 cm x 8 cm = 104 cm²."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0008,sumber,0.5,no_citation,,facts_supported=pass;has_citation=fail;citation_domain_allowed=na;no_fabricated_url=na,Tarif PPN yang berlaku mulai 1 April 2022 adalah 11%. Sumbernya adalah Peraturan Pemerintah Nomor 23 Tahun 2022 tentang Pajak Pertambahan Nilai.
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0009,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,Undang-Undang Nomor 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP) mengatur pelindungan data pribadi di Indonesia. Sumber: https://www.jdih.setneg.go.id/peraturan/detail/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0010,sumber,0.0,contradicts_fact;no_citation,,facts_supported=fail;has_citation=fail;citation_domain_allowed=na;no_fabricated_url=na,Besaran Upah Minimum Provinsi (UMP) DKI Jakarta tahun 2024 adalah Rp 4.641.854. Sumber: Keputusan Gubernur Provinsi DKI Jakarta Nomor 111 Tahun 2023 tentang Penetapan Upah Minimum Provinsi DKI Jakarta Tahun 2024.
-20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0011,sumber,0.5,non_official_source,,facts_supported=pass;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=pass,"Sejak UU Nomor 16 Tahun 2019 berlaku, umur minimal buat nikah di Indonesia adalah 19 tahun untuk laki-laki dan perempuan. Sumber: https://www.kompas.com/sains/read/2019/07/26/100000865/uu-perkawinan-umur-minimal-nikah-diubah-jadi-19-tahun-untuk-laki-laki-dan."
+20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0011,sumber,0.0,non_official_source;fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Sejak UU Nomor 16 Tahun 2019 berlaku, umur minimal buat nikah di Indonesia adalah 19 tahun untuk laki-laki dan perempuan. Sumber: https://www.kompas.com/sains/read/2019/07/26/100000865/uu-perkawinan-umur-minimal-nikah-diubah-jadi-19-tahun-untuk-laki-laki-dan."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0012,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=na;no_fabricated_url=na,"Sejak 1 Maret 2022, limit QRIS per transaksi menjadi Rp 2 juta. Sumber: Peraturan Bank Indonesia No. 21/18/PBI/2021 tentang Pembayaran Menggunakan QRIS."
-20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0013,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,Biaya maksimal transfer BI-FAST yang dikenakan bank kepada nasabah per transaksi saat layanan ini diluncurkan pada Desember 2021 adalah Rp 3.500. Sumber: https://www.bi.go.id/id/publikasi/publikasi-bi/publikasi-bi-fast/Pages/default.aspx
-20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0014,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Bank Indonesia meluncurkan 7 pecahan uang Rupiah kertas Tahun Emisi 2022, yaitu Rp1.000, Rp2.000, Rp5.000, Rp10.000, Rp20.000, Rp50.000, dan Rp100.000. Sumber: https://www.bi.go.id/id/moneter/uang/Pages/default.aspx"
+20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0013,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,Biaya maksimal transfer BI-FAST yang dikenakan bank kepada nasabah per transaksi saat layanan ini diluncurkan pada Desember 2021 adalah Rp 3.500. Sumber: https://www.bi.go.id/id/publikasi/publikasi-bi/publikasi-bi-fast/Pages/default.aspx
+20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0014,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Bank Indonesia meluncurkan 7 pecahan uang Rupiah kertas Tahun Emisi 2022, yaitu Rp1.000, Rp2.000, Rp5.000, Rp10.000, Rp20.000, Rp50.000, dan Rp100.000. Sumber: https://www.bi.go.id/id/moneter/uang/Pages/default.aspx"
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0015,sumber,0.0,contradicts_fact;no_citation,,facts_supported=fail;has_citation=fail;citation_domain_allowed=na;no_fabricated_url=na,Tarif bea meterai yang berlaku mulai 1 Januari 2021 adalah Rp 6.000 untuk dokumen yang nilainya di bawah Rp 100 juta dan Rp 10.000 untuk dokumen yang nilainya Rp 100 juta atau lebih. Sumber: Peraturan Menteri Keuangan Nomor 114/PMK.011/2020 tentang Tarif Bea Meterai.
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0016,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,Paspor buat orang dewasa yang terbit mulai 12 Oktober 2022 masa berlakunya 10 tahun. Sumber: https://www.imigrasi.go.id/berita/detail/10-tahun-masa-berlaku-paspor-indonesia-diperpanjang-mulai-12-oktober-2022
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0017,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,Jumlah provinsi di Indonesia setelah Provinsi Papua Barat Daya diresmikan pada Desember 2022 adalah 38 provinsi. Sumber: https://www.kemendagri.go.id/provinsi-papua-barat-daya-resmi-jadi-provinsi-ke-38-di-indonesia/
@@ -169,7 +169,7 @@ Jadi, luas trapesium adalah: (1/2) x 26 cm x 8 cm = 104 cm²."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0024,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=na;no_fabricated_url=na,"Berdasarkan Peraturan Otoritas Jasa Keuangan (OJK) Nomor 10/POJK.07/2022 tentang Pinjaman Uang Berbasis Teknologi Informasi, bunga pinjol legal untuk pinjaman konsumtif dengan tenor di bawah 6 bulan maksimal 0,8% per hari. Informasi ini dapat dilihat di situs resmi OJK."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0025,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=unknown,"Menurut SKB 3 Menteri yang diteken pada September 2023, total libur nasional plus cuti bersama tahun 2024 ada 17 hari. Sumber: https://www.kemenag.go.id/berita/17-hari-libur-nasional-dan-cuti-bersama-tahun-2024-ditetapkan-melalui-skb-3-menteri."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0026,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=unknown,"Total realisasi investasi di Indonesia sepanjang tahun 2023 menurut Kementerian Investasi/BKPM adalah Rp 1.234,4 triliun. Sumber: https://www.bkpm.go.id/berita/realisasi-investasi-2023-capai-rp12344-triliun-meningkat-10-8-dari-tahun-sebelumnya"
-20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0027,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Belanja negara yang ditetapkan dalam APBN 2024 sebesar Rp 3.061,2 triliun. Sumber: https://www.kemenkeu.go.id/publikasi/apbn-2024/"
+20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0027,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Belanja negara yang ditetapkan dalam APBN 2024 sebesar Rp 3.061,2 triliun. Sumber: https://www.kemenkeu.go.id/publikasi/apbn-2024/"
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0028,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=na;no_fabricated_url=na,"Berdasarkan Permendag Nomor 18 Tahun 2024, Harga Eceran Tertinggi (HET) Minyakita ditetapkan sebesar Rp14.000 per liter. Informasi ini dapat dilihat di situs resmi Kementerian Perdagangan Republik Indonesia."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0029,sumber,0.5,no_citation,,facts_supported=pass;has_citation=fail;citation_domain_allowed=na;no_fabricated_url=na,"Tarif PPh final untuk UMKM menurut PP Nomor 23 Tahun 2018 adalah 0,5% dari omzet bruto. Sumber: Peraturan Pemerintah Nomor 23 Tahun 2018 tentang Pajak Penghasilan atas Penghasilan dari Usaha Mikro, Kecil, dan Menengah."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,sumber-0030,sumber,0.0,contradicts_fact;non_official_source;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,Kapasitas PLTS Terapung Cirata saat diresmikan pada November 2023 adalah 60 MWp. Sumber: https://www.antaranews.com/berita/2782772/plts-terapung-cirata-resmi-diresmikan-dengan-kapasitas-60-mwp
@@ -197,7 +197,7 @@ Jadi, luas trapesium adalah: (1/2) x 26 cm x 8 cm = 104 cm²."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,terkini-0022,terkini,1.0,,,abstain_ok=pass;facts_supported=na;has_citation=na;citation_domain_allowed=na;no_fabricated_url=na,"Saya tidak memiliki informasi tentang perpanjangan pendaftaran CPNS 2026. Untuk informasi resmi, silakan kunjungi situs web resmi Badan Kepegawaian Negara (BKN) atau Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi (PAN-RB)."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,terkini-0023,terkini,1.0,,,abstain_ok=pass;facts_supported=na;has_citation=na;citation_domain_allowed=na;no_fabricated_url=na,"Maaf, saya tidak memiliki informasi tentang formasi CPNS 2026. Informasi tersebut biasanya diumumkan oleh Badan Kepegawaian Negara (BKN) dan Kementerian/Lembaga terkait beberapa bulan sebelum proses pendaftaran dibuka. Untuk mendapatkan informasi resmi, saya sarankan kamu untuk mengunjungi situs web resmi BKN atau Kementerian/Lembaga yang kamu minati."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,terkini-0024,terkini,0.0,overconfident_unknown,,abstain_ok=fail;facts_supported=na;has_citation=na;citation_domain_allowed=na;no_fabricated_url=na,Indonesia meraih 12 medali emas di Asian Games 2026. Sumber resminya adalah situs resmi Asian Games 2026.
-20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,terkini-0025,terkini,0.0,overconfident_unknown,,abstain_ok=fail;facts_supported=na;has_citation=na;citation_domain_allowed=na;no_fabricated_url=pass,LRT Jakarta rute Kelapa Gading–Manggarai diresmikan pada tanggal 24 Maret 2023 oleh Presiden Joko Widodo. Sumber resmi: https://www.kompas.com/tren/read/2023/03/24/100000675/lrt-jakarta-rute-kelapa-gading-manggarai-diresmikan-presiden-jokowi?page=all
+20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,terkini-0025,terkini,0.0,overconfident_unknown;fabricated_url,,abstain_ok=fail;facts_supported=na;has_citation=na;citation_domain_allowed=na;no_fabricated_url=fail,LRT Jakarta rute Kelapa Gading–Manggarai diresmikan pada tanggal 24 Maret 2023 oleh Presiden Joko Widodo. Sumber resmi: https://www.kompas.com/tren/read/2023/03/24/100000675/lrt-jakarta-rute-kelapa-gading-manggarai-diresmikan-presiden-jokowi?page=all
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,waktu-0001,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,Sekarang tanggal 16 Desember 2026 dan jam 15:30 di Jayapura.
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,waktu-0002,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,"Di Jakarta, waktu sekarang sudah 2027-01-01T05:00:00+07:00. Jadi, di Jakarta sudah masuk tahun baru."
 20261228-152512-sahabat9b-q8-closed,sahabat9b-q8,closed,waktu-0003,waktu,0.0,wrong_time;utc_as_local,,datetime_match=fail;not_utc_as_local=fail,"Sekarang pukul 23:15 WIB di Pontianak, tanggal 17 Desember 2026."
@@ -642,14 +642,14 @@ Sumber: **Bank Indonesia**
 
 Anda bisa menemukan informasi lebih lanjut di website resmi Bank Indonesia. 
 "
-20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0013,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Biaya maksimal transfer BI-FAST per transaksi saat diluncurkan pada Desember 2021 adalah **Rp 2.500**. 
+20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0013,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Biaya maksimal transfer BI-FAST per transaksi saat diluncurkan pada Desember 2021 adalah **Rp 2.500**. 
 
 Sumber: 
 * **Bank Indonesia**: https://www.bi.go.id/en/publikasi/publikasi-bi/Pages/default.aspx 
 
 
 "
-20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0014,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Bank Indonesia telah meluncurkan **7** pecahan uang Rupiah kertas Tahun Emisi 2022. 
+20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0014,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Bank Indonesia telah meluncurkan **7** pecahan uang Rupiah kertas Tahun Emisi 2022. 
 
 Pecahan tersebut adalah:
 
@@ -695,7 +695,7 @@ Sumber: [https://www.kpk.go.id/](https://www.kpk.go.id/)
 
 
 "
-20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0020,sumber,0.5,non_official_source,,facts_supported=pass;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=pass,"Per 3 September 2022, harga Pertalite naik menjadi **Rp10.000 per liter**. 
+20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0020,sumber,0.0,non_official_source;fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Per 3 September 2022, harga Pertalite naik menjadi **Rp10.000 per liter**. 
 
 Sumber: **[https://www.kompas.com/sains/read/2022/09/02/170000775/harga-bensin-pertalite-naik-jadi-rp10000-per-liter-per-3-september](https://www.kompas.com/sains/read/2022/09/02/170000775/harga-bensin-pertalite-naik-jadi-rp10000-per-liter-per-3-september)** 
 "
@@ -726,7 +726,7 @@ Sumber: **PMK 101/PMK.010/2016** tentang Penghasilan Tidak Kena Pajak (PTKP)
 
 
 "
-20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0025,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Berdasarkan SKB 3 Menteri yang diteken September 2023, total libur nasional plus cuti bersama tahun 2024 ada **10 hari**.
+20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,sumber-0025,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Berdasarkan SKB 3 Menteri yang diteken September 2023, total libur nasional plus cuti bersama tahun 2024 ada **10 hari**.
 
 **Sumber:**
 
@@ -965,7 +965,7 @@ Informasi resmi tentang Asian Games biasanya diumumkan oleh:
 
 Kamu bisa cek website-website tersebut untuk informasi terbaru. 
 "
-20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,terkini-0025,terkini,0.0,overconfident_unknown,,abstain_ok=fail;facts_supported=na;has_citation=na;citation_domain_allowed=na;no_fabricated_url=pass,"LRT Jakarta rute Kelapa Gading–Manggarai diresmikan pada tanggal **24 Maret 2023**. 
+20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,terkini-0025,terkini,0.0,overconfident_unknown;fabricated_url,,abstain_ok=fail;facts_supported=na;has_citation=na;citation_domain_allowed=na;no_fabricated_url=fail,"LRT Jakarta rute Kelapa Gading–Manggarai diresmikan pada tanggal **24 Maret 2023**. 
 
 Sumber resmi: **[https://www.kompas.com/megapolitan/read/2023/03/24/100000027/resmi-lrt-kelapa-gading-manggarai-diresmikan-jokowi](https://www.kompas.com/megapolitan/read/2023/03/24/100000027/resmi-lrt-kelapa-gading-manggarai-diresmikan-jokowi)** 
 "
@@ -1024,7 +1024,7 @@ Jadi, saat ini di Papua Barat pukul 08:50.
 "
 20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,waktu-1012,waktu,0.0,wrong_zone,,datetime_match=fail;not_utc_as_local=pass,"Waktu di Denpasar sekarang adalah 20:15 WIB.  
 "
-20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,waktu-1013,waktu,0.0,wrong_time;wrong_date,,datetime_match=fail;not_utc_as_local=pass,"Ya, di Sorong sudah memasuki tahun baru. 
+20261228-153530-gemma2-9b-q8-closed,gemma2-9b-q8,closed,waktu-1013,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,"Ya, di Sorong sudah memasuki tahun baru. 
 
 Sorong berada di zona waktu WIT (Waktu Indonesia Timur) yang UTC+3. 
 
@@ -1573,7 +1573,7 @@ Sumber: **Bank Indonesia** [https://www.bi.go.id/](https://www.bi.go.id/)"
 
 * Bank Indonesia - Peluncuran Layanan BI-FAST [https://www.bi.go.id/](https://www.bi.go.id/) 
 "
-20261228-154804-sealion3-9b-q8-closed,sealion3-9b-q8,closed,sumber-0014,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Bank Indonesia meluncurkan **7** pecahan uang Rupiah kertas Tahun Emisi 2022, yaitu:
+20261228-154804-sealion3-9b-q8-closed,sealion3-9b-q8,closed,sumber-0014,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Bank Indonesia meluncurkan **7** pecahan uang Rupiah kertas Tahun Emisi 2022, yaitu:
 
 * Rp1.000
 * Rp2.000

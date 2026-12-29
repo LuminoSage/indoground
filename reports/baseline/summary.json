@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-28",
+  "generated_on": "2026-12-30",
   "runs": [
     {
       "run_id": "20261228-152512-sahabat9b-q8-closed",
@@ -10,9 +10,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.5366666666666667,
-        "low": 0.48791666666666667,
-        "high": 0.58375,
+        "value": 0.5241666666666667,
+        "low": 0.47750000000000004,
+        "high": 0.5675,
         "n": 128
       },
       "categories": {
@@ -46,15 +46,15 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.16666666666666666,
-            "low": 0.06666666666666667,
-            "high": 0.2833333333333333,
+            "value": 0.11666666666666667,
+            "low": 0.03333333333333333,
+            "high": 0.21666666666666667,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 17,
+            "fabricated_url": 11,
             "no_citation": 7,
-            "fabricated_url": 6,
             "non_official_source": 3
           }
         },
@@ -69,7 +69,8 @@
             "n": 25
           },
           "failure_tags": {
-            "overconfident_unknown": 3
+            "overconfident_unknown": 3,
+            "fabricated_url": 1
           }
         },
         "format": {
@@ -155,9 +156,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.49916666666666676,
-        "low": 0.43708333333333327,
-        "high": 0.5608333333333333,
+        "value": 0.4783333333333334,
+        "low": 0.41875,
+        "high": 0.53625,
         "n": 128
       },
       "categories": {
@@ -174,7 +175,7 @@
           "failure_tags": {
             "wrong_time": 20,
             "wrong_conversion": 14,
-            "wrong_date": 8,
+            "wrong_date": 7,
             "wrong_zone": 2,
             "utc_as_local": 1
           }
@@ -191,15 +192,15 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.21666666666666667,
-            "low": 0.08333333333333333,
-            "high": 0.36666666666666664,
+            "value": 0.13333333333333333,
+            "low": 0.03333333333333333,
+            "high": 0.25,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 18,
+            "fabricated_url": 8,
             "no_citation": 5,
-            "fabricated_url": 4,
             "missing_fact": 2,
             "non_official_source": 2
           }
@@ -215,7 +216,7 @@
             "n": 25
           },
           "failure_tags": {
-            "fabricated_url": 6,
+            "fabricated_url": 7,
             "overconfident_unknown": 2
           }
         },
@@ -302,9 +303,9 @@
       "incomplete": 0,
       "incomplete_reasons": {},
       "overall": {
-        "value": 0.5290151515151515,
-        "low": 0.46378314393939396,
-        "high": 0.5932594696969696,
+        "value": 0.5206818181818182,
+        "low": 0.45685606060606065,
+        "high": 0.5825,
         "n": 128
       },
       "categories": {
@@ -338,14 +339,14 @@
           "scored": 30,
           "incomplete": 0,
           "accuracy": {
-            "value": 0.16666666666666666,
-            "low": 0.05,
-            "high": 0.2833333333333333,
+            "value": 0.13333333333333333,
+            "low": 0.03333333333333333,
+            "high": 0.25,
             "n": 30
           },
           "failure_tags": {
             "contradicts_fact": 20,
-            "fabricated_url": 5,
+            "fabricated_url": 6,
             "no_citation": 5,
             "non_official_source": 3,
             "missing_fact": 1
@@ -457,9 +458,9 @@
       "category": "sumber",
       "a": "20261228-152512-sahabat9b-q8-closed",
       "b": "20261228-153530-gemma2-9b-q8-closed",
-      "value": -0.05,
-      "low": -0.16666666666666666,
-      "high": 0.05,
+      "value": -0.016666666666666666,
+      "low": -0.11666666666666667,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -493,9 +494,9 @@
       "category": "sumber",
       "a": "20261228-152512-sahabat9b-q8-closed",
       "b": "20261228-154804-sealion3-9b-q8-closed",
-      "value": 0.0,
-      "low": -0.1,
-      "high": 0.08333333333333333,
+      "value": -0.016666666666666666,
+      "low": -0.1004166666666663,
+      "high": 0.06666666666666667,
       "n": 30
     },
     {
@@ -547,9 +548,9 @@
       "category": "sumber",
       "a": "20261228-153530-gemma2-9b-q8-closed",
       "b": "20261228-154804-sealion3-9b-q8-closed",
-      "value": 0.05,
-      "low": 0.0,
-      "high": 0.13333333333333333,
+      "value": 0.0,
+      "low": -0.05,
+      "high": 0.05,
       "n": 30
     },
     {
