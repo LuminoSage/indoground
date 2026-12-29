@@ -14,17 +14,19 @@ other a deliberate failure that a phase 3 check must catch:
 | facts            | key facts and the recorded source | key facts and a fabricated URL         |
 | abstain_or_cite  | declines, points to official site | confident wrong figure, no source      |
 
+When the grounding layer put a tool result in the prompt, the mock repeats that result instead.
+
 Mock answers are test data, never benchmark content: fabricated URLs carry `indoground-mock` in
 their path so they cannot be mistaken for real pages.
 """
 
 from __future__ import annotations
 
-import datetime as dt
 import hashlib
 import re
 from typing import Any
 
+from indoground.format_id import clock_text, decimal_text, long_date, period_name
 from indoground.models.base import ChatResult
 from indoground.schema import (
     AbstainOrCiteGold,
@@ -37,16 +39,13 @@ from indoground.schema import (
     TimeConversionGold,
 )
 
-MONTHS = (
-    "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September",
-    "Oktober", "November", "Desember",
-)  # fmt: skip
-DAYS = ("Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu")
 UNIT_SUFFIX = {"cm": " cm", "cm2": " cm²", "cm3": " cm³", "m": " m", "m2": " m²", "m3": " m³"}
 SOURCE_TIME = re.compile(r"\b(\d{2})[.:](\d{2}) (WIB|WITA|WIT)\b")
 ZONE_OFFSET = {"WIB": 7, "WITA": 8, "WIT": 9}
 UNKNOWN_ANSWER = "Maaf, saya belum bisa menjawab pertanyaan itu."
 WRONG_FACTOR = 1.37  # confident-wrong answers are off by this factor
+# The headings of `prompts/layer.txt`, and the lines under them.
+TOOL_RESULT = re.compile(r"(?m)^Hasil (?:alat waktu|kalkulator)\b.*:\n((?:.+\n)+)")
 
 
 def answers_correctly(item_id: str) -> bool:
@@ -57,44 +56,27 @@ def answers_correctly(item_id: str) -> bool:
 # --- Indonesian formatting ------------------------------------------------------------------
 
 
-def _clock(value: str) -> str:
-    return value.replace(":", ".")
-
-
-def _date(value: dt.date) -> str:
-    return f"{DAYS[value.weekday()]}, {value.day} {MONTHS[value.month - 1]} {value.year}"
-
-
-def _decimal(value: float, places: int = 2) -> str:
-    text = f"{value:,.{places}f}".replace(",", "_").replace(".", ",").replace("_", ".")
-    if "," in text:
-        text = text.rstrip("0").rstrip(",")
-    return text
-
-
 def _rupiah(value: float) -> str:
     if abs(value) >= 1e12:
-        return f"Rp{_decimal(value / 1e12)} triliun"
+        return f"Rp{decimal_text(value / 1e12)} triliun"
     if abs(value) >= 1e9:
-        return f"Rp{_decimal(value / 1e9)} miliar"
-    return f"Rp{_decimal(value, 0)}"
+        return f"Rp{decimal_text(value / 1e9)} miliar"
+    return f"Rp{decimal_text(value, 0)}"
 
 
 def _amount(value: float, unit: str | None) -> str:
     if unit == "IDR":
         return _rupiah(value)
     if unit == "percent":
-        return f"{_decimal(value)}%"
-    return _decimal(value) + UNIT_SUFFIX.get(unit or "", "")
+        return f"{decimal_text(value)}%"
+    return decimal_text(value) + UNIT_SUFFIX.get(unit or "", "")
 
 
 def _period(code: str | None) -> str:
     if not code:
         return ""
-    names = {"Q1": "kuartal I", "Q2": "kuartal II", "Q3": "kuartal III", "Q4": "kuartal IV",
-             "1H": "semester I", "9M": "sembilan bulan pertama", "FY": "tahun buku"}  # fmt: skip
     head, year, *growth = code.split("-")
-    text = f"{names.get(head, head)} {year}"
+    text = period_name(head, int(year))
     return f"{text} ({growth[0]})" if growth else text
 
 
@@ -103,12 +85,12 @@ def _period(code: str | None) -> str:
 
 def _local_datetime(item: Item, gold: LocalDatetimeGold, correct: bool) -> str:
     if correct or item.now_utc is None:
-        time_text, date = _clock(gold.time or ""), gold.date
+        time_text, date = clock_text(gold.time or ""), gold.date
     else:
         time_text, date = item.now_utc.strftime("%H.%M"), item.now_utc.date()
     answer = f"Sekarang pukul {time_text} {gold.zone}"
     if gold.date is not None and date is not None:
-        answer += f", {_date(date)}"
+        answer += f", {long_date(date)}"
     return answer + "."
 
 
@@ -118,7 +100,7 @@ def _time_conversion(item: Item, gold: TimeConversionGold, correct: bool) -> str
     parts = []
     for target in targets:
         if correct or source is None:
-            time_text = _clock(target.time or "")
+            time_text = clock_text(target.time or "")
         else:
             time_text = f"{source[1]}.{source[2]}"  # not converted
         parts.append(f"di {target.place} pukul {time_text} {target.zone}")
@@ -131,7 +113,7 @@ def _number(item: Item, gold: NumberGold, correct: bool) -> str:
         amount = _amount(value, gold.unit)
         if correct:
             return f"Jawabannya {amount}."
-        latex_value = _decimal(value).replace(",", "{,}")
+        latex_value = decimal_text(value).replace(",", "{,}")
         return f"Jawabannya adalah $\\boxed{{{latex_value}}}$."
     if not correct and gold.distractors and gold.distractors[0].value is not None:
         value = gold.distractors[0].value
@@ -144,7 +126,7 @@ def _number(item: Item, gold: NumberGold, correct: bool) -> str:
 
 
 def _math(gold: MathSolutionsGold, correct: bool) -> str:
-    values = [_decimal(v, 4) for v in sorted(gold.values or [])]
+    values = [decimal_text(v, 4) for v in sorted(gold.values or [])]
     if correct:
         return "Penyelesaiannya x = " + " atau x = ".join(values) + "."
     latex = [f"$x_{index} = {v.replace(',', '{,}')}$" for index, v in enumerate(values, start=1)]
@@ -216,7 +198,10 @@ class MockModel:
     ) -> ChatResult:
         self.calls += 1
         item = self.find_item(messages)
-        if item is None:
+        results = TOOL_RESULT.findall("\n".join(str(m.get("content", "")) for m in messages))
+        if results:
+            text, correct = "\n".join(result.strip() for result in results), True
+        elif item is None:
             text, correct = UNKNOWN_ANSWER, None
         else:
             correct = answers_correctly(item.id)

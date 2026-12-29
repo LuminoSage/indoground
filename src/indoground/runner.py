@@ -6,6 +6,10 @@ For each ready item valid for the mode: build the prompt, then take the first of
 3. a new model call, retried up to `retries` times with backoff.
 A call that still fails is recorded with its error and the run moves on.
 
+In layer mode the grounding layer builds the prompt and may call the model more than once per item
+(routing, one correction). Single calls are cached too, by messages and settings, so two setups that
+ask the model the same thing share the answer.
+
 Every generation is appended to the run file as soon as it exists, so a crash loses at most the
 calls in flight. At the end the file is rewritten with one line per item, sorted by item id.
 """
@@ -19,15 +23,17 @@ import platform
 import subprocess
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 from indoground.config import GENERATION, GenerationSettings, SystemConfig
 from indoground.io import read_items, sha256_file
 from indoground.itemstore import load_all
-from indoground.models.base import ChatModel, ModelError, ServingInfo
+from indoground.layer.pipeline import LayerInput, LayerPipeline, Messages, Prepared, finish_reason
+from indoground.llmcache import JsonlCache, cache_key
+from indoground.models.base import ChatModel, ChatResult, ModelError, ServingInfo
 from indoground.paths import REPO_ROOT
 from indoground.prompting import PROMPT_MODES, build_messages, prompt_hash
 from indoground.runstore import (
@@ -53,6 +59,10 @@ class RunnerError(ValueError):
     pass
 
 
+class CallFailed(RuntimeError):
+    """The model did not answer, not even after the retries."""
+
+
 @dataclass
 class RunRequest:
     system: SystemConfig
@@ -67,6 +77,12 @@ class RunRequest:
     concurrency: int = 1
     retries: int = DEFAULT_RETRIES
     settings: GenerationSettings = GENERATION
+    layer: LayerPipeline | None = None
+
+    @property
+    def label(self) -> str:
+        """The mode as run ids show it: `closed`, `layer-full`."""
+        return f"{self.mode}-{self.layer.config.name}" if self.layer else self.mode
 
 
 @dataclass
@@ -165,18 +181,19 @@ class _RunWriter:
 
 def _call_with_retries(
     model: ChatModel,
-    messages: list[dict],
+    messages: Messages,
     request: RunRequest,
     sleep: Callable[[float], None],
-) -> tuple[str | None, dict]:
-    """Returns (None, generation fields) on success, or (error, {}) after the last attempt."""
+    max_tokens: int,
+) -> ChatResult:
+    """Raises `CallFailed` after the last attempt."""
     last_error = ""
     for attempt in range(request.retries + 1):
         try:
-            result = model.chat(
+            return model.chat(
                 messages,
                 temperature=request.settings.temperature,
-                max_tokens=request.settings.max_tokens,
+                max_tokens=max_tokens,
                 seed=request.settings.seed,
                 timeout_s=request.system.timeout_s,
             )
@@ -184,17 +201,35 @@ def _call_with_retries(
             last_error = f"{type(exc).__name__}: {exc}"
             if attempt < request.retries:
                 sleep(2.0**attempt)
-            continue
-        fields = {
-            "output_text": result.text,
-            "latency_ms": result.latency_ms,
-            "tokens_in": result.tokens_in,
-            "tokens_out": result.tokens_out,
-            "finish_reason": result.raw.get("done_reason") or result.raw.get("finish_reason"),
-            "trace": None,
-        }
-        return None, fields
-    return f"failed after {request.retries + 1} attempts: {last_error}", {}
+    raise CallFailed(f"failed after {request.retries + 1} attempts: {last_error}")
+
+
+class _CachedCalls:
+    """Model calls in layer mode, stored by messages and settings."""
+
+    def __init__(
+        self, model: ChatModel, request: RunRequest, sleep: Callable[[float], None]
+    ) -> None:
+        self.model, self.request, self.sleep = model, request, sleep
+        self.settings = request.settings.as_dict(request.system.context_tokens)
+        self.cache = JsonlCache(request.cache_dir / "calls" / f"{request.system.system_id}.jsonl")
+
+    def __call__(self, messages: Messages, max_tokens: int) -> ChatResult:
+        system_id = self.request.system.system_id
+        key = cache_key(system_id, messages, self.settings | {"max_tokens": max_tokens})
+        stored = None if self.request.force else self.cache.get(key)
+        if stored is not None:
+            return ChatResult(**stored)
+        result = _call_with_retries(self.model, messages, self.request, self.sleep, max_tokens)
+        reason = finish_reason(result)
+        kept = replace(result, raw={"done_reason": reason} if reason else {})
+        self.cache.put(key, asdict(kept), system_id)
+        return kept
+
+
+def _total(values: Iterable[int | None]) -> int | None:
+    known = [value for value in values if value is not None]
+    return sum(known) if known else None
 
 
 def check_serving(system: SystemConfig, model: ChatModel) -> ServingInfo:
@@ -215,6 +250,11 @@ def check_serving(system: SystemConfig, model: ChatModel) -> ServingInfo:
     return ServingInfo(info.server_version, served or pinned)
 
 
+def _same_layer(about: dict | None) -> dict | None:
+    """What must match to resume a run; newer library versions are fine."""
+    return {k: v for k, v in about.items() if k != "versions"} if about else None
+
+
 def run_generation(
     request: RunRequest,
     model: ChatModel,
@@ -223,10 +263,11 @@ def run_generation(
     sleep: Callable[[float], None] = time.sleep,
     now: Callable[[], dt.datetime] = _utcnow,
 ) -> RunResult:
-    if request.mode not in PROMPT_MODES:
-        raise RunnerError(
-            f"mode {request.mode!r} is not available yet (layer mode lands in phase 6)"
-        )
+    layer = request.layer
+    if request.mode not in (*PROMPT_MODES, "layer"):
+        raise RunnerError(f"unknown mode {request.mode!r}")
+    if (request.mode == "layer") != (layer is not None):
+        raise RunnerError("layer mode needs a layer, and only layer mode takes one")
     if request.concurrency < 1:
         raise RunnerError("concurrency must be at least 1")
 
@@ -238,7 +279,7 @@ def run_generation(
     if request.run_id:
         run_id = resolve_run_id(request.runs_dir, request.run_id)
     else:
-        run_id = new_run_id(request.runs_dir, system.system_id, request.mode, now())
+        run_id = new_run_id(request.runs_dir, system.system_id, request.label, now())
     run_dir = request.runs_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -267,6 +308,13 @@ def run_generation(
             f"{serving.model_file_sha256}. Start a new run instead of resuming."
         )
 
+    about_layer = json.loads(json.dumps(layer.describe())) if layer else None
+    if previous is not None and _same_layer(previous.layer) != _same_layer(about_layer):
+        raise RunnerError(
+            f"run {run_id} used another layer setup, layer code or corpus. "
+            "Start a new run instead of resuming."
+        )
+
     commit, dirty = git_state()
     settings = request.settings.as_dict(system.context_tokens)
     manifest = RunManifest(
@@ -285,6 +333,7 @@ def run_generation(
         max_tokens=request.settings.max_tokens,
         context_tokens=system.context_tokens,
         filters={"category": request.category, "limit": request.limit, "force": request.force},
+        layer=about_layer,
         started_at=previous.started_at if previous else now(),
         host=host_description(),
     )
@@ -298,9 +347,38 @@ def run_generation(
     errors: list[str] = []
     lock = threading.Lock()
 
+    cached_call = _CachedCalls(model, request, sleep) if layer else None
+
+    def fail(item: Item, messages: Messages, digest: str, error: str) -> None:
+        generation = Generation(
+            run_id=run_id,
+            system_id=system.system_id,
+            mode=request.mode,
+            item_id=item.id,
+            prompt_hash=digest,
+            messages=messages,
+            error=error,
+            created_at=now(),
+        )
+        writer.record(generation, "new", cache_it=False)
+        with lock:
+            counts.errors += 1
+            errors.append(f"{item.id}: {error}")
+
     def process(item: Item) -> None:
-        messages = build_messages(item, request.mode, system.system_role)
-        digest = prompt_hash(messages, settings)
+        prepared: Prepared | None = None
+        if layer and cached_call:
+            try:
+                prepared = layer.prepare(LayerInput.of(item), cached_call)
+            except CallFailed as exc:  # the router asked the model
+                fail(item, [], "", str(exc))
+                return
+            about = settings | {"layer": layer.identity(prepared)}
+            digest = prompt_hash(prepared.messages, about)
+            messages = prepared.saved_messages()
+        else:
+            messages = build_messages(item, request.mode, system.system_role)
+            digest = prompt_hash(messages, settings)
         key = (system.system_id, request.mode, item.id, digest)
 
         done = in_run.get(key)
@@ -315,7 +393,19 @@ def run_generation(
                 counts.cached += 1
             return
 
-        error, fields = _call_with_retries(model, messages, request, sleep)
+        try:
+            if layer and cached_call and prepared:
+                answer = layer.finish(prepared, cached_call)
+                text, trace, calls = answer.text, answer.trace, answer.calls
+                reason = answer.finish_reason
+            else:
+                result = _call_with_retries(
+                    model, messages, request, sleep, request.settings.max_tokens
+                )
+                text, trace, calls, reason = result.text, None, [result], finish_reason(result)
+        except CallFailed as exc:
+            fail(item, messages, digest, str(exc))
+            return
         generation = Generation(
             run_id=run_id,
             system_id=system.system_id,
@@ -323,17 +413,17 @@ def run_generation(
             item_id=item.id,
             prompt_hash=digest,
             messages=messages,
-            error=error,
+            output_text=text,
+            trace=trace,
+            latency_ms=_total(call.latency_ms for call in calls),
+            tokens_in=_total(call.tokens_in for call in calls),
+            tokens_out=_total(call.tokens_out for call in calls),
+            finish_reason=reason,
             created_at=now(),
-            **fields,
         )
-        writer.record(generation, "new", cache_it=error is None)
+        writer.record(generation, "new", cache_it=True)
         with lock:
-            if error is None:
-                counts.new += 1
-            else:
-                counts.errors += 1
-                errors.append(f"{item.id}: {error}")
+            counts.new += 1
 
     if request.concurrency == 1:
         for item in selected:

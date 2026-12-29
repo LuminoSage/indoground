@@ -22,8 +22,6 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-import anthropic
-
 from indoground.models.base import ChatResult, ModelError
 
 
@@ -76,6 +74,8 @@ class AnthropicModel:
         if self._client is None:
             # Credentials resolve from the environment (ANTHROPIC_API_KEY or an `ant auth login`
             # profile); nothing is read or stored here.
+            import anthropic  # takes seconds to load, and most commands never call it
+
             self._client = anthropic.Anthropic(max_retries=self._max_retries)
         return self._client
 
@@ -88,6 +88,8 @@ class AnthropicModel:
         seed: int | None,
         timeout_s: float,
     ) -> ChatResult:
+        import anthropic
+
         del temperature, seed  # not sent; see the module docstring
         self.guard.check()
 

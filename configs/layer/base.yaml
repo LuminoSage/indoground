@@ -1,0 +1,9 @@
+# No layer: the same prompts as closed and context mode, for comparison (SPEC 11).
+layer:
+  clock: false
+  retrieval: false
+  period_guard: false
+  verifier: false
+  formatter: false
+  top_k: 5
+  max_retries: 1

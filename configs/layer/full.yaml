@@ -1,0 +1,9 @@
+# The whole layer.
+layer:
+  clock: true
+  retrieval: true
+  period_guard: true
+  verifier: true
+  formatter: true
+  top_k: 5
+  max_retries: 1

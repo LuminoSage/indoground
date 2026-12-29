@@ -1,0 +1,11 @@
+# The sentence checker of the grounding layer (SPEC 11 step 6). Looked up 2026-12-29:
+#   https://huggingface.co/w11wo/indonesian-roberta-base-indonli (MIT, 499 MB, last changed 2023-05-02)
+# The model card reports 60.7% accuracy on IndoNLI's expert test set. SPEC 11 gives about 74% on
+# the lay test set. It only rejects sentences, and only when it is confident.
+model: w11wo/indonesian-roberta-base-indonli
+revision: dfb71b89540eea069f1479e9bbfcfa773a44df2c
+model_file_sha256: b6d5ee1e478262a1fe0f644f5f19a03b85e418cdafddebe2726889ae02e0bb53  # model.safetensors
+max_tokens: 512          # the model has 514 positions
+contradiction: 0.9       # reject a sentence only at this confidence or above
+window_sentences: 3      # a 350-word passage is longer than the model can read at once
+windows: 3               # how many parts of the passages to compare, closest first

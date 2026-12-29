@@ -23,8 +23,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# The verifier's dependencies (SPEC 16) are added in phase 6.
-layer = []
+# The NLI model of the layer's verifier (SPEC 11). Only real layer runs need it; tests and the mock
+# do not. The torch floor is the one transformers 5.27.1 asks for (PyPI, 2026-12-29).
+layer = ["transformers>=4.45", "torch>=2.6"]
 
 [project.scripts]
 indoground = "indoground.cli:app"

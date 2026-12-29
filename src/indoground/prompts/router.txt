@@ -1,0 +1,10 @@
+Kelompokkan pertanyaan pengguna berikut ke satu jenis:
+- waktu: menanyakan jam atau tanggal di suatu tempat
+- keuangan: menanyakan angka laporan keuangan perusahaan
+- hitungan: soal hitungan yang semua angkanya ada di pertanyaan
+- fakta: menanyakan fakta, aturan, atau data yang perlu sumber resmi
+- umum: obrolan, saran, atau permintaan menulis
+
+Pertanyaan: {question}
+
+Jawab dengan satu kata saja: waktu, keuangan, hitungan, fakta, atau umum.

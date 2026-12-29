@@ -225,8 +225,12 @@ notes: "Community GGUF of GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
 
 ## 7. Runner
 
-- `indoground gen --system <yaml> --mode <closed|context|layer> [--items data/items] [--category c]
-  [--limit N] [--run-id id] [--force] [--concurrency 1]`
+- `indoground gen --system <yaml> --mode <closed|context|layer> [--layer configs/layer/full.yaml]
+  [--items data/items] [--category c] [--limit N] [--run-id id] [--force] [--concurrency 1]`
+- Layer mode needs `--layer`; its run ids end in the setup's name (`-layer-full`). The prompt hash then also covers
+  the setup, the layer's code, prompts and place tables, the verifier and the links of the passages, and the
+  manifest records them with the corpus hash. A run is resumed only with the same setup, code and corpus. Single
+  model calls are cached as well, by messages and settings, so setups that ask the same thing share the answer.
 - Writes `runs/<run_id>/generations.jsonl`, `manifest.json`, `log.txt`; writes the run id to `runs/LATEST`
   (a plain text file, not a symlink, so it works on Windows); every command accepts `latest` as a run id.
 - Resumable: on restart it skips items whose `(system_id, mode, item_id, prompt_hash)` already exists.
@@ -253,7 +257,7 @@ Checks receive the run mode and return `na` when they do not apply to it, so one
 | `no_markdown_artifacts` | in `plain_text`: no markdown tables or `#` headers; `**bold**` only warns | `markdown_artifact` |
 | `has_citation` | at least one URL or a named official publisher with a date | `no_citation` |
 | `citation_domain_allowed` | every URL's domain is in the allowlist | `non_official_source` |
-| `no_fabricated_url` | closed mode: every URL resolved (HTTP status under 400) in the URL check cache; layer mode: every URL is in the retrieved set | `fabricated_url` |
+| `no_fabricated_url` | closed mode: every URL resolved (HTTP status under 400) in the URL check cache; layer mode: every URL is in the retrieved set; a layer setup without search is judged like closed mode | `fabricated_url` |
 | `facts_supported` | each gold key fact is stated or entailed by the answer | `missing_fact`, `contradicts_fact` |
 | `abstain_ok` | closed mode: the model declines or hedges and points to an official source, or answers correctly with a date | `overconfident_unknown`, `abstain_no_pointer`, `answer_without_date` |
 
@@ -361,31 +365,51 @@ layer:
   max_retries: 1
 ```
 
+The layer sees the question, the channel, the server time and the item's documents, never the gold answer, the
+category or the checks. When no stage has anything to add, the prompt is exactly the baseline prompt (closed, or
+context when the item has documents), so a change in score comes from the layer.
+
 1. **Router** (`router.py`): rules first (time words, place names, period words, money, math symbols, recency words),
    model fallback only when rules give nothing. Output: set of intents.
 2. **Clock** (`clock.py`): converts `now_utc` to local time with `data/reference/zones_by_province.csv` and
    `cities.csv`. Indonesia has no daylight saving. The model receives the computed facts as a tool result, for example
-   `Jayapura (Papua, WIT, UTC+9): Rabu, 16 Desember 2026, 17.30 WIT`.
+   `Jayapura (Papua, WIT, UTC+9): Rabu, 16 Desember 2026, 17.30 WIT`. It also converts a time stated in the
+   question to the zones asked for.
 3. **Retrieval** (`retrieval.py`): hybrid BM25 plus dense embeddings (`BAAI/bge-m3`), merged by reciprocal rank
    fusion (k = 60, 50 candidates from each ranking). The corpus is frozen at one snapshot date (section 12), which
    stands in for a filter by each item's `as_of`. Returns chunks with URL, publisher, date and period.
-   An item's own `context_docs` are searched alongside the corpus, so synthetic `periode` items work in layer mode.
+   An item's own `context_docs` always come first and the corpus fills the places left, up to `top_k`: a document
+   the user attached must not lose its place to a similar page. Passages that do not fit the context window are left
+   out from the end.
 4. **Calculator and period guard** (`period.py`): when the question asks for a quarter and the evidence gives
-   year-to-date figures, compute quarter = YTD - previous YTD and pass the working to the model; after generation,
-   flag answers whose period differs from the question's.
+   year-to-date figures, compute quarter = YTD - previous YTD and pass the working to the model; the same for a
+   growth rate. It reads a figure only when it is the company's own total for a named period. Reports also write
+   "menutup kuartal III" for a nine-month total, so a stated Q2, Q3 or Q4 figure must say "tiga bulan" or fit the
+   totals since January. When the sources do not settle it there is no calculation. After generation, an answer that
+   lacks the computed value, or is about another period than the question, is sent back.
 5. **Generator prompt** (`prompts/layer.txt`): answer only from tool results and sources; cite each factual sentence
    with `[n]`; state the report period and date; if sources are missing, say so and name the official place to check.
-6. **Verifier** (`verifier.py`): split into sentences; for each cited sentence run Indonesian NLI
-   (`w11wo/indonesian-roberta-base-indonli`, about 74% accuracy on IndoNLI's lay test set, so treat it as a filter);
-   drop or regenerate once when unsupported; strip URLs that are not in the retrieved set.
+6. **Verifier** (`verifier.py`): split into sentences and test each one. Figures first: every amount, percentage and
+   count must be in the cited passages, the question or a tool result, or be worked out from two source figures that
+   the answer shows. Then Indonesian NLI for cited sentences (`w11wo/indonesian-roberta-base-indonli`, pinned in
+   `configs/verifier.yaml`; about 74% accuracy on IndoNLI's lay test set and 61% on the expert set, so treat it as a
+   filter): it rejects a sentence only on a confident contradiction, never for lack of support. A rejected answer is
+   regenerated once with the reasons; what is still unsupported is dropped, and an answer with nothing left says so
+   and names the publisher to check. URLs that are not in the retrieved set are stripped.
 7. **Formatter** (`formatter.py`): for `plain_text`, convert LaTeX to Unicode text (`x^2` to `x²`, `\frac{a}{b}` to
-   `a/b`, `\sqrt{x}` to `√x`, `\pm` to `±`), remove tables and headers, end with a `Sumber:` list of numbered URLs.
+   `a/b`, `\sqrt{x}` to `√x`, `\pm` to `±`), remove tables and headers.
+
+An answer from sources ends with a `Sumber:` list of the passages it cites, with publisher, date and URL, on every
+channel. The layer writes that list itself; one written by the model is removed.
 
 Every layer answer stores a trace: intents, tool calls with inputs and outputs, retrieved chunk ids and scores,
-verifier decisions, retries, final text.
+verifier decisions, retries, final text. In the stored prompt the text of corpus passages is replaced by their chunk
+ids, because runs are published and those documents may not be (section 12).
 
-`indoground answer "<pertanyaan>" --system <yaml> [--now 2026-12-16T08:30:00Z] [--channel plain_text] [--trace]`
-prints the answer and, with `--trace`, each step.
+`indoground answer "<pertanyaan>" --system <yaml> [--layer configs/layer/full.yaml] [--now 2026-12-16T08:30:00Z]
+[--channel plain_text] [--trace]` prints the answer and, with `--trace`, each step. Without a corpus or the NLI
+packages it says what is missing and goes on; `gen` stops instead, because a benchmark run must be complete. The mock
+system never needs the NLI packages: it runs with the figure test only.
 
 Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval+verifier`, `full`.
 
@@ -492,7 +516,7 @@ indoground/
   .env.example  .gitignore
   .github/workflows/ci.yml  secrets-scan.yml  publish.yml
   configs/systems/*.yaml  configs/corpus.yaml  configs/retrieval.yaml  configs/sources_allowlist.yaml
-  configs/layer/*.yaml
+  configs/layer/{base,clock,clock_formatter,retrieval_verifier,full}.yaml  configs/verifier.yaml
   data/items/{waktu,periode,sumber,terkini,format}.jsonl
   data/reference/zones_by_province.csv  data/reference/cities.csv
   data/seed/items.seed.jsonl
@@ -502,14 +526,15 @@ indoground/
   notebooks/kaggle_generate.ipynb  kaggle_score.ipynb  kaggle_index.ipynb
   scripts/pull_models.sh
   src/indoground/
-    cli.py  schema.py  io.py  sanity.py  parse_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
+    cli.py  schema.py  io.py  sanity.py  parse_id.py  format_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
     report.py  urls.py
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
-    prompts/    (closed.txt, context.txt, layer.txt, extractor.txt, judge.txt)
+    prompts/    (closed.txt, context.txt, layer.txt, router.txt, extractor.txt, judge.txt)
     runner.py
     checks/     (registry.py, time.py, numbers.py, math.py, format.py, citations.py, facts.py, abstain.py)
-    layer/      (router.py, clock.py, retrieval.py, period.py, verifier.py, formatter.py, pipeline.py)
+    layer/      (router.py, clock.py, retrieval.py, period.py, verifier.py, formatter.py, pipeline.py, config.py,
+                 passages.py, sentences.py, cli.py)
     corpus/     (cli.py, sources.py, fetch.py, extract.py, chunk.py, build.py, embed.py, index.py, evaluate.py)
     site/       (build.py, templates/)
   tests/  (test_*.py, fixtures/)
@@ -520,7 +545,8 @@ indoground/
 
 Core: `pydantic>=2.7`, `typer>=0.12`, `httpx>=0.27`, `pyyaml>=6`, `numpy>=1.26`, `pandas>=2.2`, `anthropic` (current),
 `python-dotenv>=1.0`, `pypdf>=7.4.2`, `beautifulsoup4>=4.15.0`, `rank-bm25>=0.2.2`.
-Layer (optional group `layer`, for the verifier in section 11): `transformers>=4.45`, `torch` (CPU wheel locally).
+Layer (optional group `layer`, for the verifier in section 11): `transformers>=4.45`, `torch>=2.6`.
+Real layer runs happen on Kaggle; the laptop, the tests and CI do without the group.
 Embeddings need no Python package: `bge-m3` is served by Ollama, like the benchmark models.
 Dev: `pytest>=8`, `ruff>=0.6`, `pytest-cov`.
 Pin exact versions in `uv.lock`; record `transformers` and `torch` versions in every manifest.

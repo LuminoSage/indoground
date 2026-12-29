@@ -559,6 +559,118 @@ def parse_period(text: str | None) -> tuple[str | None, str | None]:
     return base, growth
 
 
+@dataclass(frozen=True)
+class ParsedPeriod:
+    """A report period named in a text: `code` is Q1-Q4, 1H, 2H, 9M or FY."""
+
+    code: str
+    year: int | None
+    start: int
+    end: int
+    text: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.code}-{self.year}" if self.year else self.code
+
+
+_PERIOD_YEAR = r"(?:,?\s+(?:tahun\s+(?:buku\s+)?)?(?P<y>(?:19|20)\d{2})\b)?"
+_CODE_YEAR = r"(?:(?:\s+|-)(?P<y>20\d{2})\b|'?(?P<yy>\d{2})\b|(?![\w]))"
+_QUARTER_END = {"maret": 1, "juni": 2, "september": 3, "desember": 4}
+_MONTH_RANGES = {
+    (1, 3): "Q1", (4, 6): "Q2", (7, 9): "Q3", (10, 12): "Q4",
+    (1, 6): "1H", (7, 12): "2H", (1, 9): "9M", (1, 12): "FY",
+}  # fmt: skip
+_UP_TO_QUARTER = {1: "Q1", 2: "1H", 3: "9M", 4: "FY"}
+_NAMED_QUARTER = re.compile(
+    r"(?i)\b(?P<upto>(?:hingga|sampai(?:\s+dengan)?|s\.d\.|s/d)\s+(?:akhir\s+)?)?"
+    r"(?:kuartal|triwulan|kwartal)\s*(?:ke-?\s*)?"
+    rf"(?P<q>iv|iii|ii|i|[1-4]|pertama|kedua|ketiga|keempat)\b{_PERIOD_YEAR}"
+)
+_CODED_QUARTER = re.compile(rf"\b(?:Q(?P<q>[1-4])|(?P<q2>[1-4])Q){_CODE_YEAR}")
+_CODED_SPAN = re.compile(rf"\b(?P<code>9M|1H|H1|6M|2H|H2|FY){_CODE_YEAR}")
+_NAMED_SPANS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(rf"(?i)\b(?:{words})\b{_PERIOD_YEAR}"), code)
+    for words, code in (
+        (r"(?:sembilan|9)\s+bulan(?:\s+pertama)?(?!\s+(?:yang\s+)?berakhir)", "9M"),
+        (r"(?:semester|paruh)\s+(?:i|1|pertama)|(?:enam|6)\s+bulan\s+pertama", "1H"),
+        (r"(?:semester|paruh)\s+(?:ii|2|kedua)", "2H"),
+        (r"setahun\s+penuh|tahun\s+penuh|sepanjang\s+tahun|tahun\s+buku", "FY"),
+    )
+)
+_MONTHS_ENDED = re.compile(
+    r"(?i)\b(?P<n>tiga|enam|sembilan|dua\s+belas|3|6|9|12)\s+bulan\s+(?:yang\s+)?berakhir\s+"
+    r"(?:pada\s+)?(?:tanggal\s+)?\d{1,2}\s+(?P<mon>maret|juni|september|desember)"
+    r"(?:\s+(?P<y>20\d{2})\b)?"
+)
+_MONTH_RANGE = re.compile(
+    rf"(?i)\b(?P<a>{_MONTH_ALT})\b(?:\s+(?P<y1>20\d{{2}}))?\s*"
+    rf"(?:[-–—]|sampai(?:\s+dengan)?|hingga|s\.d\.|s/d)\s*(?P<b>{_MONTH_ALT})\b"
+    r"(?:\s+(?P<y>20\d{2})\b)?"
+)
+_SAME_PERIOD = re.compile(r"^\s*(?:saja|aja)?\s*(?:,\s*(?:yaitu|yakni)\s+|\()\s*$", re.I)
+
+
+def _year_of(match: re.Match[str]) -> int | None:
+    groups = match.groupdict()
+    if groups.get("y"):
+        return int(groups["y"])
+    if groups.get("y1"):
+        return int(groups["y1"])
+    return 2000 + int(groups["yy"]) if groups.get("yy") else None
+
+
+def _period_matches(text: str) -> Iterable[tuple[str, re.Match[str]]]:
+    for match in _MONTHS_ENDED.finditer(text):
+        months = {"tiga": 3, "enam": 6, "sembilan": 9}.get(match["n"].lower())
+        months = months or (int(match["n"]) if match["n"].isdigit() else 12)
+        quarter = _QUARTER_END[match["mon"].lower()]
+        code = f"Q{quarter}" if months == 3 else _UP_TO_QUARTER[quarter]
+        if months in (3, quarter * 3):
+            yield code, match
+    for match in _MONTH_RANGE.finditer(text):
+        code = _MONTH_RANGES.get((MONTHS[match["a"].lower()], MONTHS[match["b"].lower()]))
+        if code:
+            yield code, match
+    for match in _NAMED_QUARTER.finditer(text):
+        raw = match["q"].lower()
+        quarter = _ROMAN.get(raw) or int(raw)
+        yield (_UP_TO_QUARTER[quarter] if match["upto"] else f"Q{quarter}"), match
+    for match in _CODED_QUARTER.finditer(text):
+        yield f"Q{match['q'] or match['q2']}", match
+    for match in _CODED_SPAN.finditer(text):
+        yield {"H1": "1H", "6M": "1H", "H2": "2H"}.get(match["code"], match["code"]), match
+    for pattern, code in _NAMED_SPANS:
+        for match in pattern.finditer(text):
+            yield code, match
+
+
+def find_periods(text: str) -> list[ParsedPeriod]:
+    """Every report period named in the text, in order: "kuartal III 2026", "9M26", "Juli sampai
+    September 2026", "tiga bulan yang berakhir 30 September 2026".
+
+    Months in brackets explain the words before them, so "triwulan II 2026 (Januari–Juni)" is one
+    mention, of the half year. "Hingga triwulan III" counts from January.
+    """
+    text = normalize_text(text)
+    found: list[ParsedPeriod] = []
+    taken: list[Span] = []
+    for code, match in _period_matches(text):
+        if not _overlaps(match.span(), taken):
+            taken.append(match.span())
+            found.append(ParsedPeriod(code, _year_of(match), *match.span(), match[0]))
+    merged: list[ParsedPeriod] = []
+    for period in sorted(found, key=lambda p: p.start):
+        before = merged[-1] if merged else None
+        if before and _SAME_PERIOD.match(text[before.end : period.start]):
+            code = before.code if period.code == before.code else period.code
+            span = (before.start, period.end)
+            merged[-1] = ParsedPeriod(code, period.year or before.year, *span, text[slice(*span)])
+        else:
+            merged.append(period)
+    return merged
+
+
 # --- Named sources --------------------------------------------------------------------------
 
 _CITE_BEFORE = re.compile(

@@ -1,0 +1,9 @@
+# Clock tool, and plain text for channels that render no Markdown or LaTeX.
+layer:
+  clock: true
+  retrieval: false
+  period_guard: false
+  verifier: false
+  formatter: true
+  top_k: 5
+  max_retries: 1

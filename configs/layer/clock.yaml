@@ -1,0 +1,9 @@
+# Clock tool only.
+layer:
+  clock: true
+  retrieval: false
+  period_guard: false
+  verifier: false
+  formatter: false
+  top_k: 5
+  max_retries: 1

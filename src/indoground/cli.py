@@ -38,12 +38,17 @@ from indoground.itemstore import (
     replace_generated,
 )
 from indoground.judge import JUDGE_EFFORT, JUDGE_MODEL, JUDGE_SCHEMA, Judge
+from indoground.layer.cli import CorpusDirOption, LayerOption, answer
+from indoground.layer.config import load_layer_config
+from indoground.layer.pipeline import build_pipeline
+from indoground.layer.verifier import NliError
 from indoground.llmcache import JsonlCache
 from indoground.models import build_model
 from indoground.models.anthropic import AnthropicModel, SpendGuard, SpendLimitReached
 from indoground.models.kaggle import KaggleModel, missing_variables
 from indoground.paths import (
     ALLOWLIST_FILE,
+    CORPUS_DIR,
     ENV_FILE,
     EXTRACT_CACHE_FILE,
     GENERATION_CACHE_DIR,
@@ -213,6 +218,7 @@ MODES = ("closed", "context", "layer")
 def gen(
     system: Annotated[Path, typer.Option("--system", help="System config YAML.")],
     mode: Annotated[str, typer.Option("--mode", help="closed, context or layer.")],
+    layer: LayerOption = None,
     items: Annotated[Path, typer.Option("--items", help="Items folder or JSONL file.")] = ITEMS_DIR,
     category: Annotated[str | None, typer.Option("--category", help="Only this category.")] = None,
     limit: Annotated[int | None, typer.Option("--limit", min=1, help="First N items.")] = None,
@@ -229,18 +235,27 @@ def gen(
     cache_dir: Annotated[
         Path, typer.Option("--cache-dir", help="Generation cache folder.")
     ] = GENERATION_CACHE_DIR,
+    corpus_dir: CorpusDirOption = CORPUS_DIR,
 ) -> None:
     """Generate model outputs for one system and mode (SPEC 7)."""
     if mode not in MODES:
         typer.echo(f"unknown mode {mode!r}; choose from {', '.join(MODES)}", err=True)
         raise typer.Exit(code=2)
-    if mode == "layer":
-        typer.echo("layer mode is not available yet; it lands in phase 6", err=True)
+    if (mode == "layer") != (layer is not None):
+        typer.echo(
+            "--mode layer needs --layer, for example --layer configs/layer/full.yaml"
+            if layer is None
+            else f"--layer only goes with --mode layer, not {mode}",
+            err=True,
+        )
         raise typer.Exit(code=2)
     try:
         config = load_system_config(system)
         every_item = load_items(items)
         model = build_model(config, every_item)
+        pipeline = None
+        if layer is not None:
+            pipeline = build_pipeline(load_layer_config(layer), config, corpus_dir=corpus_dir)
         request = RunRequest(
             system=config,
             mode=mode,
@@ -252,9 +267,10 @@ def gen(
             run_id=run_id,
             force=force,
             concurrency=concurrency,
+            layer=pipeline,
         )
         result = run_generation(request, model, items=every_item)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, NliError) as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     typer.echo(summarize(result))
@@ -263,6 +279,9 @@ def gen(
         typer.echo(f"  error {line}")
     if len(result.errors) > 10:
         typer.echo(f"  ... and {len(result.errors) - 10} more (see log.txt)")
+
+
+app.command("answer")(answer)
 
 
 # --- sanity ---------------------------------------------------------------------------------
@@ -558,7 +577,6 @@ app.add_typer(corpus_app, name="corpus")
 
 # Subcommand name -> help text. Order is the order shown in --help.
 STUB_COMMANDS: dict[str, str] = {
-    "answer": "Answer one question with the grounding layer.",
     "label": "Export items for manual labelling and measure agreement.",
     "site": "Build the static results site.",
 }

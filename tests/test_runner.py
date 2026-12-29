@@ -175,9 +175,9 @@ def test_concurrency_gives_the_same_outputs(tmp_path: Path) -> None:
     assert texts[0] == texts[1]
 
 
-def test_layer_mode_is_not_available_yet(tmp_path: Path) -> None:
-    with pytest.raises(RunnerError, match="phase 6"):
-        _run(tmp_path, CountingMock(), mode="layer")
+def test_unknown_mode(tmp_path: Path) -> None:
+    with pytest.raises(RunnerError, match="unknown mode"):
+        _run(tmp_path, CountingMock(), mode="chatty")
 
 
 def test_cannot_resume_a_run_of_another_system(tmp_path: Path) -> None:

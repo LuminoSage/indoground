@@ -406,6 +406,8 @@ class RunManifest(_Model):
     max_tokens: int
     context_tokens: int
     filters: dict[str, Any] = Field(default_factory=dict)
+    # Layer mode: the setup, a hash of the layer's code, the corpus and the verifier (SPEC 11).
+    layer: dict[str, Any] | None = None
     counts: RunCounts = Field(default_factory=RunCounts)
     started_at: dt.datetime
     finished_at: dt.datetime | None = None

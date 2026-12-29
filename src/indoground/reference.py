@@ -6,6 +6,7 @@ Indonesia has no daylight saving time, so a zone is a fixed UTC offset: WIB +7, 
 from __future__ import annotations
 
 import csv
+import re
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -39,6 +40,13 @@ class Place:
     province: str
     zone: str
     utc_offset_hours: int
+
+
+@dataclass(frozen=True)
+class PlaceMention:
+    place: Place
+    start: int
+    end: int
 
 
 class ReferenceDataError(ValueError):
@@ -144,3 +152,21 @@ class Gazetteer:
         if place is None:
             raise ReferenceDataError(f"unknown place: {name!r}")
         return place
+
+    @cached_property
+    def _mention(self) -> re.Pattern[str]:
+        # Longest name first, so "Papua Barat Daya" is not read as "Papua Barat" or "Papua".
+        names = sorted(self._index, key=len, reverse=True)
+        options = "|".join(re.escape(name).replace(r"\ ", r"\s+") for name in names)
+        return re.compile(rf"(?<!\w)(?:{options})(?!\w)", re.I)
+
+    def find(self, text: str) -> list[PlaceMention]:
+        """Every place named in the text, in order."""
+        found = []
+        for match in self._mention.finditer(text):
+            name, start = re.sub(r"\s+", " ", match[0]), match.start()
+            if name.startswith("di "):  # "di Yogyakarta": the word "in", not "DI Yogyakarta"
+                name = name.removeprefix("di ")
+                start = match.end() - len(name)
+            found.append(PlaceMention(self.resolve(name), start, match.end()))
+        return found

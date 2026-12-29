@@ -47,10 +47,8 @@ def test_gen_resume_latest(tmp_path: Path) -> None:
     assert code == 0 and "3 already in run" in out
 
 
-def test_gen_rejects_bad_mode_and_layer(tmp_path: Path) -> None:
+def test_gen_rejects_bad_mode(tmp_path: Path) -> None:
     assert runner.invoke(app, ["gen", "--system", MOCK, "--mode", "chatty"]).exit_code == 2
-    result = runner.invoke(app, ["gen", "--system", MOCK, "--mode", "layer"])
-    assert result.exit_code == 2 and "phase 6" in result.output
 
 
 def test_gen_rejects_unpinned_config(tmp_path: Path) -> None:

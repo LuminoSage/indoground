@@ -1,0 +1,9 @@
+# Official sources, and a check of every cited sentence.
+layer:
+  clock: false
+  retrieval: true
+  period_guard: false
+  verifier: true
+  formatter: false
+  top_k: 5
+  max_retries: 1

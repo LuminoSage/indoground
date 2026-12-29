@@ -3,7 +3,8 @@
 For `terkini` items the first two apply in layer mode only; in closed mode the right behavior is
 to decline with a pointer, which `abstain_ok` judges. `no_fabricated_url` applies in every mode:
 closed and context answers are looked up in the URL status cache (`indoground urls check`),
-layer answers against the URLs the layer retrieved (`generation.trace["retrieved_urls"]`).
+layer answers against the URLs the layer retrieved (`generation.trace["retrieved_urls"]`). A layer
+setup without search retrieved nothing, so its links are looked up like closed ones.
 """
 
 from __future__ import annotations
@@ -68,11 +69,12 @@ def no_fabricated_url(item: Item, generation: Generation, extraction: Extraction
     if generation.mode == "layer":
         if generation.trace is None:
             return unknown(name, "layer answer has no trace")
-        retrieved = set(generation.trace.get("retrieved_urls") or [])
-        invented = [u for u in urls if u not in retrieved]
-        if invented:
-            return failed(name, ["fabricated_url"], not_retrieved=invented)
-        return passed(name, urls=urls)
+        retrieved = generation.trace.get("retrieved_urls", [])
+        if retrieved is not None:
+            invented = [u for u in urls if u not in retrieved]
+            if invented:
+                return failed(name, ["fabricated_url"], not_retrieved=invented)
+            return passed(name, urls=urls)
     status = extraction.evidence.url_status
     fabricated = [u for u in urls if status.get(u) == "fabricated"]
     if fabricated:
