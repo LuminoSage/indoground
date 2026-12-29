@@ -60,6 +60,7 @@ from indoground.paths import (
     URL_DECISIONS_FILE,
     URL_STATUS_FILE,
 )
+from indoground.publish import publish_run
 from indoground.reference import Gazetteer
 from indoground.report import ReportError, load_run, write_report
 from indoground.runner import (
@@ -392,6 +393,26 @@ def runs_unpack(
         raise typer.Exit(code=1) from exc
     write_latest(runs_dir, run_id)
     typer.echo(f"Unpacked {run_id} -> {runs_dir / run_id}")
+
+
+@runs_app.command("publish")
+def runs_publish(
+    runs: Annotated[list[str], typer.Argument(help="Run ids, run folders or `latest`.")],
+    out: Annotated[Path, typer.Option("--out", help="Folder in results/, one per version.")],
+    runs_dir: Annotated[Path, typer.Option("--runs-dir")] = RUNS_DIR,
+    corpus_dir: CorpusDirOption = CORPUS_DIR,
+) -> None:
+    """Copy scored runs to results/, without document text that a model copied into an answer."""
+    try:
+        for reference in runs:
+            folder, run_id = _resolve_run(runs_dir, reference)
+            published = publish_run(folder / run_id, out, corpus_dir)
+            typer.echo(f"Published {run_id} -> {published.folder}")
+            if published.cleaned:
+                typer.echo(f"  copied document text removed: {' '.join(published.cleaned)}")
+    except (RunStoreError, OSError, ValueError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
 
 
 # --- score ----------------------------------------------------------------------------------

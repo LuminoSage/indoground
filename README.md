@@ -7,7 +7,8 @@ and WIT; quarter versus year-to-date figures; official sources; recent facts; pl
 whether a thin engineering layer fixes them without retraining the model. The first target is Sahabat-AI 9B,
 tested as an open-weight model.
 
-> Status: v0.1 in development. Results are not published yet.
+> Status: v0.1 in development. First results are in [`docs/RESULTS.md`](docs/RESULTS.md). They are provisional until
+> the automatic scorer has been checked against human labels.
 
 ## Setup
 
@@ -46,10 +47,13 @@ Real model runs happen on Kaggle GPUs; the laptop runs tests and a mock model. A
 | `data/reference/` | Province and city time-zone tables |
 | `data/seed/` | Seed items |
 | `configs/` | System configs, corpus sources, source allowlist |
-| `docs/` | Specification, build plan, data guide |
+| `results/` | Published answers and scores of the model runs |
+| `reports/` | Tables made from the results |
+| `docs/` | Results, specification, build plan, data guide |
 
 ## Documentation
 
+- [`docs/RESULTS.md`](docs/RESULTS.md): the v0.1 results and their limits
 - [`docs/SPEC.md`](docs/SPEC.md): schemas, checks, scoring, the layer, deployment
 - [`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md): build phases and acceptance checks
 - [`docs/DATA_GUIDE.md`](docs/DATA_GUIDE.md): how items are written and verified

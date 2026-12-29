@@ -242,6 +242,9 @@ notes: "Community GGUF of GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
 - `indoground runs pack <run_id>` and `unpack <zip>` move runs between Kaggle and the laptop.
 - `indoground runs same <run> <earlier run> [more ...]` counts the items that got word for word the same answer.
   The `base` setup sends the prompts of closed and context mode, so it should repeat those runs.
+- `indoground runs publish <run> [more ...] --out results/<version>` copies scored runs for publication. Where a model
+  copied 40 or more words in a row from a corpus passage, that passage's text is replaced by its id, in the answer and
+  in the trace. It needs the exact passages the run searched, and it never changes a score.
 
 ## 8. Checks
 
