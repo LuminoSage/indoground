@@ -115,6 +115,42 @@ def test_pdf_pages_become_text_or_tables() -> None:
     assert blocks[1].text.split("\n") == statement
 
 
+def printed(number: int, count: int, *lines: str, menu: bool = True) -> list[str]:
+    """A page as a browser prints it: the text, the menu of the site, then the print marks."""
+    return [
+        *lines,
+        *(("BERANDA", "Hubungi Kami") if menu else ()),
+        "12/29/26, 11:45 AM Laba Maju Jaya naik - Maju Jaya",
+        f"https://contoh.example/berita/7 {number}/{count}",
+    ]
+
+
+def test_printed_web_page_loses_print_marks_and_menus() -> None:
+    pages = [
+        printed(1, 3, "Jakarta, 5 November 2030. Laba 2030 naik 12,5% dari 2029", "menjadi Rp450"),
+        printed(2, 3, "miliar pada 9 bulan 2030 dan 2029.", "Naik 3 kali sejak 2027."),
+        printed(3, 3, "Hak cipta", menu=False),
+    ]
+    blocks = extract_pdf(make_pdf(pages))
+    assert [b.text for b in blocks] == [
+        "Jakarta, 5 November 2030. Laba 2030 naik 12,5% dari 2029 menjadi Rp450",
+        "miliar pada 9 bulan 2030 dan 2029. Naik 3 kali sejak 2027.",
+        "Hak cipta",
+    ]
+    assert {b.kind for b in blocks} == {"text"}  # years and percentages do not make it a table
+
+
+def test_one_printed_page_keeps_its_text() -> None:
+    blocks = extract_pdf(make_pdf([printed(1, 1, "Isi berita.")]))
+    assert blocks[0].text == "Isi berita. BERANDA Hubungi Kami"
+
+
+def test_other_documents_keep_repeated_lines_and_addresses() -> None:
+    page = ["PT MAJU JAYA", "12/29/26, 11:45 rapat", "https://contoh.example/laporan 1/6", "Isi"]
+    blocks = extract_pdf(make_pdf([page, page]))  # the page numbers do not fit this document
+    assert [b.text for b in blocks] == [" ".join(page)] * 2
+
+
 def test_broken_pdf_is_an_extract_error() -> None:
     with pytest.raises(ExtractError):
         extract_pdf(b"bukan pdf")

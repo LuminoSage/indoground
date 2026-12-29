@@ -251,6 +251,7 @@ sources:
     published: 2024-02-05
     license_note: BPS WebAPI. Layanan ini menggunakan API Badan Pusat Statistik (BPS).
     added_by: code
+    note: 'Without a BPS key: save the release text by hand as an .html file (done with the Indonesian version of the same release).'
 
   - id: bri-2026-1h
     title: Kredit Tumbuh di Atas Industri, BRI Jaga Kualitas Aset dengan Pertumbuhan Selektif dan Prinsip Kehati-hatian
@@ -487,7 +488,7 @@ sources:
     published: 2026-10-28
     license_note: Company publication for investors. Used locally for search; the text is not republished.
     added_by: code
-    note: 'The site refuses automated readers: download the PDF.'
+    note: 'idx.co.id refuses automated readers. ioh.co.id has the same report: Investor, Financial Report, Financial Statements 3Q 2026.'
 
   - id: indosat-2026-1h
     title: 'PT Indosat Tbk: Semester Pertama 2026'

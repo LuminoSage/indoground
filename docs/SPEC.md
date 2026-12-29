@@ -429,6 +429,7 @@ Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval
   accepts redirects only to official hosts. BMKG allows 60 requests per minute per IP. Sources it may not or
   cannot read are `manual`: a person opens the link and saves it as `data/corpus/raw/<id>.html` or `<id>.pdf`.
 - Credit: earthquake data is from BMKG. "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+- A web page printed to PDF loses the date and address lines the browser adds and the menus repeated on its pages.
 - `corpus build` extracts text (`pypdf`, `beautifulsoup4`), without menus and link lists, and cuts passages of about
   350 words with a 50-word overlap. A table stays whole up to 500 words; a longer one is cut between rows and
   repeats its header row. The indexes see each passage with its title, publisher and report period in words
@@ -499,7 +500,7 @@ runs, the verdict caches and the report.
 `notebooks/kaggle_index.ipynb` makes the vectors for search by meaning. Its input is a private Kaggle dataset with
 `data/corpus/chunks.jsonl`. Cells: the same setup as the generation notebook; copy the passages; pull `bge-m3`;
 `corpus embed`; `corpus eval`; and one zip with the vectors and the retrieval report, without any passage text.
-It also runs with Accelerator: None, in about half an hour for 392 passages, when GPU sessions are queued.
+It also runs with Accelerator: None, in about half an hour for 392 passages or an hour for 724, when GPU sessions are queued.
 
 ### 14.4 Secrets
 

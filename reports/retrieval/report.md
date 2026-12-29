@@ -1,14 +1,12 @@
 # Retrieval test
 
-Recall@5: how often a document behind the gold answer is among the first 5 passages. 105 documents, 392 passages, snapshot 2026-12-29.
+Recall@5: how often a document behind the gold answer is among the first 5 passages. 114 documents, 724 passages, snapshot 2026-12-29.
 
 | Search | All items | periode | sumber | terkini | Every source found |
 |---|---|---|---|---|---|
-| Keywords (BM25) | 92.9% (52/56) | 77.8% (7/9) | 96.2% (25/26) | 95.2% (20/21) | 76.8% (43/56) |
-| Meaning (bge-m3) | 100.0% (56/56) | 100.0% (9/9) | 100.0% (26/26) | 100.0% (21/21) | 89.3% (50/56) |
-| Both (fused) | 100.0% (56/56) | 100.0% (9/9) | 100.0% (26/26) | 100.0% (21/21) | 82.1% (46/56) |
+| Keywords (BM25) | 92.3% (60/65) | 80.0% (8/10) | 96.7% (29/30) | 92.0% (23/25) | 80.0% (52/65) |
+| Meaning (bge-m3) | 100.0% (65/65) | 100.0% (10/10) | 100.0% (30/30) | 100.0% (25/25) | 89.2% (58/65) |
+| Both (fused) | 100.0% (65/65) | 100.0% (10/10) | 100.0% (30/30) | 100.0% (25/25) | 87.7% (57/65) |
 
 ## Missed by both (fused): 0
 
-
-Not counted, because no source is in the corpus: periode-0012, sumber-0001, sumber-0005, sumber-0007, sumber-0011, terkini-0001, terkini-0017, terkini-0018, terkini-0024.

@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -166,11 +167,45 @@ def _is_table_line(line: str) -> bool:
     return len(_NUMBER.findall(line)) >= 2
 
 
+# What browsers add to every page when a web page is printed: "12/29/26, 11:45 AM <title>" on top
+# and "<address> 1/6" below. Dates follow the browser's language.
+_PRINTED_TOP = re.compile(r"\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4},? \d{1,2}[.:]\d{2}(?: [AP]M)?(?!\S)")
+_PRINTED_BOTTOM = re.compile(r"https?://\S+ (\d+)/(\d+)")
+_ICONS = re.compile(r"[\ue000-\uf8ff]")
+
+
+def _printed_from_browser(pages: list[list[str]]) -> bool:
+    """Every page ends in the address of the web page and "<page>/<pages>"."""
+    for number, lines in enumerate(pages, start=1):
+        ends = [m for line in lines if (m := _PRINTED_BOTTOM.fullmatch(line))]
+        if not any((int(m[1]), int(m[2])) == (number, len(pages)) for m in ends):
+            return False
+    return bool(pages)
+
+
+def _without_print_marks(pages: list[list[str]]) -> list[list[str]]:
+    """The lines of a printed web page without what the browser and the site repeat."""
+    # Menus that stay in view while scrolling are printed on (nearly) all pages.
+    seen = Counter(line for lines in pages for line in set(lines))
+    repeated = {line for line, count in seen.items() if count > 1 and count * 2 > len(pages)}
+    kept = []
+    for lines in pages:
+        lines = [
+            _clean(_ICONS.sub("", line))
+            for line in lines
+            if line not in repeated
+            and not _PRINTED_TOP.match(line)
+            and not _PRINTED_BOTTOM.fullmatch(line)
+        ]
+        kept.append([line for line in lines if line])
+    return kept
+
+
 def extract_pdf(content: bytes) -> list[Block]:
     """One block per page: a table when at least 40% of its lines are rows of figures.
 
     A statement page is kept as a whole, because its title and column headings say which period
-    and currency its figures are in.
+    and currency its figures are in. A web page printed from a browser is prose.
     """
     try:
         reader = PdfReader(io.BytesIO(content))
@@ -178,12 +213,15 @@ def extract_pdf(content: bytes) -> list[Block]:
     except (PyPdfError, ValueError, KeyError) as exc:
         raise ExtractError(f"cannot read the PDF: {type(exc).__name__}") from exc
     blocks = []
-    for number, text in enumerate(pages, start=1):
-        lines = [line for raw in text.splitlines() if (line := _clean(raw))]
+    cleaned = [[line for raw in text.splitlines() if (line := _clean(raw))] for text in pages]
+    web_page = _printed_from_browser(cleaned)
+    if web_page:
+        cleaned = _without_print_marks(cleaned)
+    for number, lines in enumerate(cleaned, start=1):
         if not lines:
             continue
         rows = sum(_is_table_line(line) for line in lines)
-        if rows >= 3 and rows >= 0.4 * len(lines):
+        if not web_page and rows >= 3 and rows >= 0.4 * len(lines):
             blocks.append(Block("table", "\n".join(lines), number))
         else:
             blocks.append(Block("text", " ".join(lines), number))
