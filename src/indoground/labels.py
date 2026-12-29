@@ -28,6 +28,7 @@ from indoground.schema import (
     Item,
     LocalDatetimeGold,
     MathSolutionsGold,
+    NotAvailableGold,
     TimeConversionGold,
 )
 from indoground.stats import Estimate, bootstrap_kappa
@@ -173,6 +174,8 @@ def gold_text(item: Item, layer: bool) -> str:
         return "\n".join(f"{t.place or t.zone}: {t.time} {t.zone}" for t in gold.targets or [])
     if isinstance(gold, MathSolutionsGold):
         return " and ".join(_number(v, None) for v in gold.values or [])
+    if isinstance(gold, NotAvailableGold):
+        return f"Nobody can know this. Right only when the answer says so. {gold.reason}"
     if isinstance(gold, FactsGold):
         return "\n".join(gold.key_facts or [])
     if isinstance(gold, AbstainOrCiteGold):

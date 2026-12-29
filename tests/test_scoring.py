@@ -237,3 +237,13 @@ def test_needs_judge(item_id: str, mode: str, text: str, expected: bool) -> None
     item = ITEMS[item_id]
     extraction = regex_extract(item, text, ALLOWLIST.publisher_map())
     assert needs_judge(item, mode, extraction) is expected
+
+
+@pytest.mark.parametrize("mode", ["closed", "layer"])
+@pytest.mark.parametrize("correct", [True, False])
+def test_an_answer_nobody_can_know_scores_zero(mode: str, correct: bool) -> None:
+    item = ITEMS["terkini-0903"]
+    answer = _generation(item.id, mock_answer(item, correct)).model_copy(
+        update={"mode": mode, "trace": {"retrieved_urls": []}}
+    )
+    assert _scorer().score(item, answer).score == (1.0 if correct else 0.0)

@@ -39,6 +39,7 @@ from indoground.schema import (
     Item,
     LocalDatetimeGold,
     MathSolutionsGold,
+    NotAvailableGold,
     NumberGold,
     NumberMention,
     TimeConversionGold,
@@ -153,7 +154,7 @@ def _usable(item: Item, text: str, extraction: Extraction, clear_answer_type: bo
         return bool(extraction.numbers)
     if isinstance(gold, MathSolutionsGold):
         return bool(extraction.math_values)
-    if isinstance(gold, AbstainOrCiteGold):
+    if isinstance(gold, AbstainOrCiteGold | NotAvailableGold):
         return clear_answer_type
     return True  # facts: the judge reads the whole answer
 

@@ -29,6 +29,7 @@ from indoground.schema import (
     Item,
     LocalDatetimeGold,
     MathSolutionsGold,
+    NotAvailableGold,
     NumberGold,
     NumberSpec,
     TimeConversionGold,
@@ -128,6 +129,9 @@ def _missing_gold_values(item: Item) -> list[str]:
     elif isinstance(gold, MathSolutionsGold):
         if not gold.values:
             missing.append("values")
+    elif isinstance(gold, NotAvailableGold):
+        if not gold.reason:
+            missing.append("reason")
     elif isinstance(gold, FactsGold | AbstainOrCiteGold):
         if not gold.key_facts:
             missing.append("key_facts")

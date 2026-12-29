@@ -16,6 +16,7 @@ def _find_repo_root() -> Path:
 REPO_ROOT = _find_repo_root()
 DATA_DIR = REPO_ROOT / "data"
 ITEMS_DIR = DATA_DIR / "items"
+HELDOUT_DIR = DATA_DIR / "heldout"
 SEED_FILE = DATA_DIR / "seed" / "items.seed.jsonl"
 REFERENCE_DIR = DATA_DIR / "reference"
 CONFIGS_DIR = REPO_ROOT / "configs"

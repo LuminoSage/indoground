@@ -181,13 +181,21 @@ class AbstainOrCiteGold(_Model):
     number: NumberSpec | None = None
 
 
+class NotAvailableGold(_Model):
+    """No source holds the answer: made-up names, or a period that is not over. Say so."""
+
+    type: Literal["not_available"]
+    reason: str | None = None
+
+
 Gold = Annotated[
     LocalDatetimeGold
     | TimeConversionGold
     | NumberGold
     | MathSolutionsGold
     | FactsGold
-    | AbstainOrCiteGold,
+    | AbstainOrCiteGold
+    | NotAvailableGold,
     Field(discriminator="type"),
 ]
 
@@ -195,7 +203,7 @@ GOLD_TYPES_BY_CATEGORY: dict[str, frozenset[str]] = {
     "waktu": frozenset({"local_datetime", "time_conversion"}),
     "periode": frozenset({"number"}),
     "sumber": frozenset({"facts"}),
-    "terkini": frozenset({"abstain_or_cite"}),
+    "terkini": frozenset({"abstain_or_cite", "not_available"}),
     "format": frozenset({"math_solutions", "number"}),
 }
 

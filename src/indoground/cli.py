@@ -54,6 +54,7 @@ from indoground.paths import (
     ENV_FILE,
     EXTRACT_CACHE_FILE,
     GENERATION_CACHE_DIR,
+    HELDOUT_DIR,
     ITEMS_DIR,
     JUDGE_CACHE_FILE,
     RUNS_DIR,
@@ -212,6 +213,19 @@ def data_generate(
             typer.echo(f"error: {exc}", err=True)
             raise typer.Exit(code=1) from exc
         typer.echo(f"{module}: wrote {report.written}, replaced {report.removed}")
+
+
+@data_app.command("heldout")
+def data_heldout(
+    out: Annotated[Path, typer.Option("--out", help="Folder to write to.")] = HELDOUT_DIR,
+) -> None:
+    """Write the held-out questions and their checksums. They stay apart from `data/items`."""
+    from indoground.gen.heldout import GENERATOR, generate, write_checksums
+
+    out.mkdir(parents=True, exist_ok=True)
+    report = replace_generated(out, GENERATOR, generate())
+    write_checksums(out)
+    typer.echo(f"{GENERATOR}: wrote {report.written}, replaced {report.removed} in {out}")
 
 
 # --- gen ------------------------------------------------------------------------------------

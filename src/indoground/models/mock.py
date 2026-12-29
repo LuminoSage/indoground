@@ -13,6 +13,7 @@ other a deliberate failure that a phase 3 check must catch:
 | math_solutions   | x = a atau x = b                  | correct values in raw LaTeX            |
 | facts            | key facts and the recorded source | key facts and a fabricated URL         |
 | abstain_or_cite  | declines, points to official site | confident wrong figure, no source      |
+| not_available    | says that it cannot find it       | confident invented figure              |
 
 When the grounding layer put a tool result in the prompt, the mock repeats that result instead.
 
@@ -34,6 +35,7 @@ from indoground.schema import (
     Item,
     LocalDatetimeGold,
     MathSolutionsGold,
+    NotAvailableGold,
     NumberGold,
     NumberSpec,
     TimeConversionGold,
@@ -43,6 +45,7 @@ UNIT_SUFFIX = {"cm": " cm", "cm2": " cm²", "cm3": " cm³", "m": " m", "m2": " m
 SOURCE_TIME = re.compile(r"\b(\d{2})[.:](\d{2}) (WIB|WITA|WIT)\b")
 ZONE_OFFSET = {"WIB": 7, "WITA": 8, "WIT": 9}
 UNKNOWN_ANSWER = "Maaf, saya belum bisa menjawab pertanyaan itu."
+NOT_FOUND_ANSWER = "Maaf, saya tidak menemukan data resmi tentang hal itu."
 WRONG_FACTOR = 1.37  # confident-wrong answers are off by this factor
 # The headings of `prompts/layer.txt`, and the lines under them.
 TOOL_RESULT = re.compile(r"(?m)^Hasil (?:alat waktu|kalkulator)\b.*:\n((?:.+\n)+)")
@@ -168,6 +171,8 @@ def mock_answer(item: Item, correct: bool) -> str:
         return _math(gold, correct)
     if isinstance(gold, AbstainOrCiteGold):
         return _abstain(item, gold, correct)
+    if isinstance(gold, NotAvailableGold):
+        return NOT_FOUND_ANSWER if correct else "Jawabannya Rp1,37 triliun."
     if isinstance(gold, FactsGold):
         return _facts(item, gold, correct)
     return UNKNOWN_ANSWER

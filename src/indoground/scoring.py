@@ -35,6 +35,7 @@ from indoground.schema import (
     Generation,
     Item,
     ItemScore,
+    NotAvailableGold,
     UrlVerdict,
 )
 
@@ -93,7 +94,8 @@ def score_item(item: Item, mode: str, results: list[CheckResult]) -> tuple[float
     """(score, reasons the item is incomplete). The score is None exactly when reasons exist."""
     if item.category == "sumber":
         return _score_sumber(results)
-    if item.category == "terkini" and mode == "closed":
+    knowable = not isinstance(item.gold, NotAvailableGold)
+    if item.category == "terkini" and mode == "closed" and knowable:
         return _score_terkini_closed(results)
     if any(r.status == "fail" for r in results):
         return 0.0, []

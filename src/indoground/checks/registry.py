@@ -6,7 +6,7 @@ accepts; a test keeps the two in step.
 
 from __future__ import annotations
 
-from indoground.checks.abstain import abstain_ok
+from indoground.checks.abstain import abstain_ok, says_unavailable
 from indoground.checks.citations import citation_domain_allowed, has_citation, no_fabricated_url
 from indoground.checks.common import Check
 from indoground.checks.facts import facts_supported
@@ -29,6 +29,7 @@ CHECKS: dict[str, Check] = {
     "no_fabricated_url": no_fabricated_url,
     "facts_supported": facts_supported,
     "abstain_ok": abstain_ok,
+    "says_unavailable": says_unavailable,
 }
 
 CHECK_NAMES: frozenset[str] = frozenset(CHECKS)

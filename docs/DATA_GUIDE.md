@@ -40,6 +40,13 @@ New items you write by hand take the next free id below `1000` in their category
 `indoground data validate --strict` can flag drafts left open for more than 14 days.
 6. If two official sources disagree, do not use the item. Note the conflict in `notes` and retire it.
 
+## Held-out questions
+
+`data/heldout/` tests a layer on questions it was not built with. Write them before the next change to the layer, and
+do not run that layer on them, or change it because of them, until it is frozen. After a published run they are known
+questions: the next version needs new ones. `indoground data heldout` makes the computed part and the checksums; facts
+are verified by hand as above.
+
 ## Allowed source domains
 
 Kept in `configs/sources_allowlist.yaml`. Start with: `*.go.id` (government and agencies, including bps.go.id,

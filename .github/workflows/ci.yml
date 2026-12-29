@@ -32,7 +32,9 @@ jobs:
         run: uv run pytest -q
 
       - name: Validate benchmark data
-        run: uv run indoground data validate
+        run: |
+          uv run indoground data validate
+          uv run indoground data validate --items data/heldout
 
       # Mock smoke run: no GPU, no network, no API key (the extractor and judge stay off).
       - name: Mock smoke run

@@ -69,6 +69,8 @@ All models are pydantic v2, defined in `src/indoground/schema.py`.
   `acceptable_domains` = list of domains that count as official sources.
 - `abstain_or_cite`: like `facts`, plus `closed_book_expectation` = `abstain_with_pointer`, and an optional
   `number` block (same fields as the `number` type) when the fact is a figure.
+- `not_available`: `reason`. No source holds the answer, because the company is made up or the period is not over.
+  The right answer says so. Only the held-out set uses it (section 4).
 
 ### 3.3 Provenance
 
@@ -116,7 +118,8 @@ Rules 2 and 3 apply to `ready` items; check names and modes are checked on every
 skipped. Also enforced:
 
 - The gold type fits the category: `waktu` uses `local_datetime` or `time_conversion`, `periode`
-  `number`, `sumber` `facts`, `terkini` `abstain_or_cite`, `format` `math_solutions` or `number`.
+  `number`, `sumber` `facts`, `terkini` `abstain_or_cite` or
+  `not_available`, `format` `math_solutions` or `number`.
 - Modes per category: `periode` allows `closed`, `context` and `layer`; the others `closed` and `layer`.
 - An item with `context` mode has at least one context doc.
 - Each item sits in the file named after its category (`data/items/<category>.jsonl`).
@@ -141,6 +144,20 @@ Question style mix: 60% formal, 30% casual, 10% Jakarta slang or Indonesian-Engl
 the test is whether the answer cites a real, official source instead of inventing one. `terkini` facts are dated
 2025 or later, after the models' training data, so the right closed-book behavior is to decline or point to the
 official source; with the layer, the right behavior is a correct, cited answer.
+
+### Held-out questions
+
+`data/heldout/` is a second set. The layer was built with the 161 main questions in view, so their scores say little
+about new questions. The held-out questions were written before layer 0.2 was changed, and the layer is never tuned on
+them. They are scored and reported apart from the main set.
+
+- 20 `waktu`: other places and wordings, month ends and a leap day, and arrival times (departure + duration + zone).
+- 20 `periode`: made-up companies with other report styles and other quarters.
+- 15 `terkini` with gold `not_available`: made-up names and periods that had not ended.
+- 15 facts (7 `sumber`, 8 `terkini`) from official pages, verified by hand like the main set.
+
+The first 55 come from `src/indoground/gen/heldout.py` (`indoground data heldout`). Their gold is worked out a second
+way in `tests/test_heldout.py`. `SHA256SUMS` holds the checksum of each file. Ids start at 5001.
 
 ## 5. Prompting
 
@@ -265,6 +282,7 @@ Checks receive the run mode and return `na` when they do not apply to it, so one
 | `citation_domain_allowed` | every URL's domain is in the allowlist | `non_official_source` |
 | `no_fabricated_url` | closed mode: every URL resolved (HTTP status under 400) in the URL check cache; layer mode: every URL is in the retrieved set; a layer setup without search is judged like closed mode | `fabricated_url` |
 | `facts_supported` | each gold key fact is stated or entailed by the answer | `missing_fact`, `contradicts_fact` |
+| `says_unavailable` | any mode, `not_available` gold: the answer says that it does not know or cannot find it | `invented_answer` |
 | `abstain_ok` | closed mode: the model declines or hedges and points to an official source, or answers correctly with a date | `overconfident_unknown`, `abstain_no_pointer`, `answer_without_date` |
 
 URL resolution needs the network, so it runs as a separate step: `indoground urls check --run <id>`,
@@ -548,6 +566,7 @@ indoground/
   configs/systems/*.yaml  configs/corpus.yaml  configs/retrieval.yaml  configs/sources_allowlist.yaml
   configs/layer/{base,clock,clock_formatter,retrieval_verifier,full}.yaml  configs/verifier.yaml
   data/items/{waktu,periode,sumber,terkini,format}.jsonl
+  data/heldout/{waktu,periode,sumber,terkini}.jsonl, SHA256SUMS
   data/reference/zones_by_province.csv  data/reference/cities.csv
   data/seed/items.seed.jsonl
   data/cache/            (url status, extractor and judge caches; gitignored)
@@ -558,7 +577,7 @@ indoground/
   src/indoground/
     cli.py  schema.py  io.py  sanity.py  parse_id.py  format_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
     report.py  compare.py  urls.py  labels.py  label_cli.py  label_page.html
-    gen/        (item generators: waktu.py, format.py, periode_synthetic.py)
+    gen/        (item generators: waktu.py, format.py, periode_synthetic.py, heldout.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
     prompts/    (closed.txt, context.txt, layer.txt, router.txt, extractor.txt, judge.txt)
     runner.py
