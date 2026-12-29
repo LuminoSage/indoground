@@ -28,8 +28,9 @@ CELLS = _cells("kaggle_layer.ipynb")
 GENERATE = _cells("kaggle_generate.ipynb")
 INDEX = _cells("kaggle_index.ipynb")
 SHARED = ("helpers", "gpu", "repo", "ollama-install", "ollama-serve")
-OWN = ("parameters", "vectors", "checker", "run", "summary")
-SETUPS = ["base", "clock", "clock_formatter", "retrieval_verifier", "full"]
+OWN = ("parameters", "vectors", "checker", "questions", "run", "summary")
+HELDOUT, KNOWN = "data/heldout", "data/items"
+INDEX_EMBEDDER = re.search(r'EMBEDDER = "(.+?)"', INDEX["parameters"])[1]
 
 
 def _parameters() -> dict[str, Any]:
@@ -53,11 +54,14 @@ def test_setup_is_the_same_as_in_the_other_notebooks() -> None:
 
 def test_parameters_name_real_configs_and_a_short_trial() -> None:
     parameters = _parameters()
-    systems = parameters["SYSTEMS"]
-    assert systems["sahabat9b_q8"] == SETUPS
-    assert systems["gemma2_9b_q8"] == systems["sealion3_9b_q8"] == ["base", "full"]
-    assert all((SYSTEMS_DIR / f"{name}.yaml").is_file() for name in systems)
-    assert all((LAYERS_DIR / f"{s}.yaml").is_file() for setups in systems.values() for s in setups)
+    assert parameters["SYSTEMS"] == ["sahabat9b_q8", "gemma2_9b_q8", "sealion3_9b_q8"]
+    # The model alone and both layers on the new questions; the old ones only where no run exists.
+    setups = {HELDOUT: ["base", "full", "full_v2"], KNOWN: ["full_v2"]}
+    assert parameters["SETUPS"] == setups
+    assert all((SYSTEMS_DIR / f"{name}.yaml").is_file() for name in parameters["SYSTEMS"])
+    assert all((LAYERS_DIR / f"{s}.yaml").is_file() for names in setups.values() for s in names)
+    assert all((REPO_ROOT / folder).is_dir() for folder in setups)
+    assert parameters["EMBEDDER"] == INDEX_EMBEDDER
     assert parameters["TRIAL"] == 3
     assert re.fullmatch(r"[0-9a-f]{64}", parameters["PASSAGES_SHA256"])
 
@@ -66,7 +70,7 @@ def test_the_cheap_checks_come_before_the_models() -> None:
     order = [i for i in CELLS if i in (*SHARED, "passages", *OWN)]
     assert order == [
         *("parameters", "helpers", "gpu", "repo", "passages", "vectors", "checker"),
-        *("ollama-install", "ollama-serve", "run", "summary"),
+        *("ollama-install", "ollama-serve", "questions", "run", "summary"),
     ]
 
 
@@ -90,9 +94,12 @@ class FakeKaggle:
         self.commands.append(command)
         if " gen " not in command:
             return
-        name = re.search(r"systems/(\w+)\.yaml --mode layer --layer configs/layer/(\w+)", command)
+        pattern = (
+            r"systems/(\w+)\.yaml --mode layer --layer configs/layer/(\w+)\.yaml --items \S+/(\w+)"
+        )
+        name = re.search(pattern, command)
         assert name is not None
-        run_id = f"{name[1]}-{name[2]}"
+        run_id = f"{name[1]}-{name[2]}-{name[3]}"
         fixed = "--run-id" in command and self.fixed_by_retry
         folder = self.repo / "runs" / run_id
         folder.mkdir(parents=True, exist_ok=True)
@@ -151,15 +158,46 @@ def _add_library(kaggle: FakeKaggle, zipped: bool = True) -> None:
         path.write_bytes(b"vektor")
 
 
+def _add_questions(kaggle: FakeKaggle, status: str = "ready") -> None:
+    for folder, name in ((KNOWN, "waktu-0001"), (HELDOUT, "terkini-5016")):
+        (kaggle.repo / folder).mkdir(parents=True)
+        row = {"id": name, "status": status if folder == HELDOUT else "ready"}
+        (kaggle.repo / folder / "a.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+
+
 @pytest.mark.parametrize("zipped", [True, False])
 def test_library_is_copied_and_checked(tmp_path: Path, zipped: bool) -> None:
     kaggle = FakeKaggle(tmp_path)
     _add_library(kaggle, zipped)
+    _add_questions(kaggle)
     scope = kaggle.run("passages", "vectors")
     assert (kaggle.repo / "data" / "corpus" / CHUNKS_FILE).is_file()
     assert (kaggle.repo / INSIDE).read_bytes() == b"vektor"
     assert not (kaggle.repo / "reports").exists()
-    assert kaggle.commands[-1].endswith(f"corpus check --sha256 {scope['PASSAGES_SHA256']}")
+    check, *validated = kaggle.commands
+    assert check.endswith(f"corpus check --sha256 {scope['PASSAGES_SHA256']}")
+    assert [c.split("data validate ")[1] for c in validated] == [
+        f"--items {HELDOUT}",
+        f"--items {KNOWN}",
+    ]
+
+
+def test_a_question_that_nobody_verified_stops_the_notebook(tmp_path: Path) -> None:
+    kaggle = FakeKaggle(tmp_path)
+    _add_library(kaggle)
+    _add_questions(kaggle, status="draft")
+    with pytest.raises(RuntimeError, match="not verified yet: terkini-5016"):
+        kaggle.run("passages", "vectors")
+
+
+def test_every_question_gets_a_vector(tmp_path: Path) -> None:
+    kaggle = FakeKaggle(tmp_path)
+    kaggle.run("questions")
+    pull, *rest = kaggle.commands
+    assert pull.startswith("ollama pull bge-m3 ")
+    assert [c.split(" corpus ")[1] for c in rest] == [
+        f"{verb} --items {folder}" for folder in (HELDOUT, KNOWN) for verb in ("embed", "check")
+    ]
 
 
 def test_missing_vectors_say_what_to_add(tmp_path: Path) -> None:
@@ -171,68 +209,80 @@ def test_missing_vectors_say_what_to_add(tmp_path: Path) -> None:
 def test_checker_trial_keeps_its_scores(tmp_path: Path) -> None:
     kaggle = FakeKaggle(tmp_path)
     kaggle.run("checker")
-    (command,) = kaggle.commands
-    assert "verifier-trial --system configs/systems/sahabat9b_q8.yaml" in command
-    assert command.endswith("/out/verifier-trial.json")
-    # The checker must not take graphics memory from the language model.
-    assert command.startswith("CUDA_VISIBLE_DEVICES= uv run --frozen --extra layer ")
+    assert len(kaggle.commands) == 2
+    for command, setup in zip(kaggle.commands, ("full", "full_v2"), strict=True):
+        assert "verifier-trial --system configs/systems/sahabat9b_q8.yaml" in command
+        assert f"--layer configs/layer/{setup}.yaml" in command
+        assert command.endswith(f"/out/verifier-trial-{setup}.json")
+        # The checker must not take graphics memory from the language model.
+        assert command.startswith("CUDA_VISIBLE_DEVICES= uv run --frozen --extra layer ")
 
 
 # --- The run loop ---------------------------------------------------------------------------
 
 
-def test_trial_asks_the_first_system_a_few_questions(
+def test_trial_asks_the_first_system_a_few_known_questions(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     kaggle = FakeKaggle(tmp_path)
     kaggle.run("run", "summary")
-    gens = kaggle.gens()
-    assert [re.search(r"layer/(\w+)", c)[1] for c in gens] == SETUPS
-    assert all("sahabat9b" in c and "--per-category 3" in c for c in gens)
+    (gen,) = kaggle.gens()
+    assert "sahabat9b" in gen and "layer/full_v2.yaml --items data/items --per-category 3" in gen
+    assert not any(HELDOUT in command for command in kaggle.commands)
     shown = capsys.readouterr().out
     assert "TRIAL RUN" in shown and "17.30 WIT" in shown
-    assert "sahabat9b_q8-full: 2 items, 0 errors, 1 answered twice" in shown
+    assert "sahabat9b_q8-full_v2-items, data/items: 2 items, 0 errors, 1 answered twice" in shown
 
 
 def test_full_run_handles_one_model_at_a_time(tmp_path: Path) -> None:
     kaggle = FakeKaggle(tmp_path)
     kaggle.run("run", TRIAL=None)
-    assert len(kaggle.gens()) == 9
+    assert len(kaggle.gens()) == 12
     assert not any("--per-category" in c for c in kaggle.commands)
     second = [c for c in kaggle.commands if "gemma2_9b_q8" in c]
-    kinds = ["pull_models", "sanity", "layer/base", "runs pack", "layer/full", "runs pack"]
+    kinds = ["pull_models", "sanity"]
+    for setup, folder in (("base", HELDOUT), ("full", HELDOUT), ("full_v2", HELDOUT)):
+        kinds += [f"layer/{setup}.yaml --items {folder}", "runs pack"]
+    kinds += [f"layer/full_v2.yaml --items {KNOWN}", "runs pack"]
     assert all(kind in command for kind, command in zip(kinds, second, strict=False))
     assert second[-1] == "ollama rm model-of-gemma2_9b_q8"
     start = kaggle.commands.index(second[0])
     assert kaggle.commands[start : start + len(second)] == second
 
 
-def test_base_is_compared_with_the_published_answers(tmp_path: Path) -> None:
+def test_known_questions_are_compared_with_the_published_answers(tmp_path: Path) -> None:
     kaggle = FakeKaggle(tmp_path)
+    results = kaggle.repo / "results"
     for name in ("1-sahabat9b_q8-closed", "2-sahabat9b_q8-context", "3-gemma2_9b_q8-closed"):
-        (kaggle.repo / "results" / "v0.1-baseline" / name).mkdir(parents=True)
-    kaggle.run("run")
-    (same,) = [c for c in kaggle.commands if " runs same " in c]
+        (results / "v0.1-baseline" / name).mkdir(parents=True)
+    for name in ("4-sahabat9b_q8-layer-base", "5-sahabat9b_q8-layer-full"):
+        (results / "v0.1-layer" / name).mkdir(parents=True)
+    setups = {HELDOUT: ["base", "full_v2"], KNOWN: ["base", "full_v2"]}
+    kaggle.run("run", TRIAL=None, SYSTEMS=["sahabat9b_q8"], SETUPS=setups)
+    same = [c.split(" runs same ")[1] for c in kaggle.commands if " runs same " in c]
     folder = "results/v0.1-baseline"
-    runs = f"{folder}/1-sahabat9b_q8-closed {folder}/2-sahabat9b_q8-context"
-    assert same.endswith(f"runs same sahabat9b_q8-base {runs}")
+    assert same == [
+        f"sahabat9b_q8-base-items {folder}/1-sahabat9b_q8-closed {folder}/2-sahabat9b_q8-context",
+        "sahabat9b_q8-full_v2-items results/v0.1-layer/5-sahabat9b_q8-layer-full",
+    ]
 
 
 def test_errors_get_one_resume_pass_and_then_fail(tmp_path: Path) -> None:
-    systems = {"gemma2_9b_q8": ["base"]}
+    one = {"SYSTEMS": ["gemma2_9b_q8"], "SETUPS": {KNOWN: ["base"]}}
     (tmp_path / "a").mkdir()
     kaggle = FakeKaggle(tmp_path / "a", errors=2)
-    kaggle.run("run", "summary", SYSTEMS=systems)
-    assert len(kaggle.gens()) == 2 and "--run-id gemma2_9b_q8-base" in kaggle.gens()[1]
+    kaggle.run("run", "summary", **one)
+    assert len(kaggle.gens()) == 2 and "--run-id gemma2_9b_q8-base-items" in kaggle.gens()[1]
     (tmp_path / "b").mkdir()
     broken = FakeKaggle(tmp_path / "b", errors=2, fixed_by_retry=False)
-    with pytest.raises(RuntimeError, match="not usable: gemma2_9b_q8-base"):
-        broken.run("run", "summary", SYSTEMS=systems)
+    with pytest.raises(RuntimeError, match="not usable: gemma2_9b_q8-base-items"):
+        broken.run("run", "summary", **one)
     assert any("runs pack" in c for c in broken.commands)  # the outputs are still saved
 
 
 def test_published_runs_have_the_names_the_notebook_looks_for() -> None:
     names = [path.name for path in (REPO_ROOT / "results" / "v0.1-baseline").iterdir()]
+    layer = [path.name for path in (REPO_ROOT / "results" / "v0.1-layer").iterdir()]
     for config in _parameters()["SYSTEMS"]:
         text = (SYSTEMS_DIR / f"{config}.yaml").read_text(encoding="utf-8")
         system_id = re.search(r"^system_id: (\S+)", text, re.M)[1]
@@ -240,3 +290,4 @@ def test_published_runs_have_the_names_the_notebook_looks_for() -> None:
             "closed",
             "context",
         ]
+        assert sum(n.endswith(f"-{system_id}-layer-full") for n in layer) == 1

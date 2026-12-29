@@ -241,6 +241,12 @@ verdict column), `indoground label agree --labels <csv>` (Cohen's kappa, confusi
 By hand: label the 50 outputs without looking at the automated verdict. Review every disagreement: if the rule was
 wrong, fix it with a new test and rescore (no regeneration).
 
+Added while building (SPEC 4 and 11): the scorer was checked on answers outside the label sample first; 70 held-out
+questions; layer 0.2, frozen before it saw them.
+- By hand: confirm the 15 factual held-out questions against their official pages.
+- Run `kaggle_layer.ipynb` (three models), then `kaggle_score.ipynb` with `REPORT = "reports/layer-v2"` and
+  `COMPARE = "base"`. Publish the result, better or worse.
+
 Acceptance checks: kappa reported in `docs/RESULTS.md` with the confusion matrix; all rule fixes have tests.
 
 Commit: `phase 8: validation`

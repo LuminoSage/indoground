@@ -40,7 +40,7 @@ from indoground.itemstore import (
 )
 from indoground.judge import JUDGE_EFFORT, JUDGE_MODEL, JUDGE_SCHEMA, Judge
 from indoground.label_cli import label_app
-from indoground.layer.cli import CorpusDirOption, LayerOption, answer, verifier_trial
+from indoground.layer.cli import CorpusDirOption, LayerOption, answer, layer_replay, verifier_trial
 from indoground.layer.config import load_layer_config
 from indoground.layer.pipeline import build_pipeline
 from indoground.layer.verifier import NliError
@@ -306,6 +306,7 @@ def gen(
 
 app.command("answer")(answer)
 app.command("verifier-trial")(verifier_trial)
+app.command("layer-replay")(layer_replay)
 
 
 # --- sanity ---------------------------------------------------------------------------------

@@ -30,6 +30,42 @@ def _client(handler: Any) -> httpx.Client:
     return httpx.Client(transport=httpx.MockTransport(handler))
 
 
+# --- Texts that end a reply -----------------------------------------------------------------
+
+
+def test_ollama_keeps_the_stops_of_the_model() -> None:
+    """A `stop` in the request takes the place of the model's own, so both are sent."""
+    seen: list[tuple[str, dict[str, Any]]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append((request.url.path, json.loads(request.content)))
+        if request.url.path == "/api/show":
+            listed = 'stop                           "<start_of_turn>"\nstop    "<end_of_turn>"'
+            return httpx.Response(200, json={"parameters": f"temperature 1\n{listed}"})
+        return httpx.Response(200, json={"message": {"content": "Naik."}, "done": True})
+
+    model = OllamaModel("sys", "http://ollama:11434", "m", 8192, client=_client(handler))
+    for _ in range(2):
+        model.chat(MESSAGES, **CALL, stop=("\nSumber:",))
+    assert [path for path, _ in seen] == ["/api/show", "/api/chat", "/api/chat"]
+    assert seen[1][1]["options"]["stop"] == ["<start_of_turn>", "<end_of_turn>", "\nSumber:"]
+    model.chat(MESSAGES, **CALL)
+    assert "stop" not in seen[-1][1]["options"]
+
+
+def test_openai_compat_sends_stops_only_when_asked() -> None:
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "Naik."}}]})
+
+    model = OpenAICompatModel("sys", "http://host", "m", client=_client(handler))
+    model.chat(MESSAGES, **CALL)
+    model.chat(MESSAGES, **CALL, stop=("\nSumber:",))
+    assert "stop" not in seen[0] and seen[1]["stop"] == ["\nSumber:"]
+
+
 # --- Ollama ---------------------------------------------------------------------------------
 
 

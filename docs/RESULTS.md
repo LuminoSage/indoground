@@ -100,6 +100,32 @@ Both corrections make the layer look better: the first helps answers with the cl
 only where a model invents links. The gain from the layer grew by 3.0 to 4.2 points through the scorer alone. The
 earlier scores are in the git history of `results/`.
 
+## Layer 0.2: ready, not measured yet
+
+The faults in the table above led to a second version of the layer (`full_v2`, described in
+[`SPEC.md`](SPEC.md), section 11). It was tried on the saved replies of the three `full` runs, with no language model.
+That shows how the new checker treats known answers. It is not a score.
+
+| Checked on saved replies, all three models together | Layer 0.1 | Layer 0.2 |
+| --- | ---: | ---: |
+| Verified facts that the figure test rejects by mistake | 1 of 55 | 1 of 55 |
+| Wrong small counts accepted (one more than the right number) | 11 of 32 | 3 of 43 |
+| Wrong amounts and percentages accepted (first digit changed) | 20 of 250 | 20 of 259 |
+| "Miliar" for "triliun" and the like accepted | 2 of 90 | 0 of 92 |
+| Answers sent back to the model a second time, of the 150 per model that can be replayed | 28 | 0 |
+
+- For Sahabat-AI, the saved replies to sumber-0019, 0023, 0029 and terkini-0007, 0024 now lead to right answers.
+- Gemma 2 would lose terkini-0012. In 0.1 a mistaken rejection gave it a lucky second try.
+- terkini-0001 is not fixed: search finds only Indosat's reports now, but not the page with this year's revenue.
+- The wrong amounts that remain are real figures from elsewhere in the same source, such as a neighbouring price. The
+  test cannot tell which of two figures a sentence should have used.
+
+These questions were in view while 0.2 was built, so they cannot show that it is better. For that there are 70 new
+questions in [`data/heldout/`](../data/heldout), written before any change to the layer. Three gaps that they touch were
+left open on purpose, because they were known only from writing them: arrival times across time zones, a half-year
+figure worked out backwards, and questions about a period that is not over yet. The result will be published here,
+better or worse.
+
 ## Limits
 
 - The layer was built with the questions in view. The calculator and the order of the documents were

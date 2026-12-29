@@ -7,7 +7,7 @@ import math
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -158,15 +158,20 @@ class CorpusIndex:
         mode: SearchMode = "bm25",
         vector: np.ndarray | None = None,
         published_by: dt.date | None = None,
+        keep: Callable[[Chunk], bool] | None = None,
     ) -> list[Hit]:
         """The best passages. `published_by` leaves out documents published later; documents
-        without a date stay in."""
+        without a date stay in. `keep` limits the search to some of the passages."""
         if not self.chunks:
             return []
         if mode != "bm25" and (vector is None or not self.has_dense):
             raise ValueError(f"mode {mode} needs vectors for the question and every passage")
         allowed = np.array(
-            [not (published_by and c.published and c.published > published_by) for c in self.chunks]
+            [
+                not (published_by and c.published and c.published > published_by)
+                and (keep is None or keep(c))
+                for c in self.chunks
+            ]
         )
         sparse = self._bm25_ranking(query, allowed) if mode != "dense" else []
         dense = self._dense_ranking(vector, allowed) if mode != "bm25" else []  # type: ignore[arg-type]

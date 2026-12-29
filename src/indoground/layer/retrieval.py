@@ -22,7 +22,9 @@ from indoground.corpus.build import CHUNKS_FILE, VECTORS_FILE, read_chunks
 from indoground.corpus.embed import Embedder, EmbedError, OllamaEmbedder, VectorStore
 from indoground.corpus.index import CorpusIndex, Hit, RetrievalConfig, SearchMode
 from indoground.io import sha256_file
+from indoground.layer.company_search import CompanyReports
 from indoground.layer.passages import Passage, document_chunk
+from indoground.layer.period import PeriodRequest
 from indoground.schema import ContextDoc
 
 
@@ -55,6 +57,7 @@ class Retriever:
     embedder: Embedder | None = None
     corpus_sha256: str | None = None
     _no_embedder: bool = field(default=False, init=False)
+    _reports: CompanyReports | None = field(default=None, init=False)
 
     @classmethod
     def load(cls, corpus_dir: Path, settings: RetrievalConfig) -> Retriever:
@@ -91,14 +94,25 @@ class Retriever:
                 self._no_embedder = True  # ask a missing server once, not for every question
         return store.get(question)
 
-    def search(self, question: str, documents: Sequence[ContextDoc] = (), k: int = 5) -> Found:
+    def search(
+        self,
+        question: str,
+        documents: Sequence[ContextDoc] = (),
+        k: int = 5,
+        request: PeriodRequest | None = None,
+    ) -> Found:
+        """With `request`, a question about a company of the library gets that company's reports
+        only (layer 0.2)."""
         own = [document_chunk(doc) for doc in documents]
         links = {chunk.url for chunk in own if chunk.url}  # the corpus may hold the same page
         vector = self._query_vector(question)
         mode: SearchMode = "bm25" if vector is None else "hybrid"
-        ranked = self.index.search(
-            question, k=len(self.index.chunks) or 1, mode=mode, vector=vector
-        )
+        everything = len(self.index.chunks) or 1
+        ranked: list[Hit] = []
+        if request is not None:
+            self._reports = self._reports or CompanyReports(self.index)
+            ranked = self._reports.search(question, request, everything, mode, vector)
+        ranked = ranked or self.index.search(question, k=everything, mode=mode, vector=vector)
         hits = [hit for hit in ranked if hit.chunk.url not in links][: max(0, k - len(own))]
         chunks = [*own, *(hit.chunk for hit in hits)]
         passages = [Passage.of(number, chunk) for number, chunk in enumerate(chunks, start=1)]

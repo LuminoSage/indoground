@@ -69,9 +69,11 @@ class Script:
     def __init__(self, *replies: str) -> None:
         self.replies = list(replies)
         self.asked: list[Messages] = []
+        self.stops: list[tuple[str, ...]] = []
 
-    def __call__(self, messages: Messages, max_tokens: int) -> ChatResult:
+    def __call__(self, messages: Messages, max_tokens: int, stop: Sequence[str] = ()) -> ChatResult:
         self.asked.append(messages)
+        self.stops.append(tuple(stop))
         return ChatResult(self.replies[len(self.asked) - 1], 10, 5, 7, {"done_reason": "stop"})
 
 

@@ -23,7 +23,7 @@ import platform
 import subprocess
 import threading
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
@@ -195,9 +195,11 @@ def _call_with_retries(
     request: RunRequest,
     sleep: Callable[[float], None],
     max_tokens: int,
+    stop: Sequence[str] = (),
 ) -> ChatResult:
     """Raises `CallFailed` after the last attempt."""
     last_error = ""
+    more = {"stop": list(stop)} if stop else {}
     for attempt in range(request.retries + 1):
         try:
             return model.chat(
@@ -206,6 +208,7 @@ def _call_with_retries(
                 max_tokens=max_tokens,
                 seed=request.settings.seed,
                 timeout_s=request.system.timeout_s,
+                **more,
             )
         except Exception as exc:  # noqa: BLE001 - any failure is recorded, the run goes on
             last_error = f"{type(exc).__name__}: {exc}"
@@ -224,13 +227,18 @@ class _CachedCalls:
         self.settings = request.settings.as_dict(request.system.context_tokens)
         self.cache = JsonlCache(request.cache_dir / "calls" / f"{request.system.system_id}.jsonl")
 
-    def __call__(self, messages: Messages, max_tokens: int) -> ChatResult:
+    def __call__(self, messages: Messages, max_tokens: int, stop: Sequence[str] = ()) -> ChatResult:
         system_id = self.request.system.system_id
-        key = cache_key(system_id, messages, self.settings | {"max_tokens": max_tokens})
+        settings = self.settings | {"max_tokens": max_tokens}
+        if stop:  # left out otherwise: the key of a plain call stays what it was
+            settings["stop"] = list(stop)
+        key = cache_key(system_id, messages, settings)
         stored = None if self.request.force else self.cache.get(key)
         if stored is not None:
             return ChatResult(**stored)
-        result = _call_with_retries(self.model, messages, self.request, self.sleep, max_tokens)
+        result = _call_with_retries(
+            self.model, messages, self.request, self.sleep, max_tokens, stop
+        )
         reason = finish_reason(result)
         kept = replace(result, raw={"done_reason": reason} if reason else {})
         self.cache.put(key, asdict(kept), system_id)

@@ -25,6 +25,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from indoground.io import sha256_file
+from indoground.layer.evidence import Evidence, figures
 from indoground.layer.formatter import latex_to_text
 from indoground.layer.passages import Passage
 from indoground.layer.sentences import (
@@ -37,18 +38,13 @@ from indoground.layer.sentences import (
 )
 from indoground.parse_id import (
     ParsedNumber,
-    find_dates,
     find_numbers,
-    find_periods,
-    find_times,
     find_urls,
-    normalize_text,
 )
 
 WEIGHTS = "model.safetensors"
 NUMBER_SLACK = 0.005
 GROWTH_SLACK = 0.15  # percentage points, as in the period guard
-_YEAR = re.compile(r"(?:19|20)\d{2}")
 _WORD = re.compile(r"[a-z0-9]+")
 _SCALED = re.compile(r"(?i)[a-z%]")  # "miliar", "persen", "%": the unit is written with it
 _NUMERAL = re.compile(r"\d[\d.,]*\d|\d")
@@ -182,23 +178,17 @@ class Decision:
     detail: str | None = None
     entailment: float | None = None
     contradiction: float | None = None
+    marks: tuple[int, ...] | None = None  # the right source numbers, when the answer's are wrong
 
     def trace(self) -> dict[str, Any]:
         row = {"sentence": self.sentence, "citations": list(self.citations)}
+        if self.marks is not None:
+            row["marks"] = list(self.marks)
         row |= {"supported": self.supported, "reason": self.reason, "detail": self.detail}
         for name in ("entailment", "contradiction"):
             value = getattr(self, name)
             row[name] = None if value is None else round(value, 4)
         return row
-
-
-def figures(text: str) -> list[ParsedNumber]:
-    """Amounts, percentages and counts: not dates, clock times, years, periods or `[n]` marks."""
-    text = latex_to_text(text)  # "$2{,}71\\%$" is 2,71%
-    text = CITATION.sub(lambda m: " " * len(m[0]), normalize_text(text))
-    parsed = (*find_dates(text), *find_times(text), *find_periods(text), *find_urls(text))
-    found = find_numbers(text, [(p.start, p.end) for p in parsed])
-    return [n for n in found if not (n.unit is None and _YEAR.fullmatch(n.text))]
 
 
 def _numeral(text: str) -> str:
@@ -269,6 +259,7 @@ def _overlap(window: str, words: set[str]) -> float:
 class Verifier:
     nli: NliModel
     settings: NliSettings
+    evidence: bool = False  # layer 0.2: look figures up with `evidence.py`, and correct the marks
 
     def _contradicted(self, claim: str, sources: list[Passage]) -> tuple[bool, NliScore | None]:
         words = set(_WORD.findall(claim.lower()))
@@ -292,22 +283,28 @@ class Verifier:
         sentences = split_sentences(answer)
         everywhere = _Known.of(p.text for p in passages)
         shown = [n for s in sentences for n in figures(s.text) if everywhere.has(n)]
+        evidence = Evidence(passages) if self.evidence else None
         for sentence in sentences:
             citations = tuple(n for n in cited_numbers(sentence.text) if n in by_number)
             claim = latex_to_text(keep_citations(sentence.text, set())).replace("**", "").strip()
+            marks = citations
+            if evidence:
+                backing = evidence.back(sentence.text, citations)
+                outside, marks = backing.unstated, backing.marks
             # A sentence without a mark may lean on any of the passages.
-            sources = [by_number[n] for n in citations] or list(passages)
-            stated = figures(sentence.text)
-            in_sources = _Known.of(p.text for p in sources)
-            outside = [n for n in stated if not in_sources.has(n)]
+            sources = [by_number[n] for n in marks] or list(passages)
+            if evidence is None:
+                in_sources = _Known.of(p.text for p in sources)
+                outside = [n for n in figures(sentence.text) if not in_sources.has(n)]
+            better = marks if marks != citations else None
             unknown = [n for n in outside if not (allowed.has(n) or _worked_out(n, shown))]
             if unknown:
                 names = ", ".join(dict.fromkeys(n.text.strip() for n in unknown))
                 decisions.append(Decision(claim, citations, False, "number", names))
                 continue
             # A figure that no passage states leaves the model nothing to compare it with.
-            if not citations or outside or _DECLINES.search(claim):
-                decisions.append(Decision(claim, citations, True))
+            if not marks or outside or _DECLINES.search(claim):
+                decisions.append(Decision(claim, citations, True, marks=better))
                 continue
             against, score = self._contradicted(claim, sources)
             decisions.append(
@@ -318,6 +315,7 @@ class Verifier:
                     "contradiction" if against else None,
                     entailment=score.entailment if score else None,
                     contradiction=score.contradiction if score else None,
+                    marks=better,
                 )
             )
         return decisions
@@ -327,10 +325,25 @@ class Verifier:
 
 
 def drop_unsupported(answer: str, decisions: Sequence[Decision]) -> str:
-    """The answer without the rejected sentences."""
+    """The answer without the rejected sentences, and with the corrected source numbers."""
     sentences = split_sentences(answer)
-    kept = [s for s, d in zip(sentences, decisions, strict=True) if d.supported]
-    return join_sentences([Sentence(s.text, s.after) for s in kept]).strip()
+    kept = [
+        Sentence(s.text if d.marks is None else with_marks(s.text, d.marks), s.after)
+        for s, d in zip(sentences, decisions, strict=True)
+        if d.supported
+    ]
+    return join_sentences(kept).strip()
+
+
+def with_marks(sentence: str, numbers: Sequence[int]) -> str:
+    """The sentence with these source numbers in place of its own."""
+    marks = "".join(f"[{n}]" for n in numbers)
+    first = CITATION.search(sentence)
+    if first:
+        rest = keep_citations(sentence[first.end() :], set())
+        return f"{sentence[: first.start()]}{marks}{rest}"
+    body = sentence.rstrip(".!? ")
+    return f"{body} {marks}{sentence[len(body) :].strip() or '.'}"
 
 
 def says_nothing(answer: str) -> bool:

@@ -440,12 +440,35 @@ ids, because runs are published and those documents may not be (section 12).
 packages it says what is missing and goes on; `gen` stops instead, because a benchmark run must be complete. The mock
 system never needs the NLI packages: it runs with the figure test only.
 
-Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval+verifier`, `full`.
+Ablation set for v0.1: `base` (no layer), `clock`, `clock+formatter`, `retrieval+verifier`, `full`. On the held-out
+questions (section 4): `base`, `full` and `full_v2`.
 
 `indoground verifier-trial --system <yaml> [--max-rejected 2] [--out <json>]` tests the verifier before a run: it
 gets the verified key facts of `sumber` and `terkini` with the passages from their official source, and fails when it
 rejects more than two. Three made-up contradictions show whether its NLI model can reject at all. No language model
 is asked.
+
+### Layer 0.2
+
+`configs/layer/full_v2.yaml` is `full` plus three switches. They are off by default, so `full` stays layer 0.1: a
+replay of the three published `full` runs gives the same 161 answers each.
+
+- `evidence` (`evidence.py`, `number_words.py`): the figure test looks in every passage of the cited document, and
+  corrects the source number when another passage states the figure. A document that was not cited counts only if one
+  sentence about the same thing, for the same year, states exactly that figure. Numbers written as words count, a table
+  in millions is read in its unit, and counts of the same thing in one sentence may be added up. In return a whole
+  number below 100 must count the same thing in the source as in the answer: "20 cabang olahraga" is no proof for
+  "20 emas". The number of a law needs its year.
+- `company_search` (`company_search.py`): a finance question that names one company of the library searches only that
+  company's reports, and the reports of each period the calculation needs take turns.
+- `stop_at_sources`: the model is told to stop at its own `Sumber:` list, which the layer throws away anyway. Ollama
+  replaces the model's own stop texts by those of a request, so the adapter sends both. The stop texts are part of the
+  cache key only when they are set.
+
+`indoground layer-replay <run>... --system <yaml> --layer <yaml> [--wrong-figures] [--out <json>]` tries a setup on the
+replies of saved runs, with no language model. It never guesses: an answer whose prompt changed, or that would be
+asked again for a new reason, is listed and left open. `--wrong-figures` changes one figure at a time in the sentences
+that were kept and counts how many the figure test still lets through.
 
 ## 12. Corpus
 
@@ -533,16 +556,19 @@ Nothing is scored or saved.
 `notebooks/kaggle_layer.ipynb` runs the layer setups. Its inputs are the private dataset with `chunks.jsonl` and the
 output of the index notebook. Before it pulls a model it runs `corpus check --sha256`, which stops unless the passages
 are the pinned version and every passage and question has a vector (a run without them would quietly search by
-keywords only), and `verifier-trial`. Then per system: pull, `sanity`, and per setup `gen --mode layer` and `runs pack`;
-after `base` also `runs same` against the published baseline runs. `TRIAL` asks the first system a few questions per
-category; `None` runs everything. The NLI model runs on the CPU: the graphics memory stays free for the language
-model, and the pinned PyTorch no longer supports the P100.
+keywords only), stops if a question is still a draft, and runs `verifier-trial`. It makes the missing question vectors
+with `corpus embed`. `SETUPS` names the setups per folder of questions: `base`, `full` and `full_v2` for
+`data/heldout`, `full_v2` for `data/items`. Then per system: pull, `sanity`, and per setup `gen --mode layer` and
+`runs pack`; on `data/items` also `runs same` against the published runs. `TRIAL` asks the first system a few
+questions per category of `data/items`, never a held-out one; `None` runs everything. The NLI model runs on the CPU:
+the graphics memory stays free for the language model, and the pinned PyTorch no longer supports the P100.
 
 `notebooks/kaggle_score.ipynb` scores those runs without a paid API key. It must be imported into a notebook made
 at `kaggle.com/benchmarks/tasks/new`, the only kind with access to the model proxy, with the generation notebook
 added as input. Cells: clone the repo and `uv sync`; collect the runs; per run `urls check` and
 `score --provider kaggle`, with one more pass if items are incomplete; `report`, for layer runs with `--compare base`;
-and one zip with the scored runs, the verdict caches and the report.
+and one zip with the scored runs, the verdict caches and the report. The manifest of a run says which questions it
+answered; runs on `data/heldout` get a report of their own, such as `reports/layer-heldout`.
 
 `notebooks/kaggle_index.ipynb` makes the vectors for search by meaning. Its input is a private Kaggle dataset with
 `data/corpus/chunks.jsonl`. Cells: the same setup as the generation notebook; copy the passages; pull `bge-m3`;
@@ -564,7 +590,7 @@ indoground/
   .env.example  .gitignore
   .github/workflows/ci.yml  secrets-scan.yml  publish.yml
   configs/systems/*.yaml  configs/corpus.yaml  configs/retrieval.yaml  configs/sources_allowlist.yaml
-  configs/layer/{base,clock,clock_formatter,retrieval_verifier,full}.yaml  configs/verifier.yaml
+  configs/layer/{base,clock,clock_formatter,retrieval_verifier,full,full_v2}.yaml  configs/verifier.yaml
   data/items/{waktu,periode,sumber,terkini,format}.jsonl
   data/heldout/{waktu,periode,sumber,terkini}.jsonl, SHA256SUMS
   data/reference/zones_by_province.csv  data/reference/cities.csv
@@ -583,7 +609,8 @@ indoground/
     runner.py
     checks/     (registry.py, time.py, numbers.py, math.py, format.py, citations.py, facts.py, abstain.py)
     layer/      (router.py, clock.py, retrieval.py, period.py, verifier.py, formatter.py, pipeline.py, config.py,
-                 passages.py, sentences.py, trial.py, cli.py)
+                 passages.py, sentences.py, evidence.py, number_words.py, company_search.py, trial.py, replay.py,
+                 cli.py)
     corpus/     (cli.py, sources.py, fetch.py, extract.py, chunk.py, build.py, embed.py, index.py, evaluate.py)
     site/       (build.py, templates/)
   tests/  (test_*.py, fixtures/)

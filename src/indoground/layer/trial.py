@@ -46,7 +46,7 @@ class Trial:
         return asdict(self)
 
 
-def _no_model(messages: Messages, max_tokens: int) -> ChatResult:
+def _no_model(messages: Messages, max_tokens: int, *more: Any) -> ChatResult:
     raise ValueError("the trial asks no language model, but the router needed one")
 
 

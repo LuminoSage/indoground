@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections.abc import Sequence
 from typing import Any
 
 import httpx
@@ -41,6 +42,7 @@ RAW_KEYS = (
 INFO_TIMEOUT_S = 30.0
 REPEAT_LIMIT_ERROR = "token repeat limit reached"
 REPEAT_LIMIT = "repeat_limit"
+_STOP = re.compile(r'^stop\s+"?(.*?)"?\s*$', re.MULTILINE)
 _MODEL_FILE = re.compile(r"^FROM\s+.*sha256-([0-9a-f]{64})\s*$", re.MULTILINE)
 
 
@@ -58,6 +60,7 @@ class OllamaModel:
         self.model = model
         self.context_tokens = context_tokens
         self._client = client or httpx.Client()
+        self._stops: list[str] | None = None
 
     def _info(self, method: str, path: str, **kwargs: Any) -> dict[str, Any]:
         url = f"{self.base_url}{path}"
@@ -86,6 +89,14 @@ class OllamaModel:
             model_file_sha256=model_file[1] if model_file else None,
         )
 
+    def _own_stops(self) -> list[str]:
+        """The stop texts of the model itself. A `stop` in the request takes their place, so they
+        are sent along. `POST /api/show` lists them in `parameters`, one `stop "<text>"` a line."""
+        if self._stops is None:
+            shown = self._info("POST", "/api/show", json={"model": self.model})
+            self._stops = _STOP.findall(str(shown.get("parameters") or ""))
+        return self._stops
+
     def chat(
         self,
         messages: list[dict[str, Any]],
@@ -94,6 +105,7 @@ class OllamaModel:
         max_tokens: int,
         seed: int | None,
         timeout_s: float,
+        stop: Sequence[str] = (),
     ) -> ChatResult:
         options: dict[str, Any] = {
             "num_ctx": self.context_tokens,
@@ -102,6 +114,8 @@ class OllamaModel:
         }
         if seed is not None:
             options["seed"] = seed
+        if stop:
+            options["stop"] = [*self._own_stops(), *stop]
         payload = {"model": self.model, "messages": messages, "stream": False, "options": options}
 
         started = time.perf_counter()

@@ -56,10 +56,14 @@ class FakeKaggle:
         self.unscored = list(unscored)  # incomplete items after each scoring pass
         self.shown: list[str] = []
 
-    def add_run(self, run_id: str, zipped: bool = True) -> None:
+    def add_run(self, run_id: str, zipped: bool = True, questions: str = "data/items") -> None:
         folder = self.input / "outputs" / run_id
         folder.mkdir(parents=True)
-        manifest = {"run_id": run_id, "counts": {"selected": 2, "errors": 0}}
+        manifest = {
+            "run_id": run_id,
+            "counts": {"selected": 2, "errors": 0},
+            "items_file_hashes": {f"{questions}/waktu.jsonl": "ab" * 32},
+        }
         (folder / "manifest.json").write_text(json.dumps(manifest))
         if zipped:
             with zipfile.ZipFile(self.input / f"{run_id}.zip", "w") as archive:
@@ -110,7 +114,9 @@ def test_scores_every_run_and_packs_the_result(
     kinds = [re.search(r"indoground (\w+(?: check| unpack)?)", c)[1] for c in kaggle.commands]
     assert kinds == ["runs unpack", "urls check", "score", "urls check", "score", "report"]
     assert all("--provider kaggle" in c for c in kaggle.commands if " score " in c)
-    assert kaggle.commands[-1].endswith("--runs a-closed b-closed --out reports/baseline")
+    assert kaggle.commands[-1].endswith(
+        "--runs a-closed b-closed --items data/items --out reports/baseline"
+    )
     with zipfile.ZipFile(kaggle.out / "baseline-scored.zip") as archive:
         assert {"runs/a-closed/scores.jsonl", "reports/baseline/report.md"} <= set(
             archive.namelist()
@@ -126,10 +132,37 @@ def test_layer_runs_are_compared_with_a_setup(
     kaggle.add_run("a-layer-full")
     kaggle.run(monkeypatch, REPORT="reports/layer", COMPARE="base")
     assert kaggle.commands[-1].endswith(
-        "--runs a-layer-base a-layer-full --out reports/layer --compare base"
+        "--runs a-layer-base a-layer-full --items data/items --out reports/layer --compare base"
     )
     with zipfile.ZipFile(kaggle.out / "layer-scored.zip") as archive:
         assert "reports/layer/report.md" in archive.namelist()
+
+
+def test_held_out_questions_get_a_report_of_their_own(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    kaggle = FakeKaggle(tmp_path)
+    kaggle.add_run("a-layer-base", questions="data/heldout")
+    kaggle.add_run("b-layer-full_v2", questions="data/heldout")
+    kaggle.add_run("c-layer-full_v2")
+    kaggle.run(monkeypatch, REPORT="reports/v2", COMPARE="base")
+    scored = [c.split(" --run ")[1] for c in kaggle.commands if " score " in c]
+    assert scored == [
+        "a-layer-base --items data/heldout --provider kaggle",
+        "b-layer-full_v2 --items data/heldout --provider kaggle",
+        "c-layer-full_v2 --items data/items --provider kaggle",
+    ]
+    known, heldout = [c.split(" report ")[1] for c in kaggle.commands if " report " in c]
+    # Nothing to compare with among the known questions: no `base` run was made.
+    assert known == "--runs c-layer-full_v2 --items data/items --out reports/v2"
+    assert heldout == (
+        "--runs a-layer-base b-layer-full_v2 --items data/heldout --out reports/v2-heldout "
+        "--compare base"
+    )
+    with zipfile.ZipFile(kaggle.out / "v2-scored.zip") as archive:
+        names = set(archive.namelist())
+    assert {"reports/v2/report.md", "reports/v2-heldout/report.md"} <= names
+    assert len(kaggle.shown) == 2
 
 
 def test_incomplete_items_get_one_more_pass(

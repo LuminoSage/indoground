@@ -15,7 +15,7 @@ from indoground.cli import app
 from indoground.config import SystemConfig
 from indoground.io import read_items
 from indoground.layer.config import load_layer_config
-from indoground.layer.pipeline import build_pipeline
+from indoground.layer.pipeline import STOP_AT_SOURCES, build_pipeline
 from indoground.layer.verifier import NliError
 from indoground.models.mock import MockModel
 from indoground.paths import LAYERS_DIR, SEED_FILE, SYSTEMS_DIR
@@ -27,7 +27,8 @@ SEEDS = read_items(SEED_FILE)
 READY = [i.id for i in SEEDS if i.status == "ready" and "layer" in i.modes]
 MOCK = SystemConfig(system_id="mock", adapter="mock", model="mock")
 MOCK_FILE = str(SYSTEMS_DIR / "mock.yaml")
-SETUPS = ("base", "clock", "clock_formatter", "retrieval_verifier", "full")
+SETUPS = ("base", "clock", "clock_formatter", "retrieval_verifier", "full", "full_v2")
+WITH_SEARCH = ("retrieval_verifier", "full", "full_v2")
 cli = CliRunner()
 
 
@@ -77,7 +78,7 @@ def test_every_setup_runs_on_the_mock(tmp_path: Path, corpus_dir: Path, setup: s
         assert generation.trace["final_text"] == generation.output_text
     manifest = RunManifest.model_validate_json((result.run_dir / "manifest.json").read_text())
     assert manifest.layer is not None and manifest.layer["config"]["name"] == setup
-    assert (manifest.layer["corpus"] is not None) == (setup in ("retrieval_verifier", "full"))
+    assert (manifest.layer["corpus"] is not None) == (setup in WITH_SEARCH)
 
 
 def test_the_clock_setup_changes_only_time_questions(tmp_path: Path, corpus_dir: Path) -> None:
@@ -256,3 +257,23 @@ def test_answer_with_sources_prints_every_step(corpus_dir: Path) -> None:
 def test_answer_refuses_bad_options(corpus_dir: Path, args: tuple[str, ...], message: str) -> None:
     code, out = answer(corpus_dir, *args)
     assert code == 2 and message in " ".join(out.replace("│", " ").split())
+
+
+def test_the_stops_of_the_new_setup_have_their_own_cache(tmp_path: Path, corpus_dir: Path) -> None:
+    """A reply that was cut short must not be reused where the whole one is asked for."""
+
+    class Recorder(MockModel):
+        stops: list[tuple[str, ...]] = []
+
+        def chat(self, messages: Any, *, stop: Any = (), **settings: Any) -> Any:
+            self.stops.append(tuple(stop))
+            return super().chat(messages, stop=stop, **settings)
+
+    model = Recorder("mock", SEEDS)
+    run(tmp_path, corpus_dir, "full", model)
+    assert set(model.stops) == {()}
+    before = len(model.stops)
+    run(tmp_path, corpus_dir, "full_v2", model)
+    new = model.stops[before:]
+    # The questions without sources send the same prompt as before and use the stored reply.
+    assert new and set(new) == {STOP_AT_SOURCES}

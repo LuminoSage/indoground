@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -14,6 +14,7 @@ from indoground.config import GENERATION, load_system_config
 from indoground.corpus.build import CorpusNotBuilt
 from indoground.layer.config import load_layer_config
 from indoground.layer.pipeline import LayerInput, LayerPipeline, Messages, build_pipeline
+from indoground.layer.replay import ReplayReport, replay_one, report_lines, try_wrong_figures
 from indoground.layer.trial import run_trial, trial_lines
 from indoground.layer.verifier import NliError
 from indoground.models import build_model
@@ -21,6 +22,7 @@ from indoground.models.base import ChatResult, ModelError
 from indoground.paths import CORPUS_DIR, ITEMS_DIR, LAYERS_DIR
 from indoground.prompting import CHANNEL_LINES
 from indoground.runner import load_items
+from indoground.runstore import GENERATIONS_FILE, read_generations
 
 LayerOption = Annotated[
     Path | None, typer.Option("--layer", help="Layer config YAML, for example full.yaml.")
@@ -106,13 +108,14 @@ def answer(
         model = build_model(config, load_items(ITEMS_DIR))
         pipeline = _pipeline(layer or LAYERS_DIR / "full.yaml", config, corpus_dir)
 
-        def call(messages: Messages, max_tokens: int) -> ChatResult:
+        def call(messages: Messages, max_tokens: int, stop: Sequence[str] = ()) -> ChatResult:
             return model.chat(
                 messages,
                 temperature=GENERATION.temperature,
                 max_tokens=max_tokens,
                 seed=GENERATION.seed,
                 timeout_s=config.timeout_s,
+                **({"stop": list(stop)} if stop else {}),
             )
 
         result = pipeline.answer(asked, call)
@@ -156,3 +159,44 @@ def verifier_trial(
         raise _fail(f"{len(trial.rejected)} true sentences rejected; at most {max_rejected} may be")
     if not trial.caught:
         typer.echo("WARNING: the checker caught none of the made-up contradictions.")
+
+
+def layer_replay(
+    runs: Annotated[list[Path], typer.Argument(help="Folders of layer runs.")],
+    system: Annotated[Path, typer.Option("--system", help="System config YAML of the runs.")],
+    layer: Annotated[Path, typer.Option("--layer", help="The setup to try.")],
+    wrong_figures: Annotated[
+        bool, typer.Option("--wrong-figures", help="Also try sentences with a wrong figure.")
+    ] = False,
+    items: Annotated[Path, typer.Option("--items", help="Folder with the items.")] = ITEMS_DIR,
+    out: Annotated[Path | None, typer.Option("--out", help="JSON file with every answer.")] = None,
+    corpus_dir: CorpusDirOption = CORPUS_DIR,
+) -> None:
+    """Run saved answers through a layer setup again, without a model."""
+    try:
+        config = load_layer_config(layer)
+        pipeline = build_pipeline(
+            config, load_system_config(system), corpus_dir=corpus_dir, numbers_only=True
+        )
+        by_id = {item.id: item for item in load_items(items)}
+        reports = {}
+        for run in runs:
+            if not (run / GENERATIONS_FILE).is_file():
+                raise ValueError(f"no run in {run}")
+            saved = list(read_generations(run / GENERATIONS_FILE))
+            pairs = [(by_id[g.item_id], g) for g in saved if g.error is None]
+            answers = [replay_one(pipeline, *pair) for pair in pairs]
+            wrong = try_wrong_figures(pipeline, pairs) if wrong_figures else None
+            reports[run.name] = ReplayReport(config.name, answers, wrong)
+    except (OSError, ValueError, KeyError) as exc:
+        raise _fail(str(exc)) from exc
+    for name, report in reports.items():
+        typer.echo(f"{name}")
+        for line in report_lines(report):
+            typer.echo(f"  {line}")
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        about = {name: report.as_dict() for name, report in reports.items()}
+        out.write_text(
+            json.dumps(about, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        )

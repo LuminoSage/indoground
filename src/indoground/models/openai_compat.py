@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import time
+from collections.abc import Sequence
 from typing import Any
 
 import httpx
@@ -47,6 +48,7 @@ class OpenAICompatModel:
         max_tokens: int,
         seed: int | None,
         timeout_s: float,
+        stop: Sequence[str] = (),
     ) -> ChatResult:
         payload: dict[str, Any] = {
             "model": self.model,
@@ -57,6 +59,8 @@ class OpenAICompatModel:
         }
         if seed is not None:
             payload["seed"] = seed
+        if stop:
+            payload["stop"] = list(stop)
 
         started = time.perf_counter()
         try:

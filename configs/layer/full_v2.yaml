@@ -1,0 +1,12 @@
+# Layer 0.2: the whole layer, with the faults of the first full runs repaired (SPEC 11).
+layer:
+  clock: true
+  retrieval: true
+  period_guard: true
+  verifier: true
+  formatter: true
+  top_k: 5
+  max_retries: 1
+  evidence: true          # figures: whole document, words, table units, sums; right source numbers
+  company_search: true    # a question about one company searches only its reports
+  stop_at_sources: true   # no source list by the model; the layer adds its own

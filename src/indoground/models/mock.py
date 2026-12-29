@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Sequence
 from typing import Any
 
 from indoground.format_id import clock_text, decimal_text, long_date, period_name
@@ -200,6 +201,7 @@ class MockModel:
         max_tokens: int,
         seed: int | None,
         timeout_s: float,
+        stop: Sequence[str] = (),
     ) -> ChatResult:
         self.calls += 1
         item = self.find_item(messages)

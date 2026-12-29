@@ -16,7 +16,7 @@ import hashlib
 import math
 import re
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -60,9 +60,11 @@ from indoground.reference import Gazetteer
 from indoground.schema import ContextDoc, Item
 
 Messages = list[dict[str, str]]
-Caller = Callable[[Messages, int], ChatResult]  # messages and the token limit of the reply
+# Messages, the token limit of the reply and, in layer 0.2, the texts that end it.
+Caller = Callable[..., ChatResult]
 
 ROUTER_TOKENS = 12
+NOT_IN_ANSWERS = ("cli.py", "trial.py", "replay.py")  # layer code that never shapes an answer
 PROMPT_MARGIN = 512  # chat template marks, the calculation, and the note asking for a correction
 _TOKENISH = re.compile(r"[^\W\d_]+|\d|[^\w\s]|_")
 # One `[n]` per line and no nested repeats: a model stuck on "[1] [1] [1]" must not hang the run.
@@ -70,6 +72,10 @@ _OWN_LIST = re.compile(
     r"(?i)\n[ \t]*(?:#+[ \t]*)?\**(?:daftar[ \t]+)?(?:sumber|referensi)\**[ \t]*:?\**[ \t]*"
     r"(?:\[\d+\][^\n]*)?(?:\n(?:[ \t]*\n)?[ \t]*(?:[-*•]|\d+\.)?[ \t]*\[\d+\][^\n]*)*\s*$"
 )
+
+# How the three models start a source list of their own. In the first full runs, 71% to 82% of the
+# words of two of them were such lists, written after the answer was finished.
+STOP_AT_SOURCES = ("\nSumber:", "\n**Sumber", "\n## Sumber", "\nDaftar sumber:", "\nReferensi:")
 
 
 @dataclass(frozen=True)
@@ -147,7 +153,7 @@ def fingerprint() -> str:
     part of the cache key: answers made by older layer code are not reused."""
     package = Path(__file__).parent
     files = [
-        *(p for p in sorted(package.glob("*.py")) if p.name not in ("cli.py", "trial.py")),
+        *(p for p in sorted(package.glob("*.py")) if p.name not in NOT_IN_ANSWERS),
         *(PROMPTS_DIR / name for name in ("layer.txt", "router.txt")),
         *(package.parent / f"{name}.py" for name in ("format_id", "parse_id", "reference")),
         *sorted(REFERENCE_DIR.glob("*.csv")),
@@ -157,6 +163,12 @@ def fingerprint() -> str:
         digest.update(path.name.encode() + b"\0")
         digest.update(path.read_text(encoding="utf-8").encode("utf-8") + b"\0")
     return digest.hexdigest()
+
+
+def cut_at(text: str, stops: Sequence[str]) -> str:
+    """What is before the first of these texts, for a server that does not stop there itself."""
+    ends = [at for stop in stops if (at := text.find(stop)) >= 0]
+    return text[: min(ends)] if ends else text
 
 
 def finish_reason(result: ChatResult) -> str | None:
@@ -178,6 +190,8 @@ class LayerPipeline:
             raise ValueError(f"layer {self.config.name} needs the corpus")
         if self.config.verifier and self.verifier is None:
             raise ValueError(f"layer {self.config.name} needs a verifier")
+        if self.verifier is not None:
+            self.verifier = replace(self.verifier, evidence=self.config.evidence)
 
     def identity(self, prepared: Prepared | None = None) -> dict[str, Any]:
         """What, besides the prompt, decides the answer. Part of the prompt hash."""
@@ -220,8 +234,10 @@ class LayerPipeline:
             prepared.clock = current_time(asked.question, asked.now_utc, self.gazetteer)
         if self.config.retrieval and (found_route.needs_sources or asked.context_docs):
             assert self.retriever is not None
+            company = self.config.company_search and found_route.has("finance")
+            request = read_request(asked.question) if company else None
             prepared.found = self.retriever.search(
-                asked.question, asked.context_docs, self.config.top_k
+                asked.question, asked.context_docs, self.config.top_k, request
             )
             prepared.passages = self._that_fit(asked.question, prepared.found.passages)
             prepared.grounded = True
@@ -277,7 +293,7 @@ class LayerPipeline:
                 )
             elif decision.reason == "contradiction":
                 problems.append(f'Kalimat ini bertentangan dengan sumbernya: "{decision.sentence}"')
-        if not any(d.citations for d in decisions) and figures(text):
+        if not any(d.marks or d.citations for d in decisions) and figures(text):
             problems.append("Jawaban tidak menulis nomor sumber seperti [1].")
         return decisions, problems
 
@@ -285,9 +301,11 @@ class LayerPipeline:
         attempts: list[Attempt] = []
         messages = prepared.messages
         while True:
-            result = call(messages, self.max_tokens)
+            stops = STOP_AT_SOURCES if self.config.stop_at_sources and prepared.grounded else ()
+            result = call(messages, self.max_tokens, *([stops] if stops else []))
             # The layer lists the cited sources itself; a list by the model would count as claims.
-            text = _OWN_LIST.sub("", result.text) if prepared.grounded else result.text
+            text = cut_at(result.text, stops)
+            text = _OWN_LIST.sub("", text) if prepared.grounded else text
             attempts.append(Attempt(result, text, *self._review(prepared, text)))
             if not attempts[-1].problems or len(attempts) > self.config.max_retries:
                 break
@@ -315,7 +333,7 @@ class LayerPipeline:
         cited: list[Passage] = []
         if prepared.grounded:
             numbers = cited_numbers(text)
-            if not cited_numbers(attempt.text) and not empty:
+            if not (numbers or cited_numbers(attempt.text)) and not empty:
                 # No marks in the text, but the list the model wrote itself names its sources.
                 numbers = cited_numbers(attempt.result.text)
             cited = [p for p in prepared.passages if p.number in numbers]

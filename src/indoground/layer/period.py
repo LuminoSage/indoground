@@ -141,6 +141,14 @@ def read_request(question: str) -> PeriodRequest | None:
     return PeriodRequest(metric, periods[0], base, growth=True)
 
 
+def needed_periods(request: PeriodRequest) -> list[PeriodKey]:
+    """The periods whose totals answer the question: the one asked for, the one it is compared
+    with, and the totals since January that give a quarter by subtraction."""
+    asked = [p for p in (request.period, request.base) if p]
+    parts = [[p, *((part, p[1]) for part in _PARTS.get(p[0], ()))] for p in asked]
+    return list(dict.fromkeys(period for group in parts for period in group))
+
+
 # --- What the passages say ------------------------------------------------------------------
 
 

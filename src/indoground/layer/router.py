@@ -113,7 +113,7 @@ def _instructions() -> str:
     return PROMPT.read_text(encoding="utf-8").strip()
 
 
-_MODEL_WORDS: dict[str, Intent] = {
+MODEL_WORDS: dict[str, Intent] = {
     "waktu": "time_now",
     "keuangan": "finance",
     "hitungan": "math",
@@ -129,7 +129,7 @@ def model_messages(question: str) -> list[dict[str, str]]:
 def read_model_answer(answer: str) -> Intent | None:
     """The one label in a short reply; None when it holds none or several."""
     words = set(re.findall(r"[a-z]+", answer.lower()[:80]))
-    found = [intent for word, intent in _MODEL_WORDS.items() if word in words]
+    found = [intent for word, intent in MODEL_WORDS.items() if word in words]
     return found[0] if len(found) == 1 else None
 
 

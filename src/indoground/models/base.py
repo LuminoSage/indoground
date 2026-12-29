@@ -28,6 +28,8 @@ class ChatModel(Protocol):
 
     system_id: str
 
+    # The adapters of the tested models also take `stop`, texts that end the reply. It is passed
+    # only when a layer setup asks for it, so all other calls stay the same.
     def chat(
         self,
         messages: list[dict[str, Any]],
