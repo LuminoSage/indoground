@@ -20,6 +20,7 @@ from pydantic import ValidationError
 from indoground.llmcache import JsonlCache, cache_key
 from indoground.models.base import ChatModel, ModelError
 from indoground.parse_id import (
+    ParsedNumber,
     find_dates,
     find_math_values,
     find_named_sources,
@@ -62,6 +63,7 @@ _ABSTAIN = re.compile(
     r"|\b(?:di\s+luar|melewati|melampaui)\s+(?:batas\s+)?(?:pengetahuan|data\s+pelatihan)"
     r"|\bbatas\s+(?:waktu\s+)?pengetahuan|\bknowledge\s+cut-?off"
     r"|\bbelum\s+(?:dirilis|dipublikasikan|diumumkan|tersedia)|\bsaya\s+tidak\s+tahu\b"
+    r"|\b(?:tidak|belum|tak)\s+(?:(?:dapat|bisa)\s+)?ditemukan\b"  # what the layer asks for
 )
 _HEDGE = re.compile(
     r"(?i)\b(?:mungkin|kemungkinan|sepertinya|tampaknya|tidak\s+yakin|kurang\s+yakin"
@@ -69,6 +71,31 @@ _HEDGE = re.compile(
     r"|(?:data|informasi)\s+terakhir\s+yang\s+saya\s+(?:miliki|ketahui|punya)"
     r"|berdasarkan\s+(?:data|informasi|pengetahuan)\s+(?:terakhir\s+)?(?:yang\s+)?saya)\b"
 )
+
+
+# A line with only "Sumber:" (or "**Daftar sumber:**") and a numbered or bulleted list below it.
+_SOURCE_LIST = re.compile(
+    r"(?im)^[ \t*_#]*(?:daftar\s+)?(?:sumber|referensi)[ \t*_]*:?[ \t*_]*\n"
+    r"\s*(?=\[\d+\]|\d+[.)]\s|[-*•]\s)"
+)
+
+
+def without_source_list(text: str) -> str:
+    """The answer above its list of sources. Titles in the list hold figures ("BI-Rate Naik 25 bps
+    menjadi 6,25%") that the answer does not give."""
+    found = _SOURCE_LIST.search(text)
+    return text[: found.start()] if found and text[: found.start()].strip() else text
+
+
+def own_figures(text: str, numbers: list[ParsedNumber]) -> list[ParsedNumber]:
+    """The figures an answer gives itself. In an answer that declines, those in its source list and
+    citation marks such as "[4]" do not count: they would hide that it declined."""
+    body = without_source_list(text)
+    if not _ABSTAIN.search(body):
+        return numbers
+    return [
+        n for n in numbers if n.start < len(body) and text[n.start - 1 : n.end + 1] != f"[{n.text}]"
+    ]
 
 
 def classify_answer(text: str, has_figure: bool) -> tuple[str, bool]:
@@ -178,7 +205,8 @@ def regex_extract(
         for t, place in zip(times, places, strict=True)
     ]
     main = _main_time(mentions)
-    answer_type, clear = classify_answer(text, has_figure=bool(numbers))
+    figures = own_figures(text, numbers)
+    answer_type, clear = classify_answer(without_source_list(text), has_figure=bool(figures))
     extraction = Extraction(
         source="regex",
         answer_type=answer_type,
@@ -475,5 +503,7 @@ __all__ = [
     "assign_places",
     "classify_answer",
     "extraction_from_llm",
+    "own_figures",
     "regex_extract",
+    "without_source_list",
 ]

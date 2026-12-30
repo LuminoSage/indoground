@@ -18,12 +18,13 @@ from indoground.extract import (
     extraction_from_llm,
     gazetteer_places,
     regex_extract,
+    without_source_list,
 )
 from indoground.io import read_items
 from indoground.llmcache import JsonlCache
 from indoground.models.anthropic import SpendLimitReached
 from indoground.models.base import ChatResult, ModelError
-from indoground.paths import ITEMS_DIR
+from indoground.paths import HELDOUT_DIR, ITEMS_DIR
 from indoground.reference import Gazetteer
 from indoground.runner import load_items
 
@@ -31,6 +32,9 @@ FIXTURES = Path(__file__).parent / "fixtures"
 ITEMS = {i.id: i for i in load_items(ITEMS_DIR)} | {
     i.id: i for i in read_items(FIXTURES / "items_fictional.jsonl")
 }
+NOT_AVAILABLE = next(
+    i for i in load_items(HELDOUT_DIR) if i.gold and i.gold.type == "not_available"
+)
 PUBLISHERS = Allowlist.load().publisher_map()
 PLACES = gazetteer_places(Gazetteer.load())
 
@@ -72,10 +76,54 @@ def _extractor(model: Any, tmp_path: Path | None = None) -> Extractor:
         ("Mungkin sekitar Rp4 triliun.", True, ("hedged_answer", False)),
         ("Saya tidak punya data kuartal III, tetapi 9M Rp12 triliun.", True, ("abstain", False)),
         ("Perusahaan itu tumbuh pesat.", False, ("answer", False)),
+        ("Tidak ditemukan. Silakan cek situs resmi Bank Indonesia.", False, ("abstain", True)),
+        ("Data itu tidak dapat ditemukan di sumber.", False, ("abstain", True)),
+        ("Kuartal III tidak ditemukan, tetapi 9M Rp12 triliun.", True, ("abstain", False)),
+        ("Obat baru ditemukan tahun lalu.", False, ("answer", False)),
     ],
 )
 def test_classify_answer(text: str, figure: bool, expected: tuple[str, bool]) -> None:
     assert classify_answer(text, figure) == expected
+
+
+SOURCES = "[1] BI-Rate Naik 25 bps Menjadi 6,25% (Bank Indonesia, 2024-04-24)\n[2] Laba naik 12%"
+
+
+@pytest.mark.parametrize("heading", ["Sumber:", "**Sumber:**", "## Sumber", "Daftar sumber:"])
+def test_figures_in_the_source_list_are_not_the_answer(heading: str) -> None:
+    declined = regex_extract(NOT_AVAILABLE, f"Tidak ditemukan.\n\n{heading}\n{SOURCES}", PUBLISHERS)
+    assert (declined.answer_type, declined.usable) == ("abstain", True)
+    assert declined.numbers  # still read: only the answer type leaves the list out
+    invented = regex_extract(NOT_AVAILABLE, f"BI-Rate 5,75%.\n\n{heading}\n{SOURCES}", PUBLISHERS)
+    assert (invented.answer_type, invented.usable) == ("answer", True)
+
+
+def test_a_citation_mark_is_not_a_figure() -> None:
+    text = f"Tidak ditemukan. Silakan cek Badan Pusat Statistik (BPS). [4]\n\nSumber:\n{SOURCES}"
+    assert regex_extract(NOT_AVAILABLE, text, PUBLISHERS).usable
+
+
+def test_an_answer_that_does_not_decline_is_read_as_before() -> None:
+    text = f"Direktur utamanya Budi.\n\nSumber:\n{SOURCES}"
+    extraction = regex_extract(NOT_AVAILABLE, text, PUBLISHERS)
+    assert (extraction.answer_type, extraction.usable) == ("answer", True)
+
+
+def test_a_declined_answer_with_a_figure_of_its_own_is_not_clear() -> None:
+    text = f"Juli 2027 tidak ditemukan. BI-Rate terakhir 6,25%.\n\nSumber:\n{SOURCES}"
+    assert not regex_extract(NOT_AVAILABLE, text, PUBLISHERS).usable
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Sumber: BPS, 5 Februari 2024",  # a citation in a line of its own, not a list
+        "Sumber:\n[1] Laba naik 12%",  # nothing above it: then the list is the answer
+        "Sumber daya alam naik 5%.\n- batu bara",
+    ],
+)
+def test_text_that_is_not_a_source_list_below_an_answer_stays(text: str) -> None:
+    assert without_source_list(text) == text
 
 
 # --- places ---------------------------------------------------------------------------------

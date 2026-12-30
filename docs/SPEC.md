@@ -343,7 +343,8 @@ Order of preference: regex and parsers, then the LLM extractor, then the LLM jud
   place, which `local_datetime` alone cannot hold.
 - Regex output is "usable" when it holds what the gold type needs: a time (and a date when gold has
   one), a time per conversion target, a number, a solution set, or a clear answer type for
-  `abstain_or_cite`. `facts` items always go to the judge. Only unusable answers reach the extractor.
+  `abstain_or_cite`. In an answer that declines ("tidak ditemukan"), figures in its list of sources and citation
+  marks do not count as figures it gives. `facts` items always go to the judge. Only unusable answers reach the extractor.
 - The extractor never judges correctness. Code compares fields to gold. URLs are always taken from
   the answer text by regex, never from the extractor, so a URL the answer does not contain is never
   checked.
