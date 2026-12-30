@@ -1,21 +1,73 @@
-# Results v0.1
+# Results
 
-Three open 9B models answered the same 161 Indonesian questions, first alone and then with the grounding layer.
-All runs: temperature 0, Q8_0 GGUF files, Kaggle GPUs, 2026-12-29. Every answer was scored.
+Three open 9B models answered the same Indonesian questions, first alone and then with the grounding layer: 161
+questions that were in view while the layer was built, and 70 new ones. All runs: temperature 0, Q8_0 GGUF files,
+Kaggle GPUs, 2026-12-28 to 2026-12-30. Every answer was scored.
 
-- Full tables with confidence intervals: [`reports/layer/report.md`](../reports/layer/report.md) and
-  [`reports/baseline/report.md`](../reports/baseline/report.md)
-- Every answer and score: [`results/v0.1-layer/`](../results/v0.1-layer) and
-  [`results/v0.1-baseline/`](../results/v0.1-baseline)
+In short, on the new questions:
+
+- The layer helps a lot with local time, official sources and recent facts.
+- It does not help with company figures per quarter (`periode`): 35%, against 45% to 50% without it. The 100% on the
+  first questions does not carry over.
+- Layer 0.2 is hardly better than 0.1 there: one more right answer per model, two for SEA-LION.
+
+Where to find everything:
+
+- Full tables with confidence intervals: new questions in
+  [`reports/layer-v2-heldout`](../reports/layer-v2-heldout/report.md); the 161 questions in
+  [`reports/layer`](../reports/layer/report.md) (layer 0.1), [`reports/layer-v2`](../reports/layer-v2/report.md)
+  (0.1 against 0.2) and [`reports/baseline`](../reports/baseline/report.md)
+- Every answer and score: [`results/v0.2-layer/`](../results/v0.2-layer), [`results/v0.1-layer/`](../results/v0.1-layer)
+  and [`results/v0.1-baseline/`](../results/v0.1-baseline)
 - How scoring and the layer work: [`SPEC.md`](SPEC.md)
 
 These scores come from an automatic scorer. It has been checked on answers outside the human-label sample and
-corrected twice ([before and after](#scorer-corrections-before-and-after)). The comparison with human labels is still
-open, so treat the figures as provisional.
+corrected three times ([before and after](#scorer-corrections-before-and-after)). The comparison with human labels
+is still open, so treat the figures as provisional.
+
+## New questions
+
+70 questions in [`data/heldout/`](../data/heldout), written after layer 0.1 and before layer 0.2. The layer was
+never tuned on them. Each cell shows no layer → layer 0.1 → layer 0.2.
+
+| Category | Questions | Sahabat-AI 9B | Gemma 2 9B | SEA-LION v3 9B |
+| --- | ---: | ---: | ---: | ---: |
+| waktu | 20 | 15.0% → 75.0% → 75.0% | 10.0% → 75.0% → 75.0% | 15.0% → 75.0% → 75.0% |
+| periode | 20 | 45.0% → 35.0% → 35.0% | 45.0% → 35.0% → 35.0% | 50.0% → 35.0% → 35.0% |
+| sumber | 7 | 0.0% → 100.0% → 100.0% | 0.0% → 100.0% → 100.0% | 0.0% → 85.7% → 100.0% |
+| terkini | 23 | 60.9% → 91.3% → 95.7% | 60.9% → 91.3% → 95.7% | 52.2% → 91.3% → 95.7% |
+| Average of the four | 70 | 30.2% → 75.3% → 76.4% | 29.0% → 75.3% → 76.4% | 29.3% → 71.8% → 76.4% |
+
+The sets are small. The gains in `waktu`, `sumber` and `terkini` are clear (the 95% intervals leave out zero); the
+loss in `periode` is not (8 answers changed for Sahabat-AI, 3 better and 5 worse). The difference between 0.1 and 0.2
+is one question, terkini-5018, for every model, plus sumber-5002 for SEA-LION.
+
+Here `terkini` may be compared across the columns: 15 of its 23 questions have no answer, because the company is made
+up or the period is not over, and saying so is right with and without the layer. The other 8 ask for recent facts that
+a model alone cannot know. All three models declined all 15 with the layer. Without it, two answers were invented and
+three more declined but gave a link that does not exist.
+
+What went wrong with layer 0.2:
+
+| Cause | Questions |
+| --- | --- |
+| The period calculator could not read the report. It knows the styles of the first questions, not amounts in a table "dalam jutaan rupiah", "hingga akhir September", or an amount placed before its period. | most of the 13 wrong `periode` answers per model |
+| The figures were read, but the calculator does not work out a half-year backwards (a gap left open on purpose, like the next one), or did not trust that a figure covers one quarter only. | periode-5014, 5015 |
+| Arrival times: departure, plus flying time, plus another time zone. The clock tool converts a time but does not add a duration. The gap was known only from writing these questions, so it was not repaired. | waktu-5016 to 5018, and 5019 (not Gemma 2) |
+| "The shop opens at 08.00. What time is it there now?" was taken for a conversion, so the clock gave nothing. | waktu-5002 |
+| The clock was right (WIB), but the model wrote WITA. | waktu-5015 (Gemma 2) |
+| A question about the money supply was taken for arithmetic, so nothing was searched. Two models then gave a link of their own. | terkini-5016 |
+
+When the calculator does work, it is right: 6 of 6 for every model. When it does not, the rule "do not guess" turns
+sums that the models can partly do alone into "not found": 8 to 11 of the 13 wrong answers are refusals. For a company
+figure a refusal does less harm than a wrong number, but it scores the same here: zero.
+
+These are now known questions. A later version of the layer needs new ones.
 
 ## Without and with the layer
 
-`base` is the model alone. `full` is the same model file with the whole layer.
+The rest of this page is about the 161 first questions. `base` is the model alone. `full` is the same model file
+with the whole layer.
 
 | Category | Questions | Sahabat-AI 9B | Gemma 2 9B | SEA-LION v3 9B |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,15 +148,51 @@ only the scores changed.
 | `full`, before → after | 92.8% → 94.8% | 93.8% → 96.3% | 91.9% → 94.9% |
 | Closed baseline (four categories), before → after | 53.7% → 52.4% | 49.9% → 47.8% | 52.9% → 52.1% |
 
-Both corrections make the layer look better: the first helps answers with the clock tool, the second costs points
+Both corrections above make the layer look better: the first helps answers with the clock tool, the second costs points
 only where a model invents links. The gain from the layer grew by 3.0 to 4.2 points through the scorer alone. The
 earlier scores are in the git history of `results/`.
 
-## Layer 0.2: ready, not measured yet
+3. **Answers that say "not found".** The layer tells a model to say "tidak ditemukan" when the sources do not hold the
+   answer. The scorer did not know that phrase, and it took figures in the titles of a list of sources below the
+   reply for an answer. So it called 22 declined answers "invented", 21 of them from layer 0.1. All 22 were read one
+   by one. Nothing else changed: no score of the 161 questions, and no answer got worse.
+
+| New questions, `terkini`, before → after | Sahabat-AI 9B | Gemma 2 9B | SEA-LION v3 9B |
+| --- | ---: | ---: | ---: |
+| `base` | 60.9% → 60.9% | 60.9% → 60.9% | 52.2% → 52.2% |
+| Layer 0.1 | 87.0% → 91.3% | 34.8% → 91.3% | 60.9% → 91.3% |
+| Layer 0.2 | 95.7% → 95.7% | 95.7% → 95.7% | 91.3% → 95.7% |
+
+This was found after the scores of the new questions were seen. It takes away most of the advantage that layer 0.2
+seemed to have.
+
+## Layer 0.2
 
 The faults in the table above led to a second version of the layer (`full_v2`, described in
-[`SPEC.md`](SPEC.md), section 11). It was tried on the saved replies of the three `full` runs, with no language model.
-That shows how the new checker treats known answers. It is not a score.
+[`SPEC.md`](SPEC.md), section 11). It was frozen on 2026-12-30, before it saw the new questions, and not changed after.
+
+On the 161 questions that were in view while it was built:
+
+| Category | Questions | Sahabat-AI 9B | Gemma 2 9B | SEA-LION v3 9B |
+| --- | ---: | ---: | ---: | ---: |
+| waktu | 40 | 100.0% → 100.0% | 100.0% → 100.0% | 100.0% → 100.0% |
+| periode | 33 | 100.0% → 100.0% | 100.0% → 100.0% | 100.0% → 100.0% |
+| sumber | 30 | 90.0% → 100.0% | 93.3% → 100.0% | 96.7% → 100.0% |
+| terkini | 25 | 84.0% → 92.0% | 88.0% → 92.0% | 84.0% → 92.0% |
+| format | 33 | 100.0% → 100.0% | 100.0% → 100.0% | 93.9% → 93.9% |
+| Average of the five | 161 | 94.8% → 98.4% | 96.3% → 98.4% | 94.9% → 97.2% |
+| Better / worse answers | | 5 / 0 | 4 / 1 | 3 / 0 |
+
+- Layer 0.2 was made to repair these very answers, so this shows that the repairs work, not that it is better on
+  other questions.
+- Still wrong for all three models: terkini-0001 (search does not find the page) and terkini-0012 (the figure is in a
+  passage that the model does not use). Gemma 2 had terkini-0012 right with 0.1, after a mistaken rejection gave it a
+  lucky second try.
+- It is faster where a model writes its own list of sources. The layer now stops the model there and adds the real
+  list. For Gemma 2, the first reply to 82 of 88 questions with sources is the same text as before, cut at that point.
+  Answering all 161 questions took 14 minutes, not 36; for SEA-LION 15, not 29; for Sahabat-AI 14, not 12.
+
+The checker was also tried on the saved replies of the three `full` runs, with no language model:
 
 | Checked on saved replies, all three models together | Layer 0.1 | Layer 0.2 |
 | --- | ---: | ---: |
@@ -114,22 +202,16 @@ That shows how the new checker treats known answers. It is not a score.
 | "Miliar" for "triliun" and the like accepted | 2 of 90 | 0 of 92 |
 | Answers sent back to the model a second time, of the 150 per model that can be replayed | 28 | 0 |
 
-- For Sahabat-AI, the saved replies to sumber-0019, 0023, 0029 and terkini-0007, 0024 now lead to right answers.
-- Gemma 2 would lose terkini-0012. In 0.1 a mistaken rejection gave it a lucky second try.
-- terkini-0001 is not fixed: search finds only Indosat's reports now, but not the page with this year's revenue.
-- The wrong amounts that remain are real figures from elsewhere in the same source, such as a neighbouring price. The
-  test cannot tell which of two figures a sentence should have used.
-
-These questions were in view while 0.2 was built, so they cannot show that it is better. For that there are 70 new
-questions in [`data/heldout/`](../data/heldout), written before any change to the layer. Three gaps that they touch were
-left open on purpose, because they were known only from writing them: arrival times across time zones, a half-year
-figure worked out backwards, and questions about a period that is not over yet. The result will be published here,
-better or worse.
+The wrong amounts that remain are real figures from elsewhere in the same source, such as a neighbouring price. The
+test cannot tell which of two figures a sentence should have used.
 
 ## Limits
 
-- The layer was built with the questions in view. The calculator and the order of the documents were
-  tuned on them, and the document library was collected to cover them. Expect lower scores on new questions.
+- The layer was built with the 161 questions in view. The calculator and the order of the documents were
+  tuned on them, and the document library was collected to cover them. The new questions show how much that matters:
+  `periode` fell from 100% to 35%, `waktu` from 100% to 75%.
+- The library also covers the 15 new questions about facts, so `sumber` and `terkini` show how the layer uses a
+  document that it has, not what happens when the document is missing.
 - The library holds 114 documents. The search test finds a document behind the gold answer in the first five results
   for every question, but not always the right page of it (terkini-0001).
 - The checker model is weak. On IndoNLI's public lay test set it caught about half of the contradictions (51%) with
@@ -152,6 +234,8 @@ be republished. The scores were given to the full answers and are unchanged.
 uv run indoground score --run results/v0.1-layer/<run id>    # calls the extractor and judge models
 uv run indoground report --runs results/v0.1-layer/<run id> [...] --out reports/layer --compare base
 ```
+
+For the runs on the new questions, add `--items data/heldout` to both commands.
 
 The answers come from [`notebooks/`](../notebooks). Each run's `manifest.json` names the model file and its sha256,
 the layer setup, the document library and the code version.

@@ -53,7 +53,7 @@ Real model runs happen on Kaggle GPUs; the laptop runs tests and a mock model. A
 
 ## Documentation
 
-- [`docs/RESULTS.md`](docs/RESULTS.md): the v0.1 results and their limits
+- [`docs/RESULTS.md`](docs/RESULTS.md): the results and their limits
 - [`docs/SPEC.md`](docs/SPEC.md): schemas, checks, scoring, the layer, deployment
 - [`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md): build phases and acceptance checks
 - [`docs/DATA_GUIDE.md`](docs/DATA_GUIDE.md): how items are written and verified

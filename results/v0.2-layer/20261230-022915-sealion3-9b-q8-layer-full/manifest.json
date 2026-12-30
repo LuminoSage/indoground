@@ -1,0 +1,86 @@
+{
+  "run_id": "20261230-022915-sealion3-9b-q8-layer-full",
+  "system": {
+    "system_id": "sealion3-9b-q8",
+    "adapter": "ollama",
+    "base_url": "http://localhost:11434",
+    "model": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q8_0",
+    "model_file_sha256": "b6ecc8228571ea1794d699e4546fa90e6dd7bf855066f7ae70769048561d2361",
+    "quantization": "Q8_0",
+    "system_role": "merge",
+    "context_tokens": 8192,
+    "timeout_s": 600.0,
+    "api_key_env": null,
+    "upstream": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT",
+    "license": "Gemma Terms of Use",
+    "notes": null
+  },
+  "mode": "layer",
+  "items_file_hashes": {
+    "data/heldout/periode.jsonl": "c4c3c6285654fdf5c5f1893511e9b0ae3be80809555697786683bb5e80b90340",
+    "data/heldout/sumber.jsonl": "cfd9cb74264b82d14788a66b2f5a0a388c67a525a0403d8bbe231545306b2b09",
+    "data/heldout/terkini.jsonl": "145ac1357bed61150bd8d859e0870c4cd8006daca2927c9307cf9c8192ac63cf",
+    "data/heldout/waktu.jsonl": "480d908e425a56f5e069f6e06fd23f89e2430932253259e9ad136e347df7dc93"
+  },
+  "git_commit": "6330fd0ef7131473b9cb6ed67631841f22c22f7a",
+  "git_dirty": false,
+  "model_file": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q8_0",
+  "model_sha256": "b6ecc8228571ea1794d699e4546fa90e6dd7bf855066f7ae70769048561d2361",
+  "quantization": "Q8_0",
+  "server_version": "ollama 0.40.22",
+  "temperature": 0.0,
+  "seed": 0,
+  "max_tokens": 768,
+  "context_tokens": 8192,
+  "filters": {
+    "category": null,
+    "limit": null,
+    "per_category": null,
+    "force": false
+  },
+  "layer": {
+    "config": {
+      "name": "full",
+      "clock": true,
+      "retrieval": true,
+      "period_guard": true,
+      "verifier": true,
+      "formatter": true,
+      "top_k": 5,
+      "max_retries": 1,
+      "evidence": false,
+      "company_search": false,
+      "stop_at_sources": false
+    },
+    "fingerprint": "d758ceafb3f39e9b5e9ab6a5aaec0f6288d757b9bd97727980851c0b93f6f9c9",
+    "nli": "w11wo/indonesian-roberta-base-indonli@dfb71b89540e",
+    "nli_settings": {
+      "model": "w11wo/indonesian-roberta-base-indonli",
+      "revision": "dfb71b89540eea069f1479e9bbfcfa773a44df2c",
+      "model_file_sha256": "b6d5ee1e478262a1fe0f644f5f19a03b85e418cdafddebe2726889ae02e0bb53",
+      "max_tokens": 512,
+      "contradiction": 0.9,
+      "window_sentences": 3,
+      "windows": 3
+    },
+    "versions": {
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    },
+    "corpus": {
+      "passages": 724,
+      "chunks_sha256": "eaecb4edde1b47ba035d20b4978ff8eb5c90d16cf82fc7c8a2540227605922f4",
+      "embedder": "bge-m3@daec91ffb5dd"
+    }
+  },
+  "counts": {
+    "selected": 70,
+    "new": 70,
+    "cached": 0,
+    "resumed": 0,
+    "errors": 0
+  },
+  "started_at": "2026-12-30T02:29:15Z",
+  "finished_at": "2026-12-30T02:51:54Z",
+  "host": "Linux x86_64 (kaggle)"
+}
