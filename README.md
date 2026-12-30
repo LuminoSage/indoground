@@ -7,8 +7,8 @@ and WIT; quarter versus year-to-date figures; official sources; recent facts; pl
 whether a thin engineering layer fixes them without retraining the model. The first target is Sahabat-AI 9B,
 tested as an open-weight model.
 
-> Status: v0.1 in development. First results are in [`docs/RESULTS.md`](docs/RESULTS.md). They are provisional until
-> the automatic scorer has been checked against human labels.
+> Status: v0.1 in development. The results are in [`docs/RESULTS.md`](docs/RESULTS.md). The automatic scorer agrees with
+> human labels on 48 of 49 answers (Cohen's kappa 0.96).
 
 ## Setup
 

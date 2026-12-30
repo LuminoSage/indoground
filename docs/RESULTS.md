@@ -21,9 +21,10 @@ Where to find everything:
   and [`results/v0.1-baseline/`](../results/v0.1-baseline)
 - How scoring and the layer work: [`SPEC.md`](SPEC.md)
 
-These scores come from an automatic scorer. It has been checked on answers outside the human-label sample and
-corrected three times ([before and after](#scorer-corrections-before-and-after)). The comparison with human labels
-is still open, so treat the figures as provisional.
+These scores come from an automatic scorer. A person labelled 50 of the answers: the scorer gave the same verdict on
+48 of the 49 that could be compared, Cohen's kappa 0.96 ([details and limits](#check-against-human-labels)). Before
+that, it was checked on other answers and corrected three times
+([before and after](#scorer-corrections-before-and-after)).
 
 ## New questions
 
@@ -126,6 +127,42 @@ are those of version 0.1.
 
 After some refusals of Gemma 2 and SEA-LION, the model's own list of sources stays below the text. This does not
 change a score.
+
+## Check against human labels
+
+Krish Jain labelled 50 answers, 10 per category, as right, partly right or wrong. The form showed the question, the
+gold answer and the model's answer, but not the model's name or the scorer's verdict. The answers were drawn at
+random from the closed, context and layer 0.1 runs on the first questions, half of them fully right for the scorer.
+
+| Measure | Result |
+| --- | --- |
+| Same verdict | 48 of 49 (one answer was labelled "unsure" and left out) |
+| Cohen's kappa for right, partly and wrong | 0.96, 95% CI 0.88 to 1.00 (target: at least 0.8) |
+| Fully right or not | 49 of 49 the same; an error rate of up to about 7% would still fit this |
+
+| Person \ scorer | right | partly | wrong |
+| --- | ---: | ---: | ---: |
+| right | 25 | 0 | 0 |
+| partly | 0 | 0 | 1 |
+| wrong | 0 | 0 | 23 |
+
+The one disagreement is sumber-0014 (Sahabat-AI, closed). The fact is right, but the link leads to Bank Indonesia's
+"not found" page. The person gave "partly"; the rule gives 0 for a link that does not exist. The rule was kept, and so
+was the label. Whether that page existed in the past is not known: "invented" in this benchmark means that the
+address does not work, so an old address that was taken down counts as well. The answer labelled "unsure"
+(terkini-0011, Gemma 2, closed) has the same kind of problem: a good refusal with a link to a domain that does not
+exist.
+
+What this check does not show:
+
+- One person labelled the answers, and the same person made the benchmark. A second person might judge differently.
+- The gold answers were on the form, so it tests how the scorer applies them, not whether they are right.
+- No answer of layer 0.2, and none to the new questions, was in the sample. The third correction below was found there.
+- The scorer gives a partial score rarely (32 of 3,045 answers, all in `sumber`), and none of those was in the sample.
+
+The three corrections below were made before the labels were in. In the sample they changed one verdict, that of the
+disputed answer: sumber-0014 went from right to wrong when the link check was corrected. So the agreement was 48 of 49
+before the corrections as well. The labels are in [`results/v0.1-labels/`](../results/v0.1-labels).
 
 ## Scorer corrections, before and after
 
