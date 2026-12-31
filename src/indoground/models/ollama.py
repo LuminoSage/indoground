@@ -11,6 +11,12 @@ Ollama stores each file under its own sha256, and the `modelfile` field of `POST
 it (`FROM .../blobs/sha256-<hex>`); checked against Ollama 0.40.22, where the name equals the
 file's hash.
 
+The same field says `TEMPLATE {{ .Prompt }}` when Ollama itself holds no chat template for a model.
+Such a model is refused, because its turns would get the marks of another model family
+(`<|im_start|>`). Measured with 0.40.22 on Gemma 3 270M: 29 prompt tokens instead of 15, and a
+nonsense answer. That was so too for a file with a template inside: `template` shows that one, but
+it is not used.
+
 A model can get stuck on one word. Ollama then stops the answer after 100 repeats and, with
 `stream: false`, returns HTTP 500 without the text ("token repeat limit reached", seen with 0.40.22
 and in its llm/llama_server.go). With `stream: true` it sends the text as it is written, and the
@@ -43,6 +49,7 @@ INFO_TIMEOUT_S = 30.0
 REPEAT_LIMIT_ERROR = "token repeat limit reached"
 REPEAT_LIMIT = "repeat_limit"
 _STOP = re.compile(r'^stop\s+"?(.*?)"?\s*$', re.MULTILINE)
+_NO_TEMPLATE = re.compile(r"^TEMPLATE \{\{ \.Prompt \}\}\s*$", re.MULTILINE)
 _MODEL_FILE = re.compile(r"^FROM\s+.*sha256-([0-9a-f]{64})\s*$", re.MULTILINE)
 
 
@@ -83,7 +90,13 @@ class OllamaModel:
     def serving_info(self) -> ServingInfo:
         version = self._info("GET", "/api/version").get("version")
         shown = self._info("POST", "/api/show", json={"model": self.model})
-        model_file = _MODEL_FILE.search(str(shown.get("modelfile") or ""))
+        modelfile = str(shown.get("modelfile") or "")
+        if _NO_TEMPLATE.search(modelfile):
+            raise ModelError(
+                f"Ollama has {self.model} without a chat template; name one under chat_template "
+                "in its config and run scripts/pull_models.sh on it"
+            )
+        model_file = _MODEL_FILE.search(modelfile)
         return ServingInfo(
             server_version=f"ollama {version}" if version else None,
             model_file_sha256=model_file[1] if model_file else None,

@@ -134,6 +134,72 @@ def test_failures_stop_the_script(fake: Path, config: str, message: str) -> None
     assert done.returncode == 1 and message in done.stderr
 
 
+# --- Model files without a chat template -----------------------------------------------------
+
+TEMPLATE = "configs/templates/gemma.modelfile"
+NO_TEMPLATE = "TEMPLATE {{ .Prompt }}"  # what Ollama 0.40.22 shows for such a file
+
+
+@pytest.fixture
+def fake_bare(fake: Path) -> Path:
+    """`fake`, but the file has no template until `ollama create` gives it one."""
+    made, blob = f"{fake.as_posix()}/made", f"{fake.as_posix()}/blobs/sha256-{DIGEST}"
+    (fake / "ollama").write_text(
+        "#!/usr/bin/env bash\n"
+        f'echo "${{@:1:2}}" >> "{fake.as_posix()}/calls"\n'
+        f'if [ "$1" = create ]; then cp "$4" "{made}"; fi\n'
+        f'if [ "$1" = show ] && [ -e "{made}" ]; then cat "{made}"; exit; fi\n'
+        f'if [ "$1" = show ]; then echo "FROM {blob}"; echo "{NO_TEMPLATE}"; fi\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    return fake
+
+
+def test_adds_the_chat_template_the_config_names(fake_bare: Path) -> None:
+    done = _run(fake_bare, f"model: hf.co/a/b:Q4\nchat_template: {TEMPLATE}  # none inside\n")
+    assert done.returncode == 0, done.stderr
+    assert f"added the chat template {TEMPLATE}" in done.stdout
+    assert f"  model_file_sha256: {DIGEST}\n" in done.stdout
+    first, rest = (fake_bare / "made").read_text(encoding="utf-8").split("\n", 1)
+    assert first == f"FROM {(fake_bare / 'blobs').as_posix()}/sha256-{DIGEST}"  # the pulled file
+    assert rest == (REPO_ROOT / TEMPLATE).read_text(encoding="utf-8")
+    # The name stays the same, so the runs and `ollama rm` need not know about it.
+    calls = (fake_bare / "calls").read_text(encoding="utf-8").splitlines()
+    assert calls == ["pull hf.co/a/b:Q4", "show --modelfile", "create hf.co/a/b:Q4"] + calls[1:2]
+
+
+def test_a_model_without_a_chat_template_stops_the_script(fake_bare: Path) -> None:
+    done = _run(fake_bare, "model: m\n")
+    assert done.returncode == 1 and "m has no chat template" in done.stderr
+    assert "model_file_sha256:" not in done.stdout
+
+
+def test_never_adds_a_template_to_the_wrong_file(fake_bare: Path) -> None:
+    text = f"model: m\nmodel_file_sha256: {'0' * 64}\nchat_template: {TEMPLATE}\n"
+    done = _run(fake_bare, text)
+    assert done.returncode == 1 and "not the one in" in done.stderr
+    assert "create" not in (fake_bare / "calls").read_text(encoding="utf-8")
+
+
+def test_a_template_file_that_is_missing_stops_the_script(fake_bare: Path) -> None:
+    done = _run(fake_bare, "model: m\nchat_template: configs/templates/nope\n")
+    assert done.returncode == 1 and "no file configs/templates/nope" in done.stderr
+
+
+def test_a_failed_create_shows_why(fake_bare: Path) -> None:
+    script = (fake_bare / "ollama").read_text(encoding="utf-8")
+    broken = 'if [ "$1" = create ]; then echo "bad modelfile" >&2; exit 1; fi\n'
+    text = script.replace("bash\n", f"bash\n{broken}", 1)
+    (fake_bare / "ollama").write_text(text, encoding="utf-8", newline="\n")
+    done = _run(fake_bare, f"model: m\nchat_template: {TEMPLATE}\n")
+    assert done.returncode == 1 and "bad modelfile" in done.stderr
+    assert "model_file_sha256:" not in done.stdout
+
+
+# --- Small files that Ollama cannot fetch ----------------------------------------------------
+
+
 def test_fetches_a_small_file_that_ollama_cannot(fake_hub: Path) -> None:
     done = _run(fake_hub, f"model: hf.co/a/b-GGUF:Q8_0\nmodel_file_sha256: {DIGEST}\n")
     assert done.returncode == 0, done.stderr

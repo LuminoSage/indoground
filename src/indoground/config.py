@@ -40,6 +40,9 @@ class SystemConfig(BaseModel):
     base_url: str | None = None
     model: str = Field(min_length=1)
     model_file_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    # For model files without a chat template: a file in configs/templates/ with the TEMPLATE and
+    # stop texts. scripts/pull_models.sh adds it to the pulled model.
+    chat_template: str | None = None
     quantization: str | None = None
     system_role: Literal["merge", "native"] = "native"
     context_tokens: int = Field(default=8192, gt=0)

@@ -1,0 +1,17 @@
+system_id: gemma3-27b-q4
+adapter: ollama
+base_url: http://localhost:11434
+# Google's Gemma 3 27B, the control for goto27b-q4: same architecture and tensor types.
+# Checked on Hugging Face on 2027-01-01:
+#   repo commit  f94c25afed0072339c5fa3b705a7b4222afe5f62 (last modified 2025-05-21)
+#   file         gemma-3-27b-it-Q4_K_M.gguf, 16.55 GB
+#   LFS sha256   edc9aff4d811a285b9157618130b08688b0768d94ee5355b02dc0cb713012e15
+model: hf.co/ggml-org/gemma-3-27b-it-GGUF:Q4_K_M
+model_file_sha256: edc9aff4d811a285b9157618130b08688b0768d94ee5355b02dc0cb713012e15
+# The same template as for goto27b-q4. It also leaves out the image part that this repo adds.
+chat_template: configs/templates/gemma.modelfile
+quantization: Q4_K_M
+system_role: merge        # the Gemma 3 template puts a system message into the first user turn
+context_tokens: 8192
+upstream: https://huggingface.co/google/gemma-3-27b-it
+license: Gemma Terms of Use

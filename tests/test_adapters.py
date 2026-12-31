@@ -196,13 +196,13 @@ def test_ollama_other_stream_failures_stay_errors(lines: list[dict], match: str)
 SHA = "ab" * 32
 
 
-def _ollama_info(modelfile: str, show_status: int = 200) -> Any:
+def _ollama_info(modelfile: str, show_status: int = 200, **shown: str) -> Any:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/api/version":
             return httpx.Response(200, json={"version": "0.40.22"})
         assert request.url.path == "/api/show"
         assert json.loads(request.content) == {"model": "m"}
-        return httpx.Response(show_status, json={"modelfile": modelfile})
+        return httpx.Response(show_status, json={"modelfile": modelfile} | shown)
 
     return handler
 
@@ -224,6 +224,26 @@ def test_ollama_serving_info_without_a_model_file_hash() -> None:
     handler = _ollama_info("FROM some-model:latest\n")
     model = OllamaModel("s", "http://ollama:11434", "m", 8192, client=_client(handler))
     assert model.serving_info().model_file_sha256 is None
+
+
+def _served(modelfile_template: str, template: str) -> OllamaModel:
+    handler = _ollama_info(
+        f"FROM /blobs/sha256-{SHA}\nTEMPLATE {modelfile_template}\n", template=template
+    )
+    return OllamaModel("s", "http://ollama:11434", "m", 8192, client=_client(handler))
+
+
+# As Ollama 0.40.22 reports a file with no template at all, and one with a template inside. It uses
+# the marks of another model family for both.
+@pytest.mark.parametrize("template", ["{{ .Prompt }}", "{{ bos_token }}{%- if messages %}"])
+def test_ollama_model_without_a_chat_template_is_refused(template: str) -> None:
+    with pytest.raises(ModelError, match=r"without a chat template.*pull_models\.sh"):
+        _served("{{ .Prompt }}", template).serving_info()
+
+
+def test_ollama_model_with_a_chat_template_is_accepted() -> None:
+    chat = "<start_of_turn>user\n{{ .Prompt }}<end_of_turn>\n<start_of_turn>model\n"
+    assert _served(f'"""{chat}"""', chat).serving_info().model_file_sha256 == SHA
 
 
 def test_ollama_serving_info_errors_say_what_to_do() -> None:

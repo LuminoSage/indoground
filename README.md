@@ -75,6 +75,7 @@ A model is one YAML file in [`configs/systems/`](configs/systems). Two ways to s
 
 - **Ollama**, for a GGUF file that fits on one GPU: copy
   [`sahabat9b_q8.yaml`](configs/systems/sahabat9b_q8.yaml) and change the model name.
+  If Ollama has no chat template for it, the run stops and says what to add.
 - **Any OpenAI-compatible server**, such as vLLM or llama.cpp: copy
   [`sahabat70b_vllm.yaml`](configs/systems/sahabat70b_vllm.yaml).
 

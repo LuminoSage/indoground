@@ -1,0 +1,22 @@
+system_id: goto27b-q4
+adapter: ollama
+base_url: http://localhost:11434
+# GoTo-AI-Gemma-3-27B-IT, released in October 2026. No official GGUF exists, so this is a community
+# conversion of GoToCompany/gemma3-27b-cpt-gotoai-v3-instruct (commit
+# db3fb073bd44bf9554cbe6d9b94e54024cafcc37). Checked on Hugging Face on 2027-01-01:
+#   repo commit  c7a203995ff7267cfb9cfc91d46029d28b015f0f (last modified 2026-10-21)
+#   file         gemma3-27b-cpt-gotoai-v3-instruct-q4_k_m.gguf, 16.55 GB
+#   LFS sha256   9fc5b075f70689f7b7019da77988b6419282c42923cc55e3f3e6f1a19559cf95
+# 66 of its unquantized tensors (all norms of every sixth block) were compared with GoTo's own
+# weights: all are equal, and 39 of them differ in Google's Gemma 3 27B.
+# Q4_K_M, not Q8_0 as for the 9B systems: no other size is published. It needs two T4 GPUs.
+model: hf.co/AsapGuide/gemma3-27b-cpt-gotoai-v3-instruct-Q4_K_M-GGUF:Q4_K_M
+model_file_sha256: 9fc5b075f70689f7b7019da77988b6419282c42923cc55e3f3e6f1a19559cf95
+# The file has no chat template. Without one Ollama uses the marks of another model family.
+chat_template: configs/templates/gemma.modelfile
+quantization: Q4_K_M
+system_role: merge        # the Gemma 3 template puts a system message into the first user turn
+context_tokens: 8192
+upstream: https://huggingface.co/GoToCompany/gemma3-27b-cpt-gotoai-v3-instruct
+license: Gemma Terms of Use
+notes: Compare it with gemma3-27b-q4 (same size and quantization), not with the 9B systems.

@@ -6,6 +6,10 @@
 # Without arguments it pulls the three benchmark systems. Ollama names each file after its
 # sha256; the script hashes the file and checks that name (about a minute per 9B model), unless
 # --no-verify is given. Copy the printed `model_file_sha256:` line into the config.
+#
+# Some models come without a chat template, and Ollama then puts the marks of another model family
+# around the question. If the config names a file under `chat_template:`, its TEMPLATE and stop texts
+# are added to the pulled model, under the same name. A model without a template stops the script.
 # Set OLLAMA or CURL to use another ollama or curl program.
 set -euo pipefail
 
@@ -13,6 +17,7 @@ OLLAMA=${OLLAMA:-ollama}
 CURL=${CURL:-curl}
 verify=1
 configs=()
+root=$(cd "$(dirname "$0")/.." && pwd)
 for arg in "$@"; do
   case "$arg" in
     --no-verify) verify=0 ;;
@@ -21,7 +26,6 @@ for arg in "$@"; do
   esac
 done
 if [ ${#configs[@]} -eq 0 ]; then
-  root=$(cd "$(dirname "$0")/.." && pwd)
   for name in sahabat9b_q8 gemma2_9b_q8 sealion3_9b_q8; do
     configs+=("$root/configs/systems/$name.yaml")
   done
@@ -62,8 +66,24 @@ pull() {
   "$OLLAMA" pull "$1" >"$log" 2>&1
 }
 
+# The value of a key in the config $2.
+setting() {
+  sed -n "s/^$1:[[:space:]]*\([^[:space:]#]*\).*/\1/p" "$2"
+}
+
+# Sets modelfile, file and digest for the model $1.
+look_at() {
+  modelfile=$("$OLLAMA" show --modelfile "$1" | tr -d '\r')
+  file=$(sed -n 's/^FROM[[:space:]]*\(.*sha256-[0-9a-f]\{64\}\)[[:space:]]*$/\1/p' <<<"$modelfile" | sed -n 1p)
+  digest=${file##*sha256-}
+  if [ ${#digest} -ne 64 ]; then
+    echo "ollama does not say which file it uses for $1" >&2
+    exit 1
+  fi
+}
+
 for config in "${configs[@]}"; do
-  model=$(sed -n 's/^model:[[:space:]]*\([^[:space:]#]*\).*/\1/p' "$config")
+  model=$(setting model "$config")
   if [ -z "$model" ]; then
     echo "no model in $config" >&2
     exit 1
@@ -79,13 +99,7 @@ for config in "${configs[@]}"; do
     fi
   fi
 
-  modelfile=$("$OLLAMA" show --modelfile "$model" | tr -d '\r')
-  file=$(sed -n 's/^FROM[[:space:]]*\(.*sha256-[0-9a-f]\{64\}\)[[:space:]]*$/\1/p' <<<"$modelfile" | sed -n 1p)
-  digest=${file##*sha256-}
-  if [ ${#digest} -ne 64 ]; then
-    echo "ollama does not say which file it uses for $model" >&2
-    exit 1
-  fi
+  look_at "$model"
   if [ "$verify" -eq 1 ]; then
     # Read from stdin: sha256sum changes its output format for paths with a backslash.
     actual=$(sha256sum <"$file" | cut -d' ' -f1)
@@ -103,6 +117,31 @@ for config in "${configs[@]}"; do
     echo "  matches the sha256 in the config"
   else
     echo "$model has sha256 $digest, which is not the one in $config" >&2
+    exit 1
+  fi
+
+  template=$(setting chat_template "$config")
+  if [ -n "$template" ]; then
+    if [ ! -f "$root/$template" ]; then
+      echo "no file $template, named in $config" >&2
+      exit 1
+    fi
+    { echo "FROM $file"; cat "$root/$template"; } >"$part"
+    if ! "$OLLAMA" create "$model" -f "$part" >"$log" 2>&1; then
+      echo "could not add the chat template to $model:" >&2
+      tail -n 5 "$log" >&2
+      exit 1
+    fi
+    pulled=$digest
+    look_at "$model"
+    if [ "$digest" != "$pulled" ]; then
+      echo "adding the chat template changed the model file of $model to $digest" >&2
+      exit 1
+    fi
+    echo "  added the chat template $template"
+  fi
+  if grep -Fxq 'TEMPLATE {{ .Prompt }}' <<<"$modelfile"; then
+    echo "$model has no chat template; name one under chat_template in $config" >&2
     exit 1
   fi
   echo "  model_file_sha256: $digest"

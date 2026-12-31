@@ -1,0 +1,19 @@
+# The chat template of the Gemma family, for model files that come without one.
+# scripts/pull_models.sh adds it when a system config names this file under `chat_template`.
+#
+# Template and stop texts are word for word those that Hugging Face serves to Ollama for the
+# Sahabat-AI and SEA-LION files of this benchmark, checked on 2027-01-01. Template sha256:
+#   e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348
+TEMPLATE """{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if or (eq .Role "user") (eq .Role "system") }}<start_of_turn>user
+{{ .Content }}<end_of_turn>
+{{ if $last }}<start_of_turn>model
+{{ end }}
+{{- else if eq .Role "assistant" }}<start_of_turn>model
+{{ .Content }}{{ if not $last }}<end_of_turn>
+{{ end }}
+{{- end }}
+{{- end }}"""
+PARAMETER stop "<start_of_turn>"
+PARAMETER stop "<end_of_turn>"

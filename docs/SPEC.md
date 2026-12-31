@@ -236,6 +236,7 @@ adapter: ollama            # ollama | openai_compat | mock
 base_url: http://localhost:11434
 model: hf.co/<repo>:Q8_0   # pin the exact repo and quant; verify on Hugging Face before the first run
 model_file_sha256: null    # filled by scripts/pull_models.sh on first pull
+chat_template: null        # a file in configs/templates/, for a model file that has no chat template
 quantization: Q8_0
 system_role: merge         # merge | native
 context_tokens: 8192
@@ -256,8 +257,9 @@ notes: "Community GGUF of GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct"
 - Resumable: on restart it skips items whose `(system_id, mode, item_id, prompt_hash)` already exists.
 - Errors are recorded in `Generation.error` and retried up to 2 times; the run never aborts on one item.
 - Before the first call the runner asks Ollama for its version and the sha256 of the model file. It
-  stops if the server cannot be reached, if the hash differs from the config's `model_file_sha256`, or
-  if a resumed run used another file.
+  stops if the server cannot be reached, if the hash differs from the config's `model_file_sha256`, if
+  Ollama holds no chat template for the model (it would then use the marks of another model family), or if a
+  resumed run used another file.
 - `indoground runs pack <run_id>` and `unpack <zip>` move runs between Kaggle and the laptop.
 - `indoground runs same <run> <earlier run> [more ...]` counts the items that got word for word the same answer.
   The `base` setup sends the prompts of closed and context mode, so it should repeat those runs.
@@ -567,9 +569,9 @@ pinned Ollama and uv versions); check the GPU (`nvidia-smi`); clone the repo and
 the Ollama installer needs, then Ollama with `curl -fsSL https://ollama.com/install.sh | sh`; start `ollama serve`
 in the background. Then for each system, one at a time to save disk: `scripts/pull_models.sh` pulls the pinned
 model and checks its sha256 (and fetches a small file, such as SEA-LION's `LICENSE`, itself when Ollama cannot:
-Ollama issue 20912); `indoground sanity` prints one answer per category; `indoground gen` per mode, with
-one resume pass if items failed; `indoground runs pack` into `/kaggle/working`; `ollama rm`. The last cell lists
-the runs and each `model_file_sha256`. Any failed step stops the notebook. Publishing is not done here
+Ollama issue 20912), then adds the config's `chat_template` if it names one; `indoground sanity` prints one
+answer per category; `indoground gen` per mode, with one resume pass if items failed; `indoground runs pack`
+into `/kaggle/working`; `ollama rm`. The last cell lists the runs and each `model_file_sha256`. Any failed step stops the notebook. Publishing is not done here
 but by the workflow (14.1). Internet must be on in notebook settings (requires a
 phone-verified Kaggle account).
 
@@ -616,6 +618,7 @@ indoground/
   .github/workflows/ci.yml  secrets-scan.yml  publish.yml
   configs/systems/*.yaml  configs/corpus.yaml  configs/retrieval.yaml  configs/sources_allowlist.yaml
   configs/layer/{base,clock,clock_formatter,retrieval_verifier,full,full_v2}.yaml  configs/verifier.yaml
+  configs/templates/gemma.modelfile   (a chat template for model files without one)
   configs/publish.yaml   (where the results are published)
   data/items/{waktu,periode,sumber,terkini,format}.jsonl
   data/heldout/{waktu,periode,sumber,terkini}.jsonl, SHA256SUMS
