@@ -178,6 +178,7 @@ def test_space_card(staged: Path) -> None:
     meta, _ = read_card(staged / "space" / "README.md")
     assert (meta["sdk"], meta["app_file"]) == ("static", "index.html")
     assert (staged / "space" / meta["app_file"]).is_file()
+    assert meta["header"] == "default"  # "mini" covers the menu in a narrow window
     assert meta["datasets"] == [CONFIG.hf_dataset]
     assert len(meta["short_description"]) <= 60  # Hugging Face cuts off longer ones
     palette = {"red", "yellow", "green", "blue", "indigo", "purple", "pink", "gray"}

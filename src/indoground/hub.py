@@ -226,7 +226,8 @@ def space_card(config: PublishConfig) -> str:
         "colorTo": "blue",
         "sdk": "static",
         "app_file": "index.html",
-        "header": "mini",
+        # A bar above the site. The other choice, "mini", floats over the menu on a tablet.
+        "header": "default",
         "pinned": False,
         "license": "apache-2.0",
         "short_description": "Indonesian LLM answers, with and without grounding",
