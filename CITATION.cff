@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use IndoGround, please cite it as below.
+title: "IndoGround: an open benchmark and grounding layer for Indonesian LLM assistants"
+type: software
+authors:
+  - family-names: Jain
+    given-names: Krish
+version: 0.1.0
+date-released: 2026-12-31
+repository-code: https://github.com/LuminoSage/indoground
+url: https://huggingface.co/spaces/LuminoSage6336/indoground-explorer
+license: Apache-2.0
+keywords:
+  - benchmark
+  - Indonesian
+  - large language models
+  - grounding
+  - factuality

@@ -1,0 +1,5 @@
+# Where the results are published (SPEC 14). The names stand here once, because the Hugging Face account
+# is not called the same as the GitHub account.
+github: https://github.com/LuminoSage/indoground
+hf_dataset: LuminoSage6336/indoground
+hf_space: LuminoSage6336/indoground-explorer

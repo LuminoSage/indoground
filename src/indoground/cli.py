@@ -1,8 +1,4 @@
-"""Command line interface for IndoGround.
-
-Subcommands that have not landed yet (see docs/BUILD_PLAN.md) are stubs: a stub accepts any
-arguments, prints "not implemented yet" and exits with code 2, so scripts fail loudly.
-"""
+"""Command line interface for IndoGround."""
 
 from __future__ import annotations
 
@@ -10,7 +6,6 @@ import datetime as dt
 import sys
 import zipfile
 from collections import Counter
-from collections.abc import Callable
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
@@ -86,6 +81,7 @@ from indoground.runstore import (
 from indoground.sanity import run_sanity
 from indoground.schema import CATEGORIES, Generation
 from indoground.scoring import Scorer, score_run
+from indoground.site.build import site_app
 from indoground.urls import (
     UrlChecker,
     UrlStatusCache,
@@ -103,7 +99,6 @@ app = typer.Typer(
     add_completion=False,
 )
 
-NOT_IMPLEMENTED_EXIT_CODE = 2
 # Safety net for one `score` run, shared by the extractor and the judge. At Haiku 5.5 input
 # prices, 2M input tokens is about USD 0.20; raise either limit on the command line.
 DEFAULT_MAX_CALLS = 1000
@@ -639,33 +634,11 @@ def urls_check(
             typer.echo(f"  {entry.verdict:<11} {entry.status or '-'} {entry.url}")
 
 
-# --- corpus ---------------------------------------------------------------------------------
+# --- Commands with a module of their own ----------------------------------------------------
 
 app.add_typer(corpus_app, name="corpus")
 app.add_typer(label_app, name="label")
-
-
-# --- Stubs ----------------------------------------------------------------------------------
-
-# Subcommand name -> help text. Order is the order shown in --help.
-STUB_COMMANDS: dict[str, str] = {
-    "site": "Build the static results site.",
-}
-
-_PASSTHROUGH = {"allow_extra_args": True, "ignore_unknown_options": True}
-
-
-def _make_stub(name: str) -> Callable[[typer.Context], None]:
-    def stub(ctx: typer.Context) -> None:
-        typer.echo(f"indoground {name}: not implemented yet", err=True)
-        raise typer.Exit(code=NOT_IMPLEMENTED_EXIT_CODE)
-
-    stub.__name__ = f"{name}_stub"
-    return stub
-
-
-for _name, _help in STUB_COMMANDS.items():
-    app.command(name=_name, help=_help, context_settings=_PASSTHROUGH)(_make_stub(_name))
+app.add_typer(site_app, name="site")
 
 
 def _version_callback(value: bool) -> None:

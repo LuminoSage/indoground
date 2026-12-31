@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Answers of models are shown as text. This policy makes sure none of it can run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>IndoGround results</title>
+<meta name="description" content="How open Indonesian language models handle local time, company figures, official sources and recent facts, with and without a grounding layer. Every answer can be read.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f4bab'/%3E%3Cpath d='M16 7v9l6 4' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to the results</a>
+<header class="top">
+  <a class="brand" href="#/">IndoGround</a>
+  <nav aria-label="Pages">
+    <a href="#/">Results</a>
+    <a href="#/problems">Wrong answers</a>
+    <a href="#/about">How it works</a>
+    <a data-link="github" target="_blank" rel="noopener noreferrer" href="#/about">Code</a>
+  </nav>
+</header>
+<noscript><p class="notice">This page needs JavaScript to show the results. The same tables are in the code repository under docs/RESULTS.md.</p></noscript>
+<main id="app" tabindex="-1"></main>
+
+<article id="about" class="prose" hidden>
+  <h1 tabindex="-1">How it works</h1>
+  <p>IndoGround asks open language models questions in Indonesian, checks every answer against a known right one, and
+  measures what changes when a layer of ordinary code helps the model. The models are not retrained.</p>
+
+  <h2>What is asked</h2>
+  <p>Five kinds of question: the local time in WIB, WITA and WIT; the figure of one quarter, not of the year so far;
+  facts that need an official source; facts from after the training data; and sums that a chat app must be able to show.
+  They grew out of problems with the Sahabat-AI app that
+  <a target="_blank" rel="noopener noreferrer" href="https://teknologi.bisnis.com/read/20261120/101/2023062/jajal-sahabat-ai-buatan-indosat-pengguna-ai-lokal-butuh-ditingkatkan">Bisnis.com described in November 2026</a>,
+  from app store reviews and from its own small test. IndoGround does not test that app. It tests the open 9B model of
+  the same name, and two related models.</p>
+  <p>Right answers about time, sums and made-up companies are worked out by code. Right answers about real facts were
+  checked by hand against the official page, which is linked at each question.</p>
+
+  <h2>What the layer does</h2>
+  <ol>
+    <li><strong>Clock.</strong> Turns the server's UTC time into the local time of the place in the question.</li>
+    <li><strong>Search.</strong> Finds passages in a fixed library of 114 official documents.</li>
+    <li><strong>Period calculator.</strong> Works out a quarter from the totals that companies report.</li>
+    <li><strong>Checker.</strong> Compares every figure and link in the answer with the sources. An answer with a figure
+    from nowhere is sent back once. What is still unsupported is removed.</li>
+    <li><strong>Formatter.</strong> Turns formula code into plain signs.</li>
+  </ol>
+
+  <h2>How an answer is scored</h2>
+  <p>Right counts 1, partly right 0.5 and wrong 0. A category's score is the mean, and the average gives every category
+  the same weight. The range next to a score is a 95% interval: with other questions of the same kind, the score could
+  well fall anywhere in it. With 7 to 40 questions per category, those ranges are wide.</p>
+  <p>Code scores what it can. Where it cannot read an answer, the language model <code>claude-haiku-5-5</code> writes out
+  the figures in it, and <code>claude-sonnet-5-5</code> says whether an answer states a given fact. A link is right only if
+  its address works, or was found by the search.</p>
+  <p>A person labelled 50 answers without seeing the scorer's verdict. The two agreed on 48 of the 49 that could be
+  compared (Cohen's kappa 0.96).</p>
+
+  <h2>What may be compared</h2>
+  <p>The three sets on the results page are kept apart. The new questions were written before the layer was changed for the
+  last time, and it was never tuned on them, so they are the fair test. The first questions were in view while the
+  layer was built. In the runs of a model alone, saying “I don't know” to a recent fact is right; with the layer it is
+  not, because the model was given sources.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The sets are small, and in Indonesian only. Regional languages, tone and speed are not measured.</li>
+    <li>The library holds the documents that answer the questions. It is not known what happens when one is missing.</li>
+    <li>Each model was run from one compressed file (Q8_0), with one answer per question.</li>
+    <li>The 70B model of Sahabat-AI has not been tested.</li>
+    <li>The person who labelled the answers also made the questions.</li>
+  </ul>
+
+  <h2>Use it</h2>
+  <p>The <a data-link="github" target="_blank" rel="noopener noreferrer" href="#/about">code</a> is under the Apache License 2.0.
+  The <a data-link="dataset" target="_blank" rel="noopener noreferrer" href="#/about">questions, answers and scores</a> are
+  under CC BY 4.0: name “IndoGround, Krish Jain”. The models have their own terms, which also cover what may be done
+  with their answers. Earthquake data is from BMKG. Layanan ini menggunakan API Badan Pusat Statistik (BPS).</p>
+</article>
+
+<footer class="bottom">
+  <p>IndoGround <span data-fill="version"></span> · by Krish Jain · not connected to GoTo, Indosat, Google or AI Singapore</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>

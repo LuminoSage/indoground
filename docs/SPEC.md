@@ -1,15 +1,17 @@
 # IndoGround technical specification (v0.1)
 
-Status: draft for build. Owner: Krish Jain. Last updated: 2026-12-16.
+Status: v0.1.0 as built. Owner: Krish Jain. Last updated: 2026-12-31.
 
 ## 1. Purpose
 
-IndoGround measures five failures that users report in Indonesian AI assistants and shows that a thin
-engineering layer fixes most of them without retraining the model.
+IndoGround measures five kinds of failure in Indonesian AI assistants and tests whether a thin engineering layer
+fixes them without retraining the model. They grew out of problems with the Sahabat-AI app described by
+[Bisnis.com](https://teknologi.bisnis.com/read/20261120/101/2023062/jajal-sahabat-ai-buatan-indosat-pengguna-ai-lokal-butuh-ditingkatkan)
+on 2026-11-20: two from user reviews (UTC times, raw formula code), the others from its own small test.
 
 Outputs of v0.1:
 
-- A 150-item benchmark in Indonesian (section 4).
+- A benchmark in Indonesian: 161 items and 70 held-out questions (section 4).
 - A harness that runs any open-weight model through an OpenAI-compatible or Ollama endpoint (sections 6-7).
 - Deterministic-first scoring with validated LLM extraction (sections 8-10).
 - The IndoGround grounding layer (section 11).
@@ -514,9 +516,21 @@ that were kept and counts how many the figure test still lets through.
   same system: per category with a paired bootstrap CI, how many items got better or worse, and the failure tags
   before and after. `periode` is also shown apart for real and made-up companies, because the layer's calculator was
   developed with those items in view.
-- `site build --runs ... --out site/` writes a static site: `index.html`, `app.js`, `style.css`, `data/*.json`.
-  Pages: leaderboard; category view with bars and CIs; failure explorer with filters by category, tag and system;
-  item view with side-by-side outputs and the layer trace. No server code; works from any static host.
+- `site build [--runs <folder> ...] [--out site]` writes a static site from published runs (default: all of
+  `results/`): `index.html`, `app.js`, `style.css`, `data/*.json`. Pages: leaderboard; category view with bars and CIs;
+  failure explorer with filters by question set, category, system, setup, tag and verdict; item view with side-by-side
+  outputs and the layer trace; and the method with its limits. No server code; works from any static host.
+
+Rules of the site, checked in `tests/test_site.py`:
+
+- Runs are in three groups that are never in one table or chart: layer runs on the held-out questions (`new`), layer
+  runs on the main set (`first`), and closed and context runs (`alone`). `terkini` is scored by another rule in `alone`,
+  and its average leaves the category out.
+- The build stops when a run answered another version of the question files, when two runs have the same system and
+  setup in one group, or when a system, setup, check or tag has no plain-language name in `site/words.py`.
+- The example answers on the start page are the first held-out question of each category, never picked by hand.
+- Prompts are not on the site, and no text of library documents. Model output is only ever set as text, its links are
+  not clickable, and the page's content security policy allows no script or address but its own files.
 
 ## 14. Deployment
 
@@ -526,15 +540,25 @@ that were kept and counts how many the figure test still lets through.
 - `.github/workflows/ci.yml` on push and pull request: `uv sync --frozen`, ruff, pytest, `data validate`,
   mock smoke run.
 - `.github/workflows/secrets-scan.yml`: gitleaks on push.
-- `.github/workflows/publish.yml` (manual and on tags `v*`): build the site, upload to the Hugging Face static Space
-  and dataset with `HF_TOKEN`; optional GitHub Pages mirror.
+- `.github/workflows/publish.yml` (by hand and on tags `v*`): tests, `stage`, a check that the dataset loads as it was
+  written, then the upload to Hugging Face. By hand it uploads only when `upload` is ticked. It stops when the scorer
+  was not checked against human labels, or when the tag is not the version of the project.
 
 ### 14.2 Hugging Face
 
-- Dataset repo `<hf-user>/indoground`: `items/*.jsonl`, `results/<version>/*.jsonl`, dataset card from
-  `docs/DATASET_CARD.md`.
-- Static Space `<hf-user>/indoground-explorer` with `sdk: static`. Static Spaces are free; Gradio and Docker Spaces
+The names of both repos stand in `configs/publish.yaml`. `src/indoground/hub.py` writes their folders, and
+`scripts/publish_hf.py` has the commands `stage`, `check` and `upload`.
+
+- Dataset repo: `questions/{new,first}.jsonl` and `answers/{new,first,alone}.jsonl`, with the card from
+  `docs/DATASET_CARD.md`. The dataset viewer needs the same columns in every row, so all kinds of gold share one
+  structure and what does not apply is null. The types of the columns are written into the card. A field without a
+  column stops the build. The harness reads the files in `data/`, not these.
+- Static Space with `sdk: static`: the built site and a small card. Static Spaces are free; Gradio and Docker Spaces
   now need a paid plan, so the explorer must stay static.
+- No key is stored. Both repos name `publish.yml` in this GitHub repository as their trusted publisher
+  (https://huggingface.co/docs/hub/trusted-publishers, read on 2026-12-31), and the `hf` program exchanges the identity
+  of the workflow run for a token that works for one repo and one hour. Only the upload job may ask for it.
+- An upload replaces the content of the repo: files that are not in the folder are removed.
 
 ### 14.3 Kaggle notebook
 
@@ -545,8 +569,8 @@ in the background. Then for each system, one at a time to save disk: `scripts/pu
 model and checks its sha256 (and fetches a small file, such as SEA-LION's `LICENSE`, itself when Ollama cannot:
 Ollama issue 20912); `indoground sanity` prints one answer per category; `indoground gen` per mode, with
 one resume pass if items failed; `indoground runs pack` into `/kaggle/working`; `ollama rm`. The last cell lists
-the runs and each `model_file_sha256`. Any failed step stops the notebook. Uploading to the dataset with the Kaggle
-secret `HF_TOKEN` is left to the publish step (14.1). Internet must be on in notebook settings (requires a
+the runs and each `model_file_sha256`. Any failed step stops the notebook. Publishing is not done here
+but by the workflow (14.1). Internet must be on in notebook settings (requires a
 phone-verified Kaggle account).
 
 `indoground sanity --system <yaml>` sends the first item of each category (drafts included: only the question is
@@ -578,7 +602,7 @@ It also runs with Accelerator: None, in about half an hour for 392 passages or a
 
 ### 14.4 Secrets
 
-`ANTHROPIC_API_KEY`, `HF_TOKEN`, `BPS_API_KEY`. Local `.env` (gitignored, with `.env.example` committed),
+`ANTHROPIC_API_KEY`, `BPS_API_KEY`. Publishing needs none (14.2). Local `.env` (gitignored, with `.env.example` committed),
 Kaggle Secrets, GitHub Actions secrets. Never print them in logs. On a laptop, an `ant auth login`
 profile can stand in for `ANTHROPIC_API_KEY`: the SDK finds either without code changes. Kaggle sets
 `MODEL_PROXY_URL` and `MODEL_PROXY_API_KEY` itself in benchmark task notebooks.
@@ -592,6 +616,7 @@ indoground/
   .github/workflows/ci.yml  secrets-scan.yml  publish.yml
   configs/systems/*.yaml  configs/corpus.yaml  configs/retrieval.yaml  configs/sources_allowlist.yaml
   configs/layer/{base,clock,clock_formatter,retrieval_verifier,full,full_v2}.yaml  configs/verifier.yaml
+  configs/publish.yaml   (where the results are published)
   data/items/{waktu,periode,sumber,terkini,format}.jsonl
   data/heldout/{waktu,periode,sumber,terkini}.jsonl, SHA256SUMS
   data/reference/zones_by_province.csv  data/reference/cities.csv
@@ -600,10 +625,11 @@ indoground/
   data/corpus/           (raw, chunks, index; gitignored)
   docs/SPEC.md  BUILD_PLAN.md  DATA_GUIDE.md  DATASET_CARD.md  RESULTS.md
   notebooks/kaggle_generate.ipynb  kaggle_layer.ipynb  kaggle_score.ipynb  kaggle_index.ipynb
-  scripts/pull_models.sh
+  scripts/pull_models.sh  publish_hf.py
   src/indoground/
     cli.py  schema.py  io.py  sanity.py  parse_id.py  format_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
     report.py  compare.py  urls.py  labels.py  label_cli.py  label_page.html
+    publish.py  hub.py
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py, heldout.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
     prompts/    (closed.txt, context.txt, layer.txt, router.txt, extractor.txt, judge.txt)
@@ -613,7 +639,7 @@ indoground/
                  passages.py, sentences.py, evidence.py, number_words.py, company_search.py, trial.py, replay.py,
                  cli.py)
     corpus/     (cli.py, sources.py, fetch.py, extract.py, chunk.py, build.py, embed.py, index.py, evaluate.py)
-    site/       (build.py, templates/)
+    site/       (build.py, data.py, trace.py, words.py, templates/)
   tests/  (test_*.py, fixtures/)
   runs/  (gitignored)  results/  (published results)  reports/
 ```

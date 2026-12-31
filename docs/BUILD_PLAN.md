@@ -266,8 +266,9 @@ Build:
   model including the 70B, limitations, citation. `CITATION.cff`.
 - `.github/workflows/publish.yml`.
 
-By hand: create the Hugging Face dataset repo and a static Space, add `HF_TOKEN` to GitHub secrets, run the
-publish workflow, make the Kaggle notebook public, tag `v0.1.0`.
+By hand: create the Hugging Face dataset repo and a static Space, name `publish.yml` as the trusted publisher of
+both (SPEC 14.2; this replaces the stored `HF_TOKEN` of the first plan), run the publish workflow, make the Kaggle
+notebook public, tag `v0.1.0`.
 
 Acceptance checks: the Space URL loads the explorer; the dataset viewer shows items; CI is green on the tag.
 

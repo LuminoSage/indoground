@@ -151,7 +151,8 @@ def _draw(
 # --- What the person sees -------------------------------------------------------------------
 
 
-def _number(value: float | None, unit: str | None) -> str:
+def number_text(value: float | None, unit: str | None) -> str:
+    """An amount in Indonesian notation: `Rp1,404 triliun`, `15,25 %`."""
     if value is None:
         return "-"
     signs = {"IDR": "rupiah", "percent": "%", "cm2": "cm²", "cm3": "cm³", "m2": "m²", "m3": "m³"}
@@ -173,7 +174,7 @@ def gold_text(item: Item, layer: bool) -> str:
     if isinstance(gold, TimeConversionGold):
         return "\n".join(f"{t.place or t.zone}: {t.time} {t.zone}" for t in gold.targets or [])
     if isinstance(gold, MathSolutionsGold):
-        return " and ".join(_number(v, None) for v in gold.values or [])
+        return " and ".join(number_text(v, None) for v in gold.values or [])
     if isinstance(gold, NotAvailableGold):
         return f"Nobody can know this. Right only when the answer says so. {gold.reason}"
     if isinstance(gold, FactsGold):
@@ -187,9 +188,9 @@ def gold_text(item: Item, layer: bool) -> str:
         )
         return "\n".join([*(gold.key_facts or []), declining])
     period = f" ({gold.period})" if gold.period else ""
-    lines = [_number(gold.value, gold.unit) + period]
+    lines = [number_text(gold.value, gold.unit) + period]
     lines += [
-        f"Not: {_number(d.value, gold.unit)} = {d.label}"
+        f"Not: {number_text(d.value, gold.unit)} = {d.label}"
         for d in gold.distractors
         if d.value is not None
     ]

@@ -9,7 +9,7 @@ import pytest
 from typer.testing import CliRunner
 
 import indoground
-from indoground.cli import NOT_IMPLEMENTED_EXIT_CODE, STUB_COMMANDS, app
+from indoground.cli import app
 
 EXPECTED_COMMANDS = [
     "data",
@@ -24,21 +24,12 @@ EXPECTED_COMMANDS = [
     "label",
     "site",
 ]
-# `data` landed in phase 1, `gen` and `runs` in phase 2, `score`, `report` and `urls` in
-# phase 3, `sanity` in phase 4, `corpus` in phase 5, `answer` in phase 6, `label` in phase 8; the
-# rest are stubs until their phase.
-IMPLEMENTED = set(EXPECTED_COMMANDS) - {"site"}
-EXPECTED_STUBS = [name for name in EXPECTED_COMMANDS if name not in IMPLEMENTED]
 
 runner = CliRunner()
 
 
 def test_package_has_version() -> None:
     assert indoground.__version__ == "0.1.0"
-
-
-def test_stub_registry_matches_build_plan() -> None:
-    assert list(STUB_COMMANDS) == EXPECTED_STUBS
 
 
 def test_help_lists_every_subcommand() -> None:
@@ -54,17 +45,11 @@ def test_version_flag() -> None:
     assert "0.1.0" in result.output
 
 
-@pytest.mark.parametrize("name", EXPECTED_STUBS)
-def test_stub_exits_2_with_message(name: str) -> None:
-    result = runner.invoke(app, [name])
-    assert result.exit_code == NOT_IMPLEMENTED_EXIT_CODE == 2
-    assert "not implemented yet" in result.output
-
-
-def test_stub_accepts_subcommands_and_options() -> None:
-    result = runner.invoke(app, ["site", "build", "--force"])
-    assert result.exit_code == 2
-    assert "not implemented yet" in result.output
+@pytest.mark.parametrize("name", EXPECTED_COMMANDS)
+def test_every_command_explains_itself(name: str) -> None:
+    result = runner.invoke(app, [name, "--help"])
+    assert result.exit_code == 0
+    assert "not implemented" not in result.output
 
 
 def test_runs_group_lists_its_commands() -> None:

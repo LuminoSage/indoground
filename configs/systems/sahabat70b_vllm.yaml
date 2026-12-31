@@ -1,0 +1,21 @@
+system_id: sahabat70b
+adapter: openai_compat
+base_url: http://localhost:8000
+# NOT TESTED: no run of this model is published. It needs about 140 GB of GPU memory (its card names
+# 4x L40S or 2x H100), more than the free GPUs that the other systems ran on.
+#
+# Checked on Hugging Face on 2026-12-31:
+#   repo commit  7809082c3dc7f43e52b48b64657f934e65e9f59d (last modified 2025-05-30)
+#   files        30 safetensors files, 141.1 GB, not gated
+# Serve it with vLLM, for example on four GPUs:
+#   vllm serve Sahabat-AI/Llama-Sahabat-AI-v2-70B-IT \
+#     --revision 7809082c3dc7f43e52b48b64657f934e65e9f59d \
+#     --tensor-parallel-size 4 --max-model-len 8192
+model: Sahabat-AI/Llama-Sahabat-AI-v2-70B-IT
+model_file_sha256: null   # 30 files, so there is no single hash; the commit above pins them
+quantization: null        # the weights as published
+system_role: native       # the Llama 3.1 chat template has a system role
+context_tokens: 8192      # as for the 9B systems, so the runs can be compared
+upstream: https://huggingface.co/Sahabat-AI/Llama-Sahabat-AI-v2-70B-IT
+license: Llama 3.1 Community License
+notes: Not tested. No published result uses this system.

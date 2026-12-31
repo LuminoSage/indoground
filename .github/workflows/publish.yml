@@ -1,0 +1,83 @@
+name: Publish
+
+# Puts the dataset and the results site on Hugging Face (SPEC 14.2): on a version tag, or by hand.
+# By hand it only builds and checks, unless "upload" is ticked.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload to Hugging Face (off = build and check only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Never two uploads at once.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Pinned by commit, as in ci.yml.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --frozen
+
+      - name: Tests
+        run: uv run pytest -q
+
+      # Stops if the scorer was not checked against human labels, or the tag is not the version.
+      - name: Write the dataset and the site
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: uv run python scripts/publish_hf.py stage --out build/hf ${TAG:+--tag "$TAG"}
+
+      - name: Load the dataset as a user would
+        run: uv run --with datasets==5.2.0 python scripts/publish_hf.py check --from build/hf
+
+      # The upload job sends these files. By hand, download them to look at the result first.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hf
+          path: build/hf
+          if-no-files-found: error
+          retention-days: 14
+
+  upload:
+    needs: build
+    if: github.event_name == 'push' || inputs.upload
+    runs-on: ubuntu-latest
+    # No key is stored. Hugging Face trusts this workflow file in this repository (the "trusted
+    # publisher" in the settings of both repos) and gives a token for one repo and one hour.
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install
+        run: uv sync --frozen
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: hf
+          path: build/hf
+
+      - name: Dataset
+        run: uv run python scripts/publish_hf.py upload dataset --from build/hf
+
+      - name: Results site
+        run: uv run python scripts/publish_hf.py upload space --from build/hf
