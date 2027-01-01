@@ -21,7 +21,8 @@ It praises the regional languages, the local knowledge and the speed, and descri
 | A recent event described without source or date | Bisnis.com's test | `terkini`: recent facts, and saying "I don't know" |
 
 IndoGround does not test that app, which may use another model and its own tools. It tests the open 9B model of the same
-name, and two related models: Gemma 2 9B, on which it was built, and SEA-LION v3 9B.
+name, and two related models: Gemma 2 9B, on which it was built, and SEA-LION v3 9B. GoTo's newer 27B model was added in
+January 2027.
 
 ## Results
 
@@ -35,12 +36,30 @@ name, and two related models: Gemma 2 9B, on which it was built, and SEA-LION v3
 | terkini | 23 | 60.9% → 91.3% → 95.7% | 60.9% → 91.3% → 95.7% | 52.2% → 91.3% → 95.7% |
 | Average of the four | 70 | 30.2% → 75.3% → 76.4% | 29.0% → 75.3% → 76.4% | 29.3% → 71.8% → 76.4% |
 
-- The layer clearly helps with local time, official sources and recent facts, for all three models.
+- The layer clearly helps with local time, official sources and recent facts, for all models.
 - **It does not help with company figures per quarter.** On the 161 questions that were in view while the layer was built,
   that category went to 100%. On new ones its calculator could not read most of the reports.
 - `format` is not in this table. On the first questions these models already wrote plain text, so the app's problem with
   formulas does not show in them.
-- An automatic scorer gave these scores. It agreed with a person on 48 of 49 answers (Cohen's kappa 0.96).
+- An automatic scorer gave the scores on this page. It agreed with a person on 48 of 49 answers (Cohen's kappa 0.96).
+
+### GoTo's 27B model
+
+GoTo-AI-Gemma-3-27B-IT next to Gemma 3 27B, on which it was built. The same 70 questions, no layer → layer 0.2.
+
+| Category | Questions | GoTo-AI 27B | Gemma 3 27B |
+| --- | ---: | ---: | ---: |
+| waktu | 20 | 25.0% → 85.0% | 30.0% → 80.0% |
+| periode | 20 | 70.0% → 40.0% | 60.0% → 40.0% |
+| sumber | 7 | 0.0% → 100.0% | 0.0% → 100.0% |
+| terkini | 23 | 39.1% → 91.3% | 39.1% → 95.7% |
+| Average of the four | 70 | 33.5% → 79.1% | 32.3% → 78.9% |
+
+- The two models are level: with the layer, each answers 53 of 70 questions right, from 28 and 27 without it.
+- **For both, the layer clearly makes company figures per quarter worse.** These models can already do part of the sums, and
+  the layer makes them say "not found" instead.
+- Do not compare them with the 9B models: they are larger, but compressed more (Q4_K_M, not Q8_0).
+  [More on this test](docs/RESULTS.md#gotos-27b-model).
 
 ## How the layer works
 
@@ -108,7 +127,7 @@ The published runs were made on free Kaggle GPUs with the notebooks in [`noteboo
 
 - The question sets are small, so a difference of a few points means little. The intervals are in
   [`docs/RESULTS.md`](docs/RESULTS.md).
-- Each model was run from one compressed file (Q8_0), with one answer per question.
+- Each model was run from one compressed file (Q8_0 for the 9B models, Q4_K_M for 27B), with one answer per question.
 - The library holds the documents that answer the questions. What the layer does when one is missing was not measured.
 - Indonesian only. Regional languages, tone and speed were not measured.
 - One person checked the facts and labelled the answers.

@@ -101,6 +101,10 @@ figure { margin: 1.25rem 0; }
 .key.bands { width: 26px; border-radius: 6px; background: var(--best); opacity: .22; }
 .panels { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
 .panels.small { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.size { margin-top: 2rem; }
+.size > h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+.size > p { max-width: 44rem; }
+.panel h4 { font-size: 1.05rem; font-weight: 600; }
 .panel { background: var(--surface); border-radius: 12px; padding: 1rem 1.1rem .8rem; min-width: 0; }
 .panel > .quiet { margin: 0 0 .5rem; }
 .row, .scale { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) 4rem; gap: .9rem; align-items: center; }

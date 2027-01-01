@@ -38,6 +38,7 @@ from indoground.site.trace import steps
 runner = CliRunner()
 SPEC = (REPO_ROOT / "docs" / "SPEC.md").read_text(encoding="utf-8")
 RESULTS = (REPO_ROOT / "docs" / "RESULTS.md").read_text(encoding="utf-8")
+README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
 BASELINE_RUN = "v0.1-baseline"
 
 
@@ -72,18 +73,70 @@ def percent(value: float) -> str:
     return f"{value * 100:.1f}%"
 
 
-def test_new_question_scores_are_the_published_ones(summary: dict[str, Any]) -> None:
-    """Each cell of the first table in docs/RESULTS.md: no layer → layer 0.1 → layer 0.2."""
-    runs = group(summary, "new")["runs"]
-    for name in ("waktu", "periode", "sumber", "terkini", "average"):
-        title = "Average of the four" if name == "average" else name
-        row = next(line for line in RESULTS.splitlines() if line.startswith(f"| {title} |"))
-        cells = [cell.strip() for cell in row.strip("|").split("|")][2:]
-        for system, cell in zip(words.SYSTEM_NAMES, cells, strict=True):
-            mine = {run["setup"]: run for run in runs if run["system"] == system}
-            shown = [mine[setup] for setup in ("base", "full", "full_v2")]
-            values = [r["average"] if name == "average" else r["categories"][name] for r in shown]
-            assert " → ".join(percent(found["value"]) for found in values) == cell
+def published_table(section: str, last_row: str) -> dict[str, list[str]]:
+    """Model name to its cells, from the table in this part of docs/RESULTS.md that ends so."""
+    lines = RESULTS[RESULTS.index(f"## {section}\n") :].splitlines()
+    end = next(n for n, line in enumerate(lines) if line.startswith(f"| {last_row} |"))
+    start = next(n for n in range(end, 0, -1) if not lines[n].startswith("|")) + 1
+    rows = [[c.strip() for c in line.strip("|").split("|")] for line in lines[start : end + 1]]
+    return {column[0]: list(column[2:]) for column in zip(*rows, strict=True)}
+
+
+@pytest.mark.parametrize(
+    ("section", "last_row", "set_id", "group_id", "setups"),
+    [
+        ("New questions", "Average of the four", "9b", "new", ("base", "full", "full_v2")),
+        ("GoTo's 27B model", "Average of the four", "27b", "new", ("base", "full_v2")),
+        ("GoTo's 27B model", "Average of the five", "27b", "first", ("base", "full_v2")),
+    ],
+)
+def test_scores_are_the_published_ones(
+    summary: dict[str, Any],
+    section: str,
+    last_row: str,
+    set_id: str,
+    group_id: str,
+    setups: tuple[str, ...],
+) -> None:
+    """Each cell of these tables in docs/RESULTS.md: no layer → (layer 0.1 →) layer 0.2."""
+    shown = published_table(section, last_row)
+    systems = next(models.systems for models in words.MODEL_SETS if models.id == set_id)
+    found = group(summary, group_id)
+    names = [c for c in words.CATEGORY_NAMES if found["questions"][c]]
+    assert shown["Category"] == [*names, last_row]
+    asked = [found["questions"][name] for name in names]
+    assert shown["Questions"] == [str(count) for count in [*asked, sum(asked)]]
+    assert set(shown) == {"Category", "Questions", *systems.values()}
+    for system, title in systems.items():
+        mine = {run["setup"]: run for run in found["runs"] if run["system"] == system}
+        for index, name in enumerate([*names, None]):
+            runs = [mine[setup] for setup in setups]
+            values = [r["categories"][name] if name else r["average"] for r in runs]
+            assert " → ".join(percent(v["value"]) for v in values) == shown[title][index]
+
+
+def test_the_two_27b_models_are_level(summary: dict[str, Any], details: dict[str, Any]) -> None:
+    """The counts in docs/RESULTS.md and the README, which a table of percentages does not show."""
+    right: dict[tuple[str, str, str], set[str]] = {}
+    for item_id, detail in details.items():
+        for answer in detail["answers"]:
+            run = summary["runs"][answer["run"]]
+            if answer["score"] == 1:
+                key = run["group"], run["setup"], run["system"]
+                right.setdefault(key, set()).add(item_id)
+    goto, gemma = next(m.systems for m in words.MODEL_SETS if m.id == "27b")
+    after, before = right["new", "full_v2", goto], right["new", "base", goto]
+    text, readme = " ".join(RESULTS.split()), " ".join(README.split())
+    assert len(after) == len(right["new", "full_v2", gemma])
+    both = len(after & right["new", "full_v2", gemma])
+    assert f"each has {len(after)} of 70 answers right, and {both} of those are the same" in text
+    alone = len(before), len(right["new", "base", gemma])
+    assert f"GoTo's model has {alone[0]} right and Gemma 3 has {alone[1]}." in text
+    assert (
+        f"each answers {len(after)} of 70 questions right, from {alone[0]} and {alone[1]}" in readme
+    )
+    first = [len(right["first", "full_v2", system]) for system in (goto, gemma)]
+    assert f"GoTo's model has {first[0]} right and Gemma 3 has {first[1]}. No layer" in text
 
 
 def test_every_answer_is_on_the_site_once(
@@ -113,6 +166,9 @@ def test_the_layer_did_not_help_everywhere(summary: dict[str, Any]) -> None:
     found = findings(group(summary, "new")["changes"], "full_v2")
     better = {"waktu": "better", "sumber": "better", "terkini": "better"}
     assert found == better | {"periode": "not shown"}
+    large = next(models.systems for models in words.MODEL_SETS if models.id == "27b")
+    mine = [row for row in group(summary, "new")["changes"] if row["system"] in large]
+    assert findings(mine, "full_v2") == better | {"periode": "worse"}
     rows = [{"name": "waktu", "setup": "full", "low": 0.1, "high": 0.3}]
     assert findings(rows, "full") == {"waktu": "better"}
     assert findings([*rows, {**rows[0], "low": -0.1}], "full") == {"waktu": "not shown"}
@@ -133,6 +189,22 @@ def test_runs_with_and_without_sources_are_never_in_one_group(summary: dict[str,
         assert (home[content["run_id"]] == "new") == (folder == {"heldout"})
     for found in summary["groups"]:
         assert {home[run["run_id"]] for run in found["runs"]} == {found["id"]}
+
+
+def test_models_of_two_sizes_are_apart(summary: dict[str, Any]) -> None:
+    """A difference between them could come from the size or from the compression."""
+    assert [m["id"] for m in summary["model_sets"]] == [m.id for m in words.MODEL_SETS]
+    assert len(words.SYSTEM_NAMES) == sum(len(m.systems) for m in words.MODEL_SETS)
+    home = {system["id"]: system["set"] for system in summary["systems"]}
+    assert home == {system: m.id for m in words.MODEL_SETS for system in m.systems}
+    compression: dict[str, set[str]] = {}
+    for path in RESULTS_DIR.rglob("manifest.json"):
+        content = json.loads(path.read_text(encoding="utf-8"))
+        name = home[content["system"]["system_id"]]
+        compression.setdefault(name, set()).add(content["quantization"])
+    assert compression == {"9b": {"Q8_0"}, "27b": {"Q4_K_M"}}
+    for models in words.MODEL_SETS:
+        assert {name.split()[-1] for name in models.systems.values()} == {f"{models.billions}B"}
 
 
 def test_old_and_new_questions_are_apart(summary: dict[str, Any], built: Built) -> None:

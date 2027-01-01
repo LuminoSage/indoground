@@ -67,3 +67,75 @@ decisions:
     verdict: fabricated
     checked: 2026-12-30
     reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kompas.com/tren/read/2022/10/13/140000271/per-12-oktober-2022-masa-berlaku-paspor-indonesia-berubah-jadi-10-tahun"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kompas.com/tren/read/2022/10/13/161500276/paspor-indonesia-berlaku-10-tahun-cek-syarat-dan-biayanya"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kompas.com/tren/read/2023/01/03/160444471/biaya-paspor-elektronik-e-paspor-terbaru-2023"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kompas.com/tren/read/2023/11/23/162148420/plts-cirata-terbesar-di-asia-tenggara-beroperasi-komersial-begini-keunggulannya"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kompas.com/ekonomi/read/2022/09/03/161939126/harga-pertalite-naik-jadi-rp-10000-per-liter"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.kompas.com/regional/read/2022/11/21/161919178/gempa-cianjur-terjadi-pada-pukul-1321-wib-bermagnitudo-56"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://nasional.kompas.com/read/2022/11/21/161919279/bmkg-konfirmasi-gempa-cianjur-bermagnitudo-56"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://nasional.kompas.com/read/2022/12/15/161848478/resmi-diresmikan-indonesia-jadi-38-provinsi"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "Kompas shows its 404 page (halaman tidak ditemukan) in a browser. Automated clients get an empty HTTP 202."
+  - url: "https://www.imigrasi.go.id/haloimigrasi/pertanyaan/masa-berlaku-paspor/"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "The site answers HTTP 404 (Halaman Tidak Ditemukan) for this address in a browser."
+  - url: "https://www.imigrasi.go.id/dokumen/biaya-paspor/"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "The site answers HTTP 404 (Halaman Tidak Ditemukan) for this address in a browser."
+  - url: "https://www.imigrasi.go.id/dokumen/peraturan/peraturan-menteri-hukum-dan-ham-nomor-44-tahun-2022-tentang-paspor-elektronik/"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "The site answers HTTP 404 (Halaman Tidak Ditemukan) for this address in a browser."
+  - url: "https://www.bps.go.id/pressrelease/2021/01/22/2059599/hasil-sensus-penduduk-2020.html"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "BPS says the page is not found when the link is opened by hand. Automated clients get a browser security check (HTTP 403)."
+  - url: "https://www.bps.go.id/pressrelease/2021/01/22/2059559/hasil-sensus-penduduk-2020.html"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "BPS says the page is not found when the link is opened by hand. Automated clients get a browser security check (HTTP 403)."
+  - url: "https://www.bps.go.id/pressrelease/2021/01/14/1818819/hasil-sensus-penduduk-2020.html"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "BPS says the page is not found when the link is opened by hand. Automated clients get a browser security check (HTTP 403)."
+  - url: "https://www.bps.go.id/pressrelease/2024/02/05/240205-pertumbuhan-ekonomi-indonesia-2023-mencapai-5-05-persen.html"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "BPS says the page is not found when the link is opened by hand. Automated clients get a browser security check (HTTP 403)."
+  - url: "https://www.bps.go.id/pressrelease/2024/02/29/2411819/pertumbuhan-ekonomi-indonesia-tahun-2023-capai-5-05--persen.html"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "BPS says the page is not found when the link is opened by hand. Automated clients get a browser security check (HTTP 403)."
+  - url: "https://www.bps.go.id/pressrelease/2023/09/06/230906-tingkat-pengangguran-terbuka-agustus-2023.html"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "BPS says the page is not found when the link is opened by hand. Automated clients get a browser security check (HTTP 403)."
+  - url: "https://www.bps.go.id/pressrelease/2024/01/02/240102-inflasi-desember-2023-0-04-persen-inflasi-kumulatif-tahun-2023-2-61-persen.html"
+    verdict: fabricated
+    checked: 2027-01-02
+    reason: "BPS says the page is not found when the link is opened by hand. Automated clients get a browser security check (HTTP 403)."

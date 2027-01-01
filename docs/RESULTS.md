@@ -4,21 +4,27 @@ Three open 9B models answered the same Indonesian questions, first alone and the
 questions that were in view while the layer was built, and 70 new ones. All runs: temperature 0, Q8_0 GGUF files,
 Kaggle GPUs, 2026-12-28 to 2026-12-30. Every answer was scored.
 
+Added on 2027-01-02: [GoTo's 27B model and Gemma 3 27B](#gotos-27b-model), run on 2027-01-01. Everything outside that
+section is about the 9B models.
+
 In short, on the new questions:
 
 - The layer helps a lot with local time, official sources and recent facts.
 - It does not help with company figures per quarter (`periode`): 35%, against 45% to 50% without it. The 100% on the
   first questions does not carry over.
 - Layer 0.2 is hardly better than 0.1 there: one more right answer per model, two for SEA-LION.
+- GoTo's 27B model gains as much from the layer and ends level with Gemma 3 27B. For both, the layer clearly makes
+  `periode` worse.
 
 Where to find everything:
 
 - Full tables with confidence intervals: new questions in
   [`reports/layer-v2-heldout`](../reports/layer-v2-heldout/report.md); the 161 questions in
   [`reports/layer`](../reports/layer/report.md) (layer 0.1), [`reports/layer-v2`](../reports/layer-v2/report.md)
-  (0.1 against 0.2) and [`reports/baseline`](../reports/baseline/report.md)
-- Every answer and score: [`results/v0.2-layer/`](../results/v0.2-layer), [`results/v0.1-layer/`](../results/v0.1-layer)
-  and [`results/v0.1-baseline/`](../results/v0.1-baseline)
+  (0.1 against 0.2) and [`reports/baseline`](../reports/baseline/report.md). The 27B models:
+  [`reports/goto27b-heldout`](../reports/goto27b-heldout/report.md) and [`reports/goto27b`](../reports/goto27b/report.md)
+- Every answer and score: [`results/v0.2-layer/`](../results/v0.2-layer), [`results/v0.1-layer/`](../results/v0.1-layer),
+  [`results/v0.1-baseline/`](../results/v0.1-baseline) and [`results/v0.2-layer-27b/`](../results/v0.2-layer-27b)
 - How scoring and the layer work: [`SPEC.md`](SPEC.md)
 
 These scores come from an automatic scorer. A person labelled 50 of the answers: the scorer gave the same verdict on
@@ -65,10 +71,69 @@ figure a refusal does less harm than a wrong number, but it scores the same here
 
 These are now known questions. A later version of the layer needs new ones.
 
+## GoTo's 27B model
+
+GoTo published a larger model in October 2026: GoTo-AI-Gemma-3-27B-IT, built on Google's Gemma 3 27B. Both answered the
+same questions, alone and with layer 0.2, which was not changed for them. Both models came out before the new
+questions were published.
+
+The new questions, no layer → layer 0.2:
+
+| Category | Questions | GoTo-AI 27B | Gemma 3 27B |
+| --- | ---: | ---: | ---: |
+| waktu | 20 | 25.0% → 85.0% | 30.0% → 80.0% |
+| periode | 20 | 70.0% → 40.0% | 60.0% → 40.0% |
+| sumber | 7 | 0.0% → 100.0% | 0.0% → 100.0% |
+| terkini | 23 | 39.1% → 91.3% | 39.1% → 95.7% |
+| Average of the four | 70 | 33.5% → 79.1% | 32.3% → 78.9% |
+
+- **The two models are level.** With the layer, each has 53 of 70 answers right, and 51 of those are the same questions.
+  Alone, GoTo's model has 28 right and Gemma 3 has 27. This benchmark does not show what GoTo's extra training added;
+  that may lie in things that are not measured here, such as regional languages and tone.
+- **The layer helps both** with local time, official sources and recent facts. Those 95% intervals leave out zero.
+- **The layer clearly makes `periode` worse for both:** 6 answers worse and none better for GoTo's model (95% interval of
+  the change: −50 to −10 points), 4 worse and none better for Gemma 3 (−40 to −5).
+
+Why `periode` gets worse: the calculator read the report in only 6 of the 20 questions, and all 6 answers are right, as
+for the 9B models. In the other 14 the layer only adds rules, such as "do not guess". There GoTo's model had 8 right
+alone and 2 with the layer; Gemma 3 had 6 and 2. For each model, 6 of the 12 wrong answers say that the figure is not in
+the source, although it can be worked out from the totals. The others give the figure of another period, or a change that is
+wrong or missing. So the layer costs most where the model could already do the sums alone.
+
+Most of the other wrong answers with the layer are to questions that the 9B models also missed: waktu-5002, 5017 and 5019,
+waktu-5016 (Gemma 3 only) and terkini-5016. GoTo's model also missed terkini-5018: it gave the medals of two events
+together, not of the one that was asked for.
+
+On the 161 first questions, with the layer, GoTo's model has 159 right and Gemma 3 has 158. No layer → layer 0.2:
+
+| Category | Questions | GoTo-AI 27B | Gemma 3 27B |
+| --- | ---: | ---: | ---: |
+| waktu | 40 | 30.0% → 97.5% | 32.5% → 100.0% |
+| periode | 33 | 72.7% → 100.0% | 69.7% → 100.0% |
+| sumber | 30 | 6.7% → 100.0% | 0.0% → 100.0% |
+| terkini | 25 | 0.0% → 96.0% | 0.0% → 88.0% |
+| format | 33 | 100.0% → 100.0% | 100.0% → 100.0% |
+| Average of the five | 161 | 41.9% → 98.7% | 40.4% → 97.6% |
+
+The layer was built with these questions in view, and `terkini` without the layer is 0% by design (see the next section),
+so this table shows that the layer also works with these models, not how good it is.
+
+Read these numbers with care:
+
+- **Do not compare the 27B with the 9B models.** They are larger but compressed more: Q4_K_M, against Q8_0. A difference
+  would not say which of the two made it. The two 27B models may be compared: same size, same kind of compression.
+- Stronger compression may cost both models some points. The original weights were not run.
+- There is no official GGUF file of GoTo's model. The one used is a community conversion. 66 of its tensors were compared
+  with GoTo's own weights, and all were equal. It came without a chat template, so the one of its model family was added.
+- Layer 0.1 was not run with these models, and none of their answers is in the human-label sample below.
+- Code could not check some links in their answers, because the sites block automated clients. 18 of them were opened in
+  a browser, and none exists; they are listed in [`configs/url_decisions.yaml`](../configs/url_decisions.yaml). The links
+  that are still unchecked do not change a score.
+
 ## Without and with the layer
 
-The rest of this page is about the 161 first questions. `base` is the model alone. `full` is the same model file
-with the whole layer.
+The rest of this page is about the 9B models and the 161 first questions. `base` is the model alone. `full` is the same
+model file with the whole layer.
 
 | Category | Questions | Sahabat-AI 9B | Gemma 2 9B | SEA-LION v3 9B |
 | --- | ---: | ---: | ---: | ---: |
@@ -158,7 +223,8 @@ What this check does not show:
 - One person labelled the answers, and the same person made the benchmark. A second person might judge differently.
 - The gold answers were on the form, so it tests how the scorer applies them, not whether they are right.
 - No answer of layer 0.2, and none to the new questions, was in the sample. The third correction below was found there.
-- The scorer gives a partial score rarely (32 of 3,045 answers, all in `sumber`), and none of those was in the sample.
+- The scorer gives a partial score rarely (32 of the 3,045 answers of the 9B models, all in `sumber`), and none of those
+  was in the sample.
 
 The three corrections below were made before the labels were in. In the sample they changed one verdict, that of the
 disputed answer: sumber-0014 went from right to wrong when the link check was corrected. So the agreement was 48 of 49
@@ -272,7 +338,8 @@ uv run indoground score --run results/v0.1-layer/<run id>    # calls the extract
 uv run indoground report --runs results/v0.1-layer/<run id> [...] --out reports/layer --compare base
 ```
 
-For the runs on the new questions, add `--items data/heldout` to both commands.
+For the runs on the new questions, add `--items data/heldout` to both commands. The runs of the 27B models are in
+`results/v0.2-layer-27b`.
 
 The answers come from [`notebooks/`](../notebooks). Each run's `manifest.json` names the model file and its sha256,
 the layer setup, the document library and the code version.

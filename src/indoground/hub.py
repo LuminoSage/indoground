@@ -236,7 +236,7 @@ def space_card(config: PublishConfig) -> str:
     }
     body = f"""# IndoGround results
 
-Every answer of three open language models to 231 questions in Indonesian, with and without a
+Every answer of five open language models to 231 questions in Indonesian, with and without a
 grounding layer. Built with `indoground site build` from the [code repository]({config.github});
 changes made here are overwritten.
 """

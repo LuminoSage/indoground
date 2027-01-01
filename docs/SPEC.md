@@ -1,6 +1,6 @@
 # IndoGround technical specification (v0.1)
 
-Status: v0.1.0 as built. Owner: Krish Jain. Last updated: 2026-12-31.
+Status: v0.1.0 as built. Owner: Krish Jain. Last updated: 2027-01-02.
 
 ## 1. Purpose
 
@@ -528,6 +528,8 @@ Rules of the site, checked in `tests/test_site.py`:
 - Runs are in three groups that are never in one table or chart: layer runs on the held-out questions (`new`), layer
   runs on the main set (`first`), and closed and context runs (`alone`). `terkini` is scored by another rule in `alone`,
   and its average leaves the category out.
+- Models of different size or compression (`MODEL_SETS` in `site/words.py`: 9B with Q8_0, 27B with Q4_K_M) are not in
+  one table or chart either, because a difference between them could come from either.
 - The build stops when a run answered another version of the question files, when two runs have the same system and
   setup in one group, or when a system, setup, check or tag has no plain-language name in `site/words.py`.
 - The example answers on the start page are the first held-out question of each category, never picked by hand.

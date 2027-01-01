@@ -73,6 +73,20 @@ async function load(name) {
   return files.get(name);
 }
 
+// Models of one size. Two sizes are never in one chart or table.
+const systemsOf = (models, runs) => site.systems.filter((system) => system.set === models.id && runs.some((run) => run.system === system.id));
+const setsIn = (runs) => site.model_sets.filter((models) => systemsOf(models, runs).length);
+
+// Calls draw(models, systems, runs) for each size, with a heading when there is more than one.
+function perSize(runs, draw) {
+  const sets = setsIn(runs);
+  return sets.map((models) => {
+    const systems = systemsOf(models, runs);
+    const parts = draw(models, systems, runs.filter((run) => systems.some((system) => system.id === run.system)));
+    return sets.length > 1 ? h("div", { class: "size" }, h("h3", {}, models.name), h("p", {}, models.note), parts) : parts;
+  });
+}
+
 const byId = (list) => Object.fromEntries(list.map((entry) => [entry.id, entry]));
 
 function select(label, value, options, change) {
@@ -121,13 +135,13 @@ const legend = () => h("p", { class: "legend" },
   h("span", {}, h("i", { class: "key bands" }), "95% range"),
   h("span", { class: "quiet" }, "Right: change in points"));
 
-function trails(group) {
+function trails(group, systems) {
   const kinds = site.categories.filter((category) => group.questions[category.id]);
   return h("figure", { class: "trails" }, legend(),
     h("div", { class: "panels" }, kinds.map((category) => h("section", { class: "panel" },
-      h("h3", {}, h("a", { href: address(`category/${category.id}`) }, category.name)),
+      h("h4", {}, h("a", { href: address(`category/${category.id}`) }, category.name)),
       h("p", { class: "quiet" }, plural(group.questions[category.id], "question")),
-      site.systems.map((system) => trail(system, category.id, group)), scale()))));
+      systems.map((system) => trail(system, category.id, group)), scale()))));
 }
 
 const SETUP_COLOURS = { base: "none", closed: "none", context: "none", full: "older", full_v2: "best" };
@@ -160,16 +174,16 @@ function table(caption, head, rows) {
       h("thead", {}, h("tr", {}, head.map((name) => h("th", { scope: "col" }, name)))), h("tbody", {}, rows)));
 }
 
-function scores(group) {
+function scores(group, runs, title) {
   const kinds = site.categories.filter((category) => group.questions[category.id]);
   const count = kinds.length;
   const known = group.id === "alone" ? kinds.filter((category) => category.id !== "terkini").length : null;
   const head = ["Model", "Setup", ...kinds.map((category) => `${category.name} (${group.questions[category.id]})`),
     known ? `Average of ${known}, without recent facts` : `Average of the ${count}`];
-  const rows = group.runs.map((run, index) => h("tr", { class: index && group.runs[index - 1].system !== run.system ? "new-model" : null },
+  const rows = runs.map((run, index) => h("tr", { class: index && runs[index - 1].system !== run.system ? "new-model" : null },
     h("th", { scope: "row" }, site.system[run.system].name), h("td", {}, site.setup[run.setup].name),
     kinds.map((category) => cell(run.categories[category.id])), cell(known ? run.average_without_terkini : run.average)));
-  return table(`${group.name}: score per kind of question, with the 95% range below it`, head, rows);
+  return table(`${title}: score per kind of question, with the 95% range below it`, head, rows);
 }
 
 // --- Pages -----------------------------------------------------------------------------------
@@ -178,6 +192,8 @@ function spread(values) {
   const [low, high] = [Math.min(...values), Math.max(...values)].map((value) => Math.round(value * 100));
   return low === high ? `${low}%` : `${low} to ${high}%`;
 }
+
+const listed = (names) => names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names.join("");
 
 function headline(group) {
   const of = (setup) => spread(group.runs.filter((run) => run.setup === setup).map((run) => run.average.value));
@@ -188,10 +204,18 @@ function headline(group) {
   };
   const asked = site.categories.filter((category) => group.questions[category.id]);
   const same = asked.filter((category) => !better(category)).map((category) => category.name.toLowerCase());
+  const worse = same.length ? site.systems.filter((system) => group.changes.some((row) =>
+    row.system === system.id && row.setup === BEST && row.high < 0 && site.category[row.name])) : [];
+  const sizes = setsIn(group.runs).map((models, index) => {
+    const count = systemsOf(models, group.runs).length;
+    const number = NUMBERS[count] || String(count);
+    return index ? `${number.toLowerCase()} of ${models.billions} billion` : `${number} ${count === 1 ? "model" : "models"} of ${models.billions} billion parameters`;
+  });
   return [
     h("h1", { tabindex: "-1" }, `Asked in Indonesian, open models scored ${of(NONE)}. With checked sources and a clock, ${of(BEST)}.`),
-    h("p", { class: "lead" }, `${NUMBERS[site.systems.length] || site.systems.length} models of 9 billion parameters answered ${total} new questions, alone and with a layer of ordinary code around them. `,
-      same.length ? h("strong", {}, `The layer did not clearly help with one kind: ${same.join(", ")}.`) : null,
+    h("p", { class: "lead" }, `${listed(sizes)} answered ${total} new questions, alone and with a layer of ordinary code around them. `,
+      same.length ? h("strong", {}, `The layer did not clearly help with one kind: ${same.join(", ")}.`,
+        worse.length ? ` It clearly made that worse for ${listed(worse.map((system) => system.name))}.` : "") : null,
       " Every answer is here to read."),
   ];
 }
@@ -235,10 +259,12 @@ function example() {
 function resultsPage() {
   const group = site.group.new;
   const parts = [h("div", { class: "hero" }, h("div", {}, headline(group)), example()),
-    h("section", {}, h("h2", {}, "New questions: with and without the layer"), h("p", {}, group.note), trails(group), scores(group))];
+    h("section", {}, h("h2", {}, "New questions: with and without the layer"), h("p", {}, group.note),
+      perSize(group.runs, (models, systems, runs) => [trails(group, systems), scores(group, runs, `${group.name}, ${models.name}`)]))];
   for (const id of ["first", "alone"]) {
     const other = site.group[id];
-    if (other) parts.push(h("section", {}, h("h2", {}, other.name), h("p", {}, other.note), scores(other)));
+    if (other) parts.push(h("section", {}, h("h2", {}, other.name), h("p", {}, other.note),
+      perSize(other.runs, (models, systems, runs) => scores(other, runs, `${other.name}, ${models.name}`))));
   }
   parts.push(h("section", {}, h("h2", {}, "Look closer"),
     h("ul", { class: "kinds" }, site.categories.map((category) => h("li", {},
@@ -259,23 +285,25 @@ async function categoryPage(id) {
     // Reports of real companies are longer than the made-up ones, so the two are also shown apart.
     const apart = id === "periode" && runs.some((run) => run.companies.real);
     parts.push(h("section", {}, h("h2", {}, `${group.name} (${group.questions[id]})`), h("p", {}, group.note),
-      h("figure", { class: "panels small" }, site.systems.map((system) => h("div", { class: "panel" }, h("h3", {}, system.name),
-        runs.filter((run) => run.system === system.id).map((run) => bar(run, run.categories[id])), scale()))),
-      h("details", {}, h("summary", {}, "Show as a table"), table(`${category.name}, ${group.name.toLowerCase()}`,
-        ["Model", "Setup", "Score", ...(apart ? ["Real companies", "Made-up companies"] : [])],
-        runs.map((run) => h("tr", {}, h("th", { scope: "row" }, site.system[run.system].name), h("td", {}, site.setup[run.setup].name),
-          cell(run.categories[id]), apart ? [cell(run.companies.real), cell(run.companies.made_up)] : null)))),
-      problems(questions, group, id)));
+      perSize(runs, (models, systems, mine) => [
+        h("figure", { class: "panels small" }, systems.map((system) => h("div", { class: "panel" }, h("h4", {}, system.name),
+          mine.filter((run) => run.system === system.id).map((run) => bar(run, run.categories[id])), scale()))),
+        h("details", {}, h("summary", {}, "Show as a table"), table(`${category.name}, ${group.name.toLowerCase()}, ${models.name}`,
+          ["Model", "Setup", "Score", ...(apart ? ["Real companies", "Made-up companies"] : [])],
+          mine.map((run) => h("tr", {}, h("th", { scope: "row" }, site.system[run.system].name), h("td", {}, site.setup[run.setup].name),
+            cell(run.categories[id]), apart ? [cell(run.companies.real), cell(run.companies.made_up)] : null)))),
+        problems(questions, group, id, models)])));
   }
   return [category.name, parts];
 }
 
-function problems(questions, group, category) {
+function problems(questions, group, category, models) {
+  const mine = site.runs.filter((run) => run.group === group.id && site.system[run.system].set === models.id);
   const counts = new Map();
   for (const question of questions.filter((found) => found.category === category)) {
     for (const [index, , tags] of question.answers) {
       const run = site.runs[index];
-      if (run.group !== group.id || (group.layer && !MAIN_SETUPS.includes(run.setup))) continue;
+      if (!mine.includes(run) || (group.layer && !MAIN_SETUPS.includes(run.setup))) continue;
       for (const tag of tags) {
         if (!counts.has(tag)) counts.set(tag, new Map());
         counts.get(tag).set(run.setup, (counts.get(tag).get(run.setup) || 0) + 1);
@@ -283,17 +311,17 @@ function problems(questions, group, category) {
     }
   }
   if (!counts.size) return h("p", {}, "No problems found in these answers.");
-  const setups = [...new Set(site.runs.filter((run) => run.group === group.id).map((run) => run.setup))]
+  const setups = [...new Set(mine.map((run) => run.setup))]
     .filter((setup) => MAIN_SETUPS.includes(setup) || group.id === "alone");
   const total = (entry) => [...entry[1].values()].reduce((sum, count) => sum + count, 0);
   const rows = [...counts].sort((a, b) => total(b) - total(a)).map(([tag, found]) => {
     const problem = site.problems[tag];
     return h("tr", {}, h("th", { scope: "row" }, problem.name, h("small", {}, problem.what)),
       setups.map((setup) => h("td", {}, found.get(setup)
-        ? h("a", { href: address("problems", { set: group.id, category, setup, problem: problem.id, verdict: "all" }) }, found.get(setup)) : "0")));
+        ? h("a", { href: address("problems", { set: group.id, category, model: models.id, setup, problem: problem.id, verdict: "all" }) }, found.get(setup)) : "0")));
   });
   return h("details", {}, h("summary", {}, "What went wrong"),
-    table("Answers with each problem, all models together", ["Problem", ...setups.map((setup) => site.setup[setup].name)], rows));
+    table(`Answers with each problem, all ${models.name} together`, ["Problem", ...setups.map((setup) => site.setup[setup].name)], rows));
 }
 
 async function problemsPage(_, values) {
@@ -315,7 +343,7 @@ async function problemsPage(_, values) {
       for (const [index, score, tags] of question.answers) {
         const run = site.runs[index];
         const kind = verdictOf(score);
-        if (run.group !== chosen.set || (chosen.model && run.system !== chosen.model) || (chosen.setup && run.setup !== chosen.setup)) continue;
+        if (run.group !== chosen.set || (chosen.model && ![run.system, site.system[run.system].set].includes(chosen.model)) || (chosen.setup && run.setup !== chosen.setup)) continue;
         if ((tag >= 0 && !tags.includes(tag)) || (chosen.verdict !== "all" && kind !== chosen.verdict)) continue;
         rows.push({ question, run, score, tags });
       }
@@ -348,7 +376,7 @@ async function problemsPage(_, values) {
     return [
       select("Questions", chosen.set, site.groups.map((group) => [group.id, group.name]), change("set")),
       select("Kind", chosen.category, all("All kinds", site.categories), change("category")),
-      select("Model", chosen.model, all("All models", site.systems), change("model")),
+      select("Model", chosen.model, [["", "All models"], ...site.model_sets.map((models) => [models.id, `All ${models.name}`]), ...site.systems.map((system) => [system.id, system.name])], change("model")),
       select("Setup", chosen.setup, all("All setups", setups), change("setup")),
       select("Verdict", chosen.verdict, [["wrong", "Wrong"], ["partly", "Partly right"], ["right", "Right"], ["all", "All verdicts"]], change("verdict")),
       select("Problem", chosen.problem, all("All problems", site.problems), change("problem")),

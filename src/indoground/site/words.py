@@ -11,6 +11,17 @@ class Name:
     what: str
 
 
+@dataclass(frozen=True)
+class ModelSet:
+    """Models of one size and compression. Only these stand in one table or chart."""
+
+    id: str
+    name: str
+    billions: int  # parameters
+    note: str
+    systems: dict[str, str]
+
+
 CATEGORY_NAMES: dict[str, Name] = {
     "waktu": Name(
         "Local time", "The time and date in WIB, WITA or WIT, from a server clock in UTC."
@@ -23,10 +34,34 @@ CATEGORY_NAMES: dict[str, Name] = {
     "format": Name("Plain text", "Sums and amounts without code signs, for a chat app."),
 }
 
+MODEL_SETS = (
+    ModelSet(
+        "9b",
+        "9B models",
+        9,
+        "Sahabat-AI, Gemma 2, on which it was built, and SEA-LION. Each from one file with light "
+        "compression (Q8_0).",
+        {
+            "sahabat9b-q8": "Sahabat-AI 9B",
+            "gemma2-9b-q8": "Gemma 2 9B",
+            "sealion3-9b-q8": "SEA-LION v3 9B",
+        },
+    ),
+    ModelSet(
+        "27b",
+        "27B models",
+        27,
+        "GoTo's 27B model and Gemma 3, on which it was built. Both are larger than the 9B models "
+        "but compressed more (Q4_K_M), so compare them with each other, not with those. Only layer "
+        "0.2 was tried on them.",
+        {
+            "goto27b-q4": "GoTo-AI 27B",
+            "gemma3-27b-q4": "Gemma 3 27B",
+        },
+    ),
+)
 SYSTEM_NAMES: dict[str, str] = {
-    "sahabat9b-q8": "Sahabat-AI 9B",
-    "gemma2-9b-q8": "Gemma 2 9B",
-    "sealion3-9b-q8": "SEA-LION v3 9B",
+    system: name for models in MODEL_SETS for system, name in models.systems.items()
 }
 
 # In the order they are shown: without the layer first.

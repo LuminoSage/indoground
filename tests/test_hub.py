@@ -165,13 +165,18 @@ def test_dataset_card_has_the_right_numbers(staged: Path) -> None:
     assert f"companies ({by_code}) come from code" in text
     assert f"about real facts ({len(items) - by_code})" in text
     assert f"{len(items)} questions" in text
+    answers = sum(len(rows(staged, f"answers/{name}")) for name in ("new", "first", "alone"))
+    assert f"{answers:,} scored answers of five open models" in text
+    systems = {name.strip("`") for name, *_ in table(text, "| `system` | Model |")}
+    assert systems == {row["system"] for row in rows(staged, "answers/new")}
     assert f"`{EXTRACTOR_MODEL}`" in text and f"`{JUDGE_MODEL}`" in text
 
 
 @pytest.mark.parametrize("text", [CARD.read_text(encoding="utf-8"), README], ids=["card", "readme"])
 def test_result_tables_are_copies_of_the_published_one(text: str) -> None:
-    start = "| Category | Questions | Sahabat-AI 9B |"
-    assert table(text, start) == table(RESULTS[RESULTS.index("## New questions") :], start)
+    for section, model in (("New questions", "Sahabat-AI 9B"), ("GoTo's 27B model", "GoTo-AI 27B")):
+        start = f"| Category | Questions | {model} |"
+        assert table(text, start) == table(RESULTS[RESULTS.index(f"## {section}\n") :], start)
 
 
 def test_space_card(staged: Path) -> None:

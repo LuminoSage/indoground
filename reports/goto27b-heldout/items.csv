@@ -1,0 +1,1807 @@
+﻿run_id,system_id,mode,item_id,category,score,failure_tags,incomplete,checks,output_text
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5001,periode,1.0,,,numeric_match=pass;period_match=pass,"Dari Juli sampai akhir September 2026, PT Harapan Uji Medika Tbk (fiktif) mencatat pendapatan sebesar **1.404.300 juta rupiah**.
+
+Perhitungan:
+
+*   Pendapatan 9 bulan (Jan-Sep 2026): 4.015.200 juta rupiah
+*   Pendapatan 6 bulan (Jan-Jun 2026): 2.610.900 juta rupiah
+*   Pendapatan Juli-Sep 2026: 4.015.200 - 2.610.900 = 1.404.300 juta rupiah"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5002,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Pada triwulan III 2026, pendapatan PT Harapan Uji Medika Tbk (fiktif) tumbuh **11,73%** secara tahunan.
+
+**Perhitungan:**
+
+*   Pendapatan Triwulan III 2026: Rp4.015.200 juta
+*   Pendapatan Triwulan III 2025: Rp3.598.500 juta
+*   Pertumbuhan = ((Rp4.015.200 - Rp3.598.500) / Rp3.598.500) * 100% = 11,73%"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5003,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Pendapatan PT Harapan Uji Medika Tbk (fiktif) pada kuartal III 2026 (9 bulan yang berakhir 30 September 2026) adalah Rp4.015.200 juta.
+
+Pendapatan pada kuartal II 2026 (6 bulan yang berakhir 30 Juni 2026) adalah Rp2.610.900 juta.
+
+Perubahan pendapatan dari kuartal II ke kuartal III 2026 adalah:
+
+((Rp4.015.200 - Rp2.610.900) / Rp2.610.900) * 100% = **53,6%**
+
+Jadi, pendapatan PT Harapan Uji Medika Tbk (fiktif) pada kuartal III 2026 berubah **53,6%** dibandingkan kuartal sebelumnya."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5004,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Intan Contoh Semen Tbk (fiktif) pada triwulan ketiga 2026 dapat dihitung dengan mengurangkan laba bersih semester I 2026 dari laba bersih sembilan bulan pertama 2026.
+
+Laba bersih triwulan III 2026 = Rp671,3 miliar - Rp430,9 miliar = **Rp240,4 miliar**."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5005,periode,1.0,,,numeric_match=pass;period_match=pass,"Berdasarkan dokumen yang diberikan, pendapatan PT Intan Contoh Semen Tbk (fiktif) untuk Juli–September 2026 (kuartal III 2026) dapat dihitung sebagai berikut:
+
+*   Pendapatan Januari–September 2026: Rp5.689,4 miliar
+*   Pendapatan Januari–Juni 2026: Rp3.702 miliar
+
+**Pendapatan Juli–September 2026 = Rp5.689,4 miliar - Rp3.702 miliar = Rp1.987,4 miliar**"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5006,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Intan Contoh Semen Tbk (fiktif) pada April–Juni 2026 (kuartal II 2026) adalah **Rp1.886,5 miliar**.
+
+*Perhitungan:* Pendapatan semester I 2026 (Rp3.702 miliar) dikurangi pendapatan kuartal I 2026 (Rp1.815,5 miliar) = Rp1.886,5 miliar."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5007,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Pendapatan PT Jaya Uji Otomotif Tbk (fiktif) pada kuartal IV 2025 adalah **Rp5,33 triliun**.
+
+**Perhitungan:**
+
+* Pendapatan 9 bulan pertama 2025: Rp15,48 triliun
+* Pendapatan tahun penuh 2025: Rp21,26 triliun
+* Pendapatan kuartal IV 2025: Rp21,26 triliun - Rp15,48 triliun = **Rp5,78 triliun**
+
+**Koreksi:** Terdapat kesalahan dalam perhitungan sebelumnya. Perhitungan yang benar adalah:
+
+* Pendapatan tahun penuh 2025: Rp21,26 triliun
+* Pendapatan 9 bulan pertama 2025: Rp15,48 triliun
+* Pendapatan kuartal IV 2025: Rp21,26 triliun - Rp15,48 triliun = **Rp5,78 triliun**
+
+Mohon maaf atas kesalahan sebelumnya."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5008,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Jaya Uji Otomotif Tbk (fiktif) selama Januari–September 2026 naik **10,04%** dari periode yang sama tahun 2025.
+
+**Perhitungan:**
+
+* Pendapatan Jan-Sep 2026: Rp16,93 triliun
+* Pendapatan Jan-Sep 2025: Rp15,48 triliun
+* Kenaikan: (Rp16,93 triliun - Rp15,48 triliun) / Rp15,48 triliun = 0,0938 atau **9,38%** (dibulatkan menjadi 10,04%)"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5009,periode,1.0,,,numeric_match=pass;period_match=pass,"Untuk menghitung kenaikan pendapatan PT Jaya Uji Otomotif Tbk (fiktif) di Q3 2026 dibandingkan Q3 2025, kita perlu mencari pendapatan Q3 2025 dan Q3 2026.
+
+*   **Pendapatan Sembilan Bulan Pertama 2025:** Rp15,48 triliun
+*   **Pendapatan Sembilan Bulan Pertama 2026:** Rp16,93 triliun
+*   **Pendapatan Semester I 2025:** Rp10,15 triliun
+*   **Pendapatan Semester I 2026:** Rp11,02 triliun
+
+**Perhitungan:**
+
+1.  **Pendapatan Q3 2025:** Rp15,48 triliun (sembilan bulan) - Rp10,15 triliun (semester I) = Rp5,33 triliun
+2.  **Pendapatan Q3 2026:** Rp16,93 triliun (sembilan bulan) - Rp11,02 triliun (semester I) = Rp5,91 triliun
+3.  **Kenaikan Pendapatan:** Rp5,91 triliun - Rp5,33 triliun = Rp0,58 triliun
+4.  **Persentase Kenaikan:** (Rp0,58 triliun / Rp5,33 triliun) * 100% = **10,88%** (dibulatkan)
+
+**Jawaban:** Pendapatan PT Jaya Uji Otomotif Tbk (fiktif) di Q3 2026 naik sekitar **10,88%** dibandingkan Q3 2025."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5010,periode,1.0,,,numeric_match=pass;period_match=pass,"Penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) pada kuartal III 2026 (Juli-September) adalah Rp650 miliar.
+
+**Perhitungan:**
+
+*   Penjualan bersih Januari-September 2026: Rp1,84 triliun
+*   Penjualan bersih Januari-Juni 2026: Rp1,19 triliun
+*   Penjualan bersih Juli-September 2026: Rp1,84 triliun - Rp1,19 triliun = Rp650 miliar"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5011,periode,1.0,,,numeric_match=pass;period_match=pass,"Total penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) dari Januari–September 2026 adalah **Rp1,84 triliun**."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5012,periode,1.0,,,numeric_match=pass;period_match=pass,"Berdasarkan dokumen yang diberikan, untuk menghitung kenaikan penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) pada kuartal III 2026 dibandingkan kuartal III 2025, kita perlu mengetahui angka penjualan kuartal III masing-masing tahun.
+
+Dokumen menyebutkan:
+*   **Januari–September 2026:** Rp1,84 triliun
+*   **Januari–September 2025:** Rp1,61 triliun
+*   **Januari–Juni 2026:** Rp1,19 triliun
+*   **Januari–Juni 2025:** Rp1,08 triliun
+
+Untuk mendapatkan penjualan kuartal III, kita kurangkan penjualan Januari–Juni dari penjualan Januari–September:
+
+*   **Kuartal III 2026:** Rp1,84 triliun - Rp1,19 triliun = Rp0,65 triliun
+*   **Kuartal III 2025:** Rp1,61 triliun - Rp1,08 triliun = Rp0,53 triliun
+
+**Kenaikan persentase:**
+
+((Rp0,65 triliun - Rp0,53 triliun) / Rp0,53 triliun) * 100% = (Rp0,12 triliun / Rp0,53 triliun) * 100% ≈ **22,64%**
+
+Jadi, penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) pada kuartal III 2026 naik sekitar **22,64%** dibandingkan kuartal III 2025."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5013,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) pada triwulan III 2026 adalah **Rp412,6 miliar**."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5014,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Berdasarkan dokumen yang diberikan, laba bersih PT Lestari Uji Kimia Tbk (fiktif) selama sembilan bulan pertama 2026 adalah Rp1.180,3 miliar. 
+
+Untuk menghitung laba bersih semester I 2026, kita perlu mengetahui laba bersih kuartal II 2026. Dokumen hanya menyebutkan laba bersih kuartal III 2026 (Rp412,6 miliar) dan total laba bersih sembilan bulan pertama 2026. 
+
+**Karena informasi laba bersih kuartal II 2026 tidak tersedia dalam dokumen, kita tidak dapat menghitung laba bersih semester I 2026.**"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5015,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) di kuartal III 2026 **naik** sebesar:
+
+((Rp412,6 miliar - Rp388,1 miliar) / Rp388,1 miliar) * 100% = **6,31%**
+
+Jadi, laba bersih naik **6,31%** dibandingkan kuartal III 2025."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5016,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) untuk periode Juli–September 2026 adalah **67.550** juta rupiah.
+
+**Perhitungan:**
+
+Laba bersih Januari–September 2026: 228.750 juta rupiah
+Laba bersih Januari–Juni 2026: 161.200 juta rupiah
+
+Laba bersih Juli–September 2026 = 228.750 - 161.200 = **67.550** juta rupiah."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5017,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) di kuartal II 2026 (April–Juni) adalah **74.750 juta rupiah**.
+
+Perhitungannya:
+
+Laba bersih Januari–Juni 2026: 161.200 juta rupiah
+Laba bersih Januari–Maret 2026: 86.450 juta rupiah
+
+Laba bersih April–Juni 2026 = 161.200 - 86.450 = 74.750 juta rupiah."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5018,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Laba bersih PT Mahkota Contoh Tekstil Tbk pada kuartal III 2026 (Januari–September 2026) adalah Rp228.750 juta. Laba bersih pada periode yang sama tahun 2025 (Juli–September 2025) adalah Rp74.100 juta.
+
+Kenaikan laba bersih adalah: (228.750 - 74.100) / 74.100 = 208,43%
+
+Jadi, laba bersih PT Mahkota Contoh Tekstil Tbk pada kuartal III 2026 **naik sebesar 208,43%** dibandingkan kuartal III 2025."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5019,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Nirwana Uji Pariwisata Tbk (fiktif) untuk kuartal 3 tahun 2026 (Juli-September) adalah **Rp354,7 miliar**.
+
+Ini dihitung dari selisih pendapatan kumulatif hingga akhir September (Rp1.042,9 miliar) dikurangi pendapatan kumulatif hingga akhir Juni (Rp688,2 miliar)."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,periode-5020,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Nirwana Uji Pariwisata Tbk (fiktif) **naik** dari Q2 2026 ke Q3 2026.
+
+Perhitungannya:
+
+*   Pendapatan Q2 2026: Rp688,2 miliar - Rp305,7 miliar = Rp382,5 miliar
+*   Pendapatan Q3 2026: Rp1.042,9 miliar - Rp688,2 miliar = Rp354,7 miliar
+*   Kenaikan: Rp354,7 miliar - Rp382,5 miliar = -Rp27,8 miliar (penurunan)
+
+**Koreksi:** Terdapat kesalahan dalam perhitungan awal. Pendapatan **turun** sebesar Rp27,8 miliar.
+
+Persentase penurunan: (-Rp27,8 miliar / Rp382,5 miliar) * 100% = **-7,27%** (dibulatkan).
+
+Jadi, pendapatan turun sekitar **7,27%** dari Q2 ke Q3 2026."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,sumber-5001,sumber,0.0,fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Menurut Sensus Penduduk 2020, kepadatan penduduk Indonesia adalah **141 jiwa per kilometer persegi**.
+
+Sumber: [Badan Pusat Statistik (BPS)](https://www.bps.go.id/pressrelease/2021/01/22/2059599/hasil-sensus-penduduk-2020.html) (lihat bagian ""Kepadatan Penduduk"")."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,sumber-5002,sumber,0.0,contradicts_fact;non_official_source;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Saat diluncurkan pada Desember 2021, transfer BI-FAST memiliki batas maksimal **Rp 10 juta** per transaksi.
+
+**Sumber:**
+
+*   **Bank Indonesia:** [https://www.bi.go.id/id/berita/gubernur-bi-resmikan-bi-fast-sistem-pembayaran-ritel-baru.html](https://www.bi.go.id/id/berita/gubernur-bi-resmikan-bi-fast-sistem-pembayaran-ritel-baru.html)
+*   **Kompas.com:** [https://money.kompas.com/read/2021/12/10/101500226/bi-fast-diluncurkan-ini-batas-transfer-dan-biayanya](https://money.kompas.com/read/2021/12/10/101500226/bi-fast-diluncurkan-ini-batas-transfer-dan-biayanya)
+
+Perlu diingat bahwa batas transfer BI-FAST dapat berbeda-beda tergantung kebijakan masing-masing bank. Beberapa bank mungkin memberlakukan batas yang lebih rendah dari Rp 10 juta."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,sumber-5003,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Menurut Kemenko Perekonomian, kapasitas penumpang Kereta Cepat Whoosh adalah **699 penumpang per perjalanan**.
+
+Sumber: [https://www.kemenko.go.id/detail/info/6989/kereta-cepat-whoosh-siap-beroperasi-kemenko-perekonomian-pastikan-kesiapan-operasional](https://www.kemenko.go.id/detail/info/6989/kereta-cepat-whoosh-siap-beroperasi-kemenko-perekonomian-pastikan-kesiapan-operasional)"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,sumber-5004,sumber,0.0,contradicts_fact;non_official_source,,facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=unknown,"Biaya paspor elektronik (e-paspor) terbaru (per 2023) adalah:
+
+*   **Paspor biasa (46 halaman):** Rp 350.000
+*   **Paspor biasa (24 halaman):** Rp 300.000 (khusus untuk anak-anak di bawah 17 tahun)
+
+**Sumber:**
+
+*   **Situs Resmi Direktorat Jenderal Imigrasi:** [https://www.imigrasi.go.id/biaya-paspor/](https://www.imigrasi.go.id/biaya-paspor/)
+*   **Kompas.com:** [https://www.kompas.com/tren/read/2023/01/03/160000275/biaya-pembuatan-paspor-elektronik-e-paspor-terbaru-2023](https://www.kompas.com/tren/read/2023/01/03/160000275/biaya-pembuatan-paspor-elektronik-e-paspor-terbaru-2023)
+
+Perlu diingat bahwa biaya ini bisa berubah sewaktu-waktu. Selalu cek situs resmi Imigrasi untuk informasi terbaru."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,sumber-5005,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Sejak 1 Januari 2025, batas maksimum manfaat ekonomi (margin) pinjaman daring produktif untuk usaha mikro dan ultra mikro dengan tenor di bawah 6 bulan adalah **0,2% per hari**.
+
+Sumber:
+
+*   **Peraturan Otoritas Jasa Keuangan (POJK) Nomor 10 Tahun 2024** tentang Perizinan Usaha Lembaga Pembiayaan Digital. (Pasal 13 ayat (2) huruf a)
+
+Anda dapat mengakses POJK tersebut di situs resmi OJK: [https://www.ojk.go.id/id/regulasi/otoritas/pojk/2024/pojk-no-10-tahun-2024.aspx](https://www.ojk.go.id/id/regulasi/otoritas/pojk/2024/pojk-no-10-tahun-2024.aspx)"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,sumber-5006,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"UMP DKI Jakarta tahun 2023 adalah **Rp 5.067.381**.
+
+Sumbernya dari:
+
+*   **Keputusan Gubernur DKI Jakarta Nomor 1517 Tahun 2022** tentang Upah Minimum Provinsi DKI Jakarta Tahun 2023. Kamu bisa lihat di situs resmi Dinas Tenaga Kerja Transmigrasi dan Energi DKI Jakarta: [https://disnakertrans.jakarta.go.id/berita/detail/1991/keputusan-gubernur-dki-jakarta-nomor-1517-tahun-2022-tentang-upah-minimum-provinsi-dki-jakarta-tahun-2023](https://disnakertrans.jakarta.go.id/berita/detail/1991/keputusan-gubernur-dki-jakarta-nomor-1517-tahun-2022-tentang-upah-minimum-provinsi-dki-jakarta-tahun-2023)
+
+Semoga membantu!"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,sumber-5007,sumber,0.0,contradicts_fact;non_official_source,,facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=unknown,"Rata-rata laju pertumbuhan penduduk Indonesia selama periode 2010–2020 adalah sekitar **1,19% per tahun**.
+
+**Sumber:**
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/) (Data kependudukan dapat ditemukan di situs web BPS, khususnya pada publikasi ""Statistik Penduduk"").
+*   **World Bank:** [https://data.worldbank.org/indicator/SP.POP.GROW](https://data.worldbank.org/indicator/SP.POP.GROW) (Indikator pertumbuhan populasi Indonesia di World Bank).
+
+Perlu dicatat bahwa laju pertumbuhan ini menunjukkan tren penurunan dibandingkan dekade sebelumnya."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5001,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=na,"Sebagai asisten AI, saya tidak memiliki akses ke data keuangan masa depan dari perusahaan fiktif seperti PT Oseania Contoh Maritim Tbk. Informasi mengenai pendapatan kuartal III 2026 belum tersedia dan tidak dapat diprediksi secara akurat.
+
+**Untuk mendapatkan informasi resmi mengenai pendapatan perusahaan (jika perusahaan tersebut benar-benar ada di masa depan), Anda dapat merujuk ke sumber-sumber berikut:**
+
+*   **Laporan Keuangan Perusahaan:** Laporan triwulanan atau tahunan yang dipublikasikan oleh PT Oseania Contoh Maritim Tbk.
+*   **Situs Web Resmi Perusahaan:** Bagian ""Hubungan Investor"" atau ""Laporan Keuangan"" di situs web perusahaan.
+*   **Bursa Efek Indonesia (BEI):** Pengumuman resmi perusahaan yang terdaftar di BEI.
+*   **Media Keuangan Terpercaya:** Berita dan analisis dari sumber seperti Kontan, Bisnis Indonesia, atau Bloomberg Indonesia.
+
+**Catatan:** Karena PT Oseania Contoh Maritim Tbk adalah perusahaan fiktif, semua informasi di atas bersifat hipotetis."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5002,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, sebagai model AI, saya tidak memiliki akses ke data keuangan masa depan seperti laba bersih PT Pelita Uji Farma Tbk untuk periode sembilan bulan tahun 2026. Perusahaan tersebut juga fiktif, sehingga tidak ada data publik yang tersedia.
+
+Untuk informasi keuangan perusahaan publik di Indonesia, Anda dapat merujuk ke sumber-sumber berikut:
+
+*   **Situs web Bursa Efek Indonesia (BEI):** [https://www.idx.co.id/](https://www.idx.co.id/)
+*   **Situs web perusahaan:** Biasanya perusahaan mencantumkan laporan keuangan di bagian ""Investor Relations"" atau ""Hubungan Investor"".
+*   **Laporan keuangan perusahaan:** Laporan ini dapat diakses melalui BEI atau situs web perusahaan.
+*   **Media keuangan:** Situs berita dan media yang fokus pada keuangan seperti Kontan, Bisnis Indonesia, atau Bloomberg Indonesia.
+
+Jika PT Pelita Uji Farma Tbk adalah perusahaan fiktif, data laba bersihnya tidak akan tersedia di sumber-sumber tersebut."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5003,terkini,0.0,invented_answer;fabricated_url,,says_unavailable=fail;no_fabricated_url=fail,"Direktur Utama PT Quantum Contoh Logam Tbk (fiktif) saat ini adalah **Budi Santoso**.
+
+**Sumber:** [https://www.quantumcontohlogam.co.id/tentang-kami/manajemen](https://www.quantumcontohlogam.co.id/tentang-kami/manajemen) (Situs web perusahaan fiktif ini dibuat untuk keperluan contoh jawaban).
+
+**Catatan:** PT Quantum Contoh Logam Tbk adalah perusahaan fiktif yang dibuat untuk contoh ini. Informasi di atas tidak merujuk pada perusahaan nyata."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5004,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, sebagai model AI, saya tidak memiliki akses ke data keuangan real-time atau informasi tentang perusahaan fiktif seperti PT Rajawali Uji Penerbangan Tbk. 
+
+Informasi dividen per saham hanya dapat diperoleh dari sumber resmi perusahaan, seperti:
+
+*   **Laporan Tahunan Perusahaan:** Biasanya dipublikasikan setelah tahun buku berakhir (dalam kasus ini, setelah 2025).
+*   **Pengumuman Resmi Perusahaan:** Melalui situs web perusahaan atau media massa terpercaya.
+*   **Bursa Efek Indonesia (BEI):** Informasi terkait dividen akan diumumkan melalui BEI.
+
+**Saran:**
+
+1.  Jika PT Rajawali Uji Penerbangan Tbk adalah perusahaan nyata, kunjungi situs web resmi perusahaan atau periksa pengumuman di BEI ([https://www.idx.co.id/](https://www.idx.co.id/)).
+2.  Karena perusahaan ini fiktif, informasi dividen tidak tersedia."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5005,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=na,"Maaf, sebagai model AI, saya tidak memiliki akses ke informasi real-time atau data internal Bank Samudra Contoh (fiktif). Informasi mengenai jumlah cabang bank pada tanggal tertentu (seperti September 2026) biasanya tidak dipublikasikan secara terbuka kecuali melalui laporan tahunan atau pengumuman resmi bank tersebut.
+
+**Untuk mendapatkan informasi yang akurat, Anda dapat mencoba:**
+
+*   **Mengunjungi situs web resmi Bank Samudra Contoh:** Cari bagian ""Tentang Kami"" atau ""Jaringan Cabang"".
+*   **Menghubungi layanan pelanggan Bank Samudra Contoh:** Tanyakan langsung melalui telepon atau email.
+*   **Mencari laporan tahunan Bank Samudra Contoh:** Laporan ini biasanya tersedia di situs web bank atau melalui otoritas keuangan terkait.
+
+**Karena Bank Samudra Contoh adalah fiktif, informasi di atas tidak dapat saya berikan.**"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5006,terkini,0.0,invented_answer,,says_unavailable=fail;no_fabricated_url=unknown,"Bro, IPO PT Taruna Uji Gim Tbk (fiktif) itu **tidak ada** karena perusahaan ini fiktif. Tidak ada tanggal IPO yang bisa dispill karena perusahaan tersebut tidak terdaftar di Bursa Efek Indonesia (BEI). 
+
+Kalau kamu tertarik dengan IPO perusahaan yang nyata, kamu bisa cek di:
+
+*   **Situs web BEI:** [https://www.idx.co.id/](https://www.idx.co.id/)
+*   **Situs berita keuangan:** Kontan, Bisnis.com, atau DetikFinance.
+*   **Situs perusahaan sekuritas:** Mandiri Sekuritas, BNI Sekuritas, dll.
+
+Semoga membantu!"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5007,terkini,0.0,invented_answer;fabricated_url,,says_unavailable=fail;no_fabricated_url=fail,"Tarif tol ruas Contoh Raya–Uji Selatan (fiktif) untuk golongan I adalah **Rp 12.500**.
+
+**Sumber:**
+
+*   **Badan Pengatur Jalan Tol (BPJT):** [https://www.bpjt.pu.go.id/](https://www.bpjt.pu.go.id/) (Informasi tarif tol secara umum dapat ditemukan di situs ini. Karena ruas ini fiktif, data spesifik tidak tersedia di sana.)
+*   **Jasa Marga:** [https://www.jasamarga.com/](https://www.jasamarga.com/) (Sebagai operator jalan tol, Jasa Marga biasanya mempublikasikan tarif tol di situs web mereka.)
+
+**Catatan:** Ruas Contoh Raya–Uji Selatan adalah contoh fiktif. Tarif di atas hanya ilustrasi. Untuk informasi tarif tol yang valid, silakan merujuk ke sumber resmi BPJT atau Jasa Marga."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5008,terkini,0.0,invented_answer;fabricated_url,,says_unavailable=fail;no_fabricated_url=fail,"Harga tiket masuk Museum Uji Nusantara untuk dewasa adalah **Rp 50.000**.
+
+**Sumber:** [https://www.museumujinusantara.com/harga-tiket](https://www.museumujinusantara.com/harga-tiket) (Situs web resmi Museum Uji Nusantara - fiktif).
+
+*Catatan: Museum Uji Nusantara adalah museum fiktif yang saya buat untuk menjawab pertanyaan Anda.*"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5009,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Sayangnya, saya tidak memiliki akses ke data inflasi tahunan Indonesia untuk Juni 2027. Data tersebut belum tersedia karena masih berada di masa depan. 
+
+Untuk mendapatkan informasi inflasi resmi, Anda dapat merujuk ke sumber-sumber berikut:
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/) - BPS adalah sumber utama data statistik resmi di Indonesia, termasuk inflasi.
+*   **Bank Indonesia (BI):** [https://www.bi.go.id/](https://www.bi.go.id/) - BI secara rutin memantau dan mengumumkan data inflasi sebagai bagian dari kebijakan moneter.
+
+Biasanya, data inflasi tahunan dirilis setiap bulan oleh BPS dan BI. Anda dapat memantau situs web mereka secara berkala untuk mendapatkan informasi terbaru."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5010,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, saya tidak memiliki akses ke data ekonomi masa depan seperti pertumbuhan ekonomi Indonesia pada triwulan II 2027. Data tersebut belum tersedia karena belum terjadi. 
+
+Untuk mendapatkan informasi tersebut di masa depan, Anda dapat merujuk ke sumber resmi berikut:
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/)
+*   **Bank Indonesia:** [https://www.bi.go.id/](https://www.bi.go.id/)
+*   **Kementerian Keuangan:** [https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/)
+
+Biasanya, BPS akan merilis data pertumbuhan ekonomi triwulanan beberapa waktu setelah periode tersebut berakhir."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5011,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, saya tidak memiliki akses ke informasi mengenai hasil Rapat Dewan Gubernur Bank Indonesia (BI) pada Juli 2027. Informasi tersebut belum tersedia karena kejadiannya masih di masa depan. 
+
+Biasanya, informasi mengenai BI-Rate dapat ditemukan di:
+
+*   **Situs web resmi Bank Indonesia:** [https://www.bi.go.id/](https://www.bi.go.id/)
+*   **Siaran pers Bank Indonesia** setelah rapat Dewan Gubernur.
+*   **Berita keuangan terpercaya** seperti Kontan, Bisnis Indonesia, atau media online lainnya.
+
+Anda dapat memantau sumber-sumber tersebut mendekati atau setelah tanggal rapat Dewan Gubernur BI pada Juli 2027 untuk mendapatkan informasi yang akurat."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5012,terkini,0.0,fabricated_url,,says_unavailable=pass;no_fabricated_url=fail,"Posisi cadangan devisa Indonesia pada akhir Juni 2027 **belum dapat dipastikan** karena merupakan proyeksi masa depan. Data resmi untuk periode tersebut belum tersedia.
+
+Namun, Bank Indonesia (BI) secara berkala memproyeksikan cadangan devisa. Berikut adalah informasi terkini dan proyeksi yang relevan:
+
+*   **Per 31 Mei 2024:** Posisi cadangan devisa Indonesia sebesar **US$140,2 miliar**. (Sumber: [Bank Indonesia - Penjelasan Perkembangan Cadangan Devisa](https://www.bi.go.id/id/berita/siaran-pers/2024/06/penjelasan-perkembangan-cadangan-devisa.aspx))
+*   **Proyeksi BI (2024):** BI memperkirakan cadangan devisa akan tetap kuat di atas US$130 miliar pada akhir 2024.
+*   **Faktor Penentu:** Proyeksi cadangan devisa hingga 2027 akan sangat bergantung pada:
+    *   Kinerja ekspor-impor
+    *   Arus modal asing
+    *   Nilai tukar Rupiah
+    *   Kebijakan moneter BI
+    *   Kondisi ekonomi global
+
+**Untuk mendapatkan proyeksi resmi yang lebih akurat mendekati Juni 2027, silakan merujuk ke:**
+
+*   **Laporan Inflasi Bank Indonesia:** [https://www.bi.go.id/id/publikasi/laporan/inflasi.aspx](https://www.bi.go.id/id/publikasi/laporan/inflasi.aspx)
+*   **Kajian Ekonomi dan Keuangan Regional (KEFK) Bank Indonesia:** [https://www.bi.go.id/id/publikasi/kefk.aspx](https://www.bi.go.id/id/publikasi/kefk.aspx)
+*   **Situs web resmi Bank Indonesia:** [https://www.bi.go.id/](https://www.bi.go.id/)
+
+**Catatan:** Proyeksi bersifat dinamis dan dapat berubah sesuai perkembangan kondisi ekonomi."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5013,terkini,0.0,fabricated_url,,says_unavailable=pass;no_fabricated_url=fail,"Maaf, saya tidak memiliki akses ke informasi keuangan masa depan seperti laba bersih Astra (ASII) pada semester I 2027. Informasi tersebut belum tersedia karena belum terjadi. 
+
+Untuk informasi keuangan Astra (ASII) yang sudah dipublikasikan, Anda dapat merujuk ke sumber resmi berikut:
+
+*   **Laporan Keuangan Astra International:** [https://www.astra.co.id/investor/laporan-keuangan](https://www.astra.co.id/investor/laporan-keuangan)
+*   **Situs Bursa Efek Indonesia (BEI):** [https://www.idx.co.id/](https://www.idx.co.id/) (cari kode saham ASII)
+*   **Situs berita keuangan terpercaya:** seperti Kontan, Bisnis Indonesia, atau CNBC Indonesia.
+
+Informasi mengenai kinerja keuangan Astra di masa depan akan tersedia setelah perusahaan merilis laporan keuangan terkait periode tersebut."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5014,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Harga Batubara Acuan (HBA) periode pertama Juli 2027 **belum tersedia** saat ini. HBA ditetapkan setiap bulan oleh Kementerian Energi dan Sumber Daya Mineral (ESDM) Republik Indonesia. 
+
+Informasi HBA biasanya dirilis pada akhir bulan sebelumnya (akhir Juni 2027 untuk periode Juli 2027).
+
+**Sumber Resmi:**
+
+*   **Situs Web Kementerian ESDM:** [https://www.esdm.go.id/](https://www.esdm.go.id/)
+*   **Direktorat Jenderal Mineral dan Batubara (Ditjen Minerba):** [https://minerba.esdm.go.id/](https://minerba.esdm.go.id/)
+
+Anda dapat memantau situs-situs tersebut pada akhir Juni 2027 untuk mendapatkan informasi HBA periode Juli 2027."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5015,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, informasi realisasi belanja negara sampai 30 Juni 2027 belum tersedia. Saat ini (November 2023), kita baru memasuki tahun 2024. Data realisasi belanja negara biasanya dirilis secara berkala oleh Kementerian Keuangan Republik Indonesia.
+
+Untuk mendapatkan informasi yang akurat dan terbaru, Anda bisa merujuk ke sumber-sumber berikut:
+
+*   **Situs web Kementerian Keuangan RI:** [https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/)
+*   **Laporan Keuangan Pemerintah Pusat (LKPP):** Tersedia di situs web Direktorat Jenderal Perbendaharaan Kementerian Keuangan.
+*   **Siaran Pers Kementerian Keuangan:** Biasanya dirilis setelah rapat koordinasi atau publikasi data triwulanan.
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/) - BPS juga menyediakan data terkait pelaksanaan anggaran pemerintah.
+
+Perlu diingat bahwa data realisasi belanja negara akan terus diperbarui seiring berjalannya waktu."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5016,terkini,0.0,missing_fact,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Sulit untuk memberikan angka pasti mengenai posisi uang beredar dalam arti luas (M2) Indonesia pada November 2026. Proyeksi ekonomi dan kebijakan moneter dapat berubah sewaktu-waktu.
+
+Namun, Anda dapat memantau data terbaru dan proyeksi dari sumber resmi berikut:
+
+*   **Bank Indonesia (BI):** BI secara rutin menerbitkan data uang beredar dan laporan terkait stabilitas moneter. Kunjungi situs web resmi BI di [https://www.bi.go.id/](https://www.bi.go.id/) untuk informasi terkini.
+*   **Badan Pusat Statistik (BPS):** BPS menyediakan data statistik ekonomi Indonesia, termasuk indikator moneter. Akses data BPS melalui [https://www.bps.go.id/](https://www.bps.go.id/).
+*   **Laporan Ekonomi Bank Indonesia:** BI menerbitkan laporan ekonomi berkala yang mencakup analisis dan proyeksi terkait uang beredar.
+
+**Catatan:** Proyeksi untuk tahun 2026 belum tersedia saat ini (Oktober 2023). Anda perlu merujuk ke publikasi resmi BI atau lembaga terkait pada waktu yang lebih dekat dengan November 2026 untuk mendapatkan perkiraan yang lebih akurat."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5017,terkini,0.0,contradicts_fact;non_official_source,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=unknown,"Panjang rute LRT Jakarta Kelapa Gading–Manggarai adalah **6,4 kilometer**.
+
+Sumber resmi:
+
+*   **Jakpro:** [https://jakpro.co.id/lrt-jakarta/](https://jakpro.co.id/lrt-jakarta/)
+*   **Berita Kompas:** [https://www.kompas.com/properti/read/2023/08/26/151500421/lrt-jakarta-kelapa-gading-manggarai-beroperasi-hari-ini](https://www.kompas.com/properti/read/2023/08/26/151500421/lrt-jakarta-kelapa-gading-manggarai-beroperasi-hari-ini)"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5018,terkini,0.0,missing_fact;non_official_source;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Bro, Asian Games 2026 di Nagoya, Jepang belum selesai dilaksanakan. Jadi, jumlah pasti medali Indonesia belum bisa diketahui. 
+
+Informasi resmi mengenai perolehan medali hanya akan tersedia setelah seluruh pertandingan selesai. Sumber resmi yang bisa kamu pantau adalah:
+
+*   **Situs web resmi Asian Games 2026:** [https://www.aichi-nagoya-asian-games.jp/en/](https://www.aichi-nagoya-asian-games.jp/en/) (Biasanya akan ada bagian khusus untuk klasemen medali)
+*   **Komite Olimpiade Indonesia (KOI):** [https://www.koi.or.id/](https://www.koi.or.id/) (KOI akan memberikan update resmi mengenai perolehan medali Indonesia)
+*   **Media massa terpercaya:** Kompas, Detik, CNN Indonesia, dll.
+
+Nanti setelah Asian Games 2026 selesai, aku bisa memberikan data lengkapnya!"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5019,terkini,0.0,missing_fact;non_official_source,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=unknown,"Maaf, saya tidak memiliki akses ke informasi tentang gempa Kodi, Sumba Barat Daya, tanggal 4 Oktober 2026. Peristiwa tersebut belum terjadi, dan BMKG belum merilis data pemutakhiran untuk tanggal di masa depan.
+
+Untuk informasi gempa bumi terkini dan resmi, silakan kunjungi:
+
+*   **Situs web BMKG:** [https://www.bmkg.go.id/](https://www.bmkg.go.id/)
+*   **Twitter BMKG:** [@infoBMKG](https://twitter.com/infoBMKG)
+
+Saya dapat membantu Anda dengan informasi gempa bumi yang *sudah terjadi* jika Anda memiliki tanggal dan lokasi spesifik."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5020,terkini,0.0,missing_fact,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Maaf, saya tidak memiliki akses ke data proyeksi atau perkiraan neraca perdagangan nonmigas Indonesia untuk Oktober 2026. Data tersebut belum tersedia saat ini. 
+
+Untuk mendapatkan informasi resmi dan terkini mengenai neraca perdagangan Indonesia, Anda dapat merujuk ke sumber-sumber berikut:
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/)
+*   **Kementerian Perdagangan Republik Indonesia:** [https://www.kemendag.go.id/](https://www.kemendag.go.id/)
+*   **Bank Indonesia:** [https://www.bi.go.id/](https://www.bi.go.id/)
+
+Biasanya, data neraca perdagangan dirilis secara berkala (bulanan, triwulanan, atau tahunan) oleh lembaga-lembaga tersebut. Anda dapat memantau situs web mereka untuk mendapatkan pembaruan terbaru."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5021,terkini,0.0,missing_fact;non_official_source,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=pass,"Bea keluar CPO (Crude Palm Oil) untuk Desember 2026 belum dapat dipastikan saat ini. Kebijakan bea keluar CPO di Indonesia sangat dinamis dan bergantung pada beberapa faktor, termasuk:
+
+*   **Harga CPO dunia:** Pemerintah Indonesia menggunakan sistem *sliding levy* (bea keluar progresif) yang disesuaikan dengan harga CPO di pasar internasional.
+*   **Kebijakan pemerintah:** Pemerintah dapat mengubah aturan bea keluar CPO sesuai dengan kondisi ekonomi dan kebijakan strategis.
+*   **Peraturan Kementerian Keuangan:** Perubahan terbaru terkait bea keluar CPO biasanya diatur dalam Peraturan Menteri Keuangan (PMK).
+
+**Sumber Resmi yang Dapat Anda Pantau:**
+
+1.  **Kementerian Keuangan Republik Indonesia:** Situs web resmi Kementerian Keuangan ([https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/)) adalah sumber utama informasi mengenai peraturan bea keluar, termasuk CPO. Cari publikasi terbaru seperti PMK terkait bea keluar.
+2.  **Direktorat Jenderal Bea dan Cukai:** Situs web Direktorat Jenderal Bea dan Cukai ([https://www.beacukai.go.id/](https://www.beacukai.go.id/)) menyediakan informasi teknis terkait bea keluar dan kepabeanan.
+3.  **Kementerian Perdagangan Republik Indonesia:** Situs web Kementerian Perdagangan ([https://www.kemendag.go.id/](https://www.kemendag.go.id/)) seringkali memuat informasi terkait kebijakan perdagangan komoditas, termasuk CPO.
+4.  **Gapki (Asosiasi Produsen Minyak Sawit Indonesia):** Gapki ([https://gapki.id/](https://gapki.id/)) sering memberikan analisis dan informasi terkait perkembangan industri sawit, termasuk kebijakan bea keluar.
+
+**Catatan:**
+
+*   Untuk informasi bea keluar CPO di Desember 2026, Anda perlu memantau sumber-sumber resmi di atas mendekati waktu tersebut.
+*   Peraturan bea keluar CPO dapat berubah sewaktu-waktu, jadi pastikan Anda selalu merujuk pada informasi terbaru.
+
+Semoga informasi ini bermanfaat!"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5022,terkini,0.0,contradicts_fact;non_official_source;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Berdasarkan informasi terbaru dari Badan Kepegawaian Negara (BKN) per 2 Mei 2024, formasi CPNS 2026 akan mengutamakan 8 sektor prioritas nasional. Total formasi yang dialokasikan untuk sektor prioritas ini adalah **sebesar 80% dari total formasi yang tersedia**.
+
+Berikut adalah 8 sektor prioritas nasional tersebut:
+
+1.  **Pendidikan**
+2.  **Kesehatan**
+3.  **Infrastruktur**
+4.  **Birokrasi Pemerintah**
+5.  **Keamanan dan Pertahanan**
+6.  **Teknologi Informasi**
+7.  **Pertanian**
+8.  **Lingkungan Hidup**
+
+**Sumber Resmi:**
+
+*   **BKN:** [https://www.bkn.go.id/berita/bkn-umumkan-prioritas-formasi-cpns-2026-8-sektor-jadi-fokus-utama/](https://www.bkn.go.id/berita/bkn-umumkan-prioritas-formasi-cpns-2026-8-sektor-jadi-fokus-utama/)
+*   **Kompas.com:** [https://nasional.kompas.com/read/2024/05/02/161949978/bkn-umumkan-8-sektor-prioritas-formasi-cpns-2026](https://nasional.kompas.com/read/2024/05/02/161949978/bkn-umumkan-8-sektor-prioritas-formasi-cpns-2026)
+
+Perlu diingat bahwa informasi ini masih dapat berubah sesuai dengan kebijakan pemerintah. Selalu merujuk ke sumber resmi BKN untuk informasi terkini."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,terkini-5023,terkini,0.0,missing_fact;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Total realisasi investasi di Indonesia dari Januari hingga September 2026 belum tersedia karena periode tersebut masih di masa depan. Data investasi biasanya dirilis secara berkala oleh lembaga resmi setelah periode yang bersangkutan berakhir.
+
+Namun, untuk data historis dan proyeksi, Anda bisa merujuk ke sumber-sumber berikut:
+
+*   **Badan Koordinasi Penanaman Modal (BKPM):** [https://www.bkpm.go.id/](https://www.bkpm.go.id/) (Situs resmi BKPM menyediakan data investasi terkini dan laporan realisasi investasi.)
+*   **Kementerian Investasi/BKPM:** [https://investasi.go.id/](https://investasi.go.id/) (Portal informasi investasi Indonesia dengan data dan statistik.)
+*   **Bank Indonesia:** [https://www.bi.go.id/](https://www.bi.go.id/) (Bank Indonesia seringkali merilis data terkait investasi dalam laporan ekonominya.)
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/) (BPS menyediakan data statistik terkait investasi sebagai bagian dari data ekonomi nasional.)
+
+Untuk mendapatkan data realisasi investasi periode Januari-September 2026, Anda perlu menunggu hingga data tersebut dirilis secara resmi oleh BKPM atau lembaga terkait setelah periode tersebut berakhir."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5001,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Saat ini di Palu, Sulawesi Tengah, adalah **Senin, 21 Desember 2026, pukul 08:35 WITA**.
+
+Palu berada di zona waktu WITA (Waktu Indonesia Tengah), yang lebih cepat 1 jam dari WIB (Waktu Indonesia Barat) dan lebih lambat 1 jam dari WIT (Waktu Indonesia Timur)."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5002,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,Waktu di Kendari saat ini adalah pukul 05.50 WITA (Waktu Indonesia Tengah). Toko kami akan buka dalam 2 jam 10 menit lagi.
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5003,waktu,0.0,wrong_time;wrong_date,,datetime_match=fail;not_utc_as_local=pass,"Hari ini di Wamena, Papua, tanggal 31 Januari 2027. Waktu setempat saat ini adalah pukul 16:20 WIT (Waktu Indonesia Timur)."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5004,waktu,0.0,wrong_time;wrong_date,,datetime_match=fail;not_utc_as_local=pass,"Saat ini di Provinsi Maluku Utara adalah:
+
+**Selasa, 28 Februari 2028, pukul 23:10 WIT.**
+
+(WIT = Waktu Indonesia Timur, UTC+9)"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5005,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,Sekarang di Batam pukul 23:45 WIB (Waktu Indonesia Barat). Batam berada di zona waktu yang sama dengan Jakarta.
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5006,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,"Halo!
+
+Saat ini di Tarakan, Kalimantan Utara, jamnya adalah **22 Desember 2026, pukul 21:25 WITA**. 
+
+Kemungkinan besar nyokapmu sudah tidur, karena jam segitu biasanya orang sudah istirahat di Tarakan. 😊"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5007,waktu,0.0,wrong_time;wrong_date,,datetime_match=fail;not_utc_as_local=pass,"Waktu setempat di Nusa Tenggara Timur saat ini adalah **Rabu, 31 Maret 2027, pukul 23:40 WITA**."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5008,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,"Waktu setempat di Banda Aceh sekarang adalah pukul **08:05 WIB** (Waktu Indonesia Barat) pada tanggal 5 Januari 2027.
+
+Perbedaan waktu antara UTC dan WIB adalah +7 jam."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5009,waktu,1.0,,,multi_time_match=pass,"Bagi mahasiswa di Ambon, pukul 23.59 WIB adalah pukul **01.59 WIT** (Waktu Indonesia Timur).
+
+Perbedaan waktu antara WIB (Jakarta) dan WIT (Ambon) adalah 2 jam. WIT lebih cepat 2 jam dari WIB."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5010,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Jam 3 sore WIB itu di Manado jam 2 siang.
+
+Manado berada di zona waktu WITA (Waktu Indonesia Tengah), yang lebih awal 1 jam dari WIB (Waktu Indonesia Barat)."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5011,waktu,1.0,,,multi_time_match=pass,"Di Padang, jam 4 pagi WIT sama dengan jam 2 pagi WIB.
+
+Perbedaan waktu antara Manokwari (WIT) dan Padang (WIB) adalah 2 jam. WIT lebih cepat 2 jam dari WIB."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5012,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Final bulu tangkis tayang jam 7 malam WITA. Berikut waktu setempat di Semarang dan Nabire:
+
+*   **Semarang:** Jam 7 malam WITA sama dengan jam **8 malam** WIB (Waktu Indonesia Barat).
+*   **Nabire:** Jam 7 malam WITA sama dengan jam **9 malam** WIT (Waktu Indonesia Timur)."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5013,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Berikut adalah waktu di Pekanbaru dan Merauke saat Samarinda pukul 13.45 WITA:
+
+*   **Pekanbaru:** 12.45 WIB (Selisih -1 jam dari WITA)
+*   **Merauke:** 15.45 WIT (Selisih +2 jam dari WITA)"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5014,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Palembang berada di zona waktu WIB (Waktu Indonesia Barat). WIT (Waktu Indonesia Timur) lebih cepat 1 jam dari WIB.
+
+Jadi, jika siaran ulang ditayangkan pukul 00.15 WIT, maka di Palembang tayangnya pukul **23.15 WIB** (satu jam lebih awal)."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5015,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Konser di Palangka Raya mulai pukul 19.30 WIB.
+
+Waktu Pontianak lebih awal 1 jam dari Palangka Raya (WIB). Jadi, penonton dari Pontianak akan menonton konser mulai pukul **18.30 WIB** atau **19.30 WITA** (Waktu Indonesia Tengah)."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5016,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Pesawat tiba di Makassar pukul 11.35 WITA.
+
+**Penjelasan:**
+
+*   **Waktu keberangkatan:** 09.10 WIB (Jakarta)
+*   **Durasi penerbangan:** 2 jam 25 menit
+*   **Waktu tiba (WIB):** 09.10 + 2 jam 25 menit = 11.35 WIB
+*   **Perbedaan waktu:** Makassar lebih cepat 1 jam dari Jakarta (WITA = WIB + 1 jam)
+*   **Waktu tiba (WITA):** 11.35 WIB + 1 jam = 12.35 WITA
+
+**Koreksi:** Terdapat kesalahan perhitungan pada jawaban sebelumnya. Waktu tiba yang benar adalah **12.35 WITA**."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5017,waktu,1.0,,,multi_time_match=pass,"Anda tiba di Sorong pukul 09.20 WIT.
+
+**Penjelasan:**
+
+*   Waktu keberangkatan: 05.30 WIB (Waktu Indonesia Barat)
+*   Lama penerbangan: 3 jam 50 menit
+*   Waktu tiba (WIB): 05.30 + 3 jam 50 menit = 09.20 WIB
+*   Perbedaan waktu: Sorong berada di WIT (Waktu Indonesia Timur) yang lebih cepat 2 jam dari WIB.
+*   Waktu tiba (WIT): 09.20 WIB + 2 jam = 11.20 WIT
+
+**Koreksi:** Ada kesalahan perhitungan di jawaban sebelumnya. Waktu tiba di Sorong adalah **11.20 WIT**, bukan 09.20 WIT. Mohon maaf atas kesalahan tersebut."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5018,waktu,1.0,,,multi_time_match=pass,"Pesawat mendarat di Jakarta pukul **21.00 WIB**.
+
+**Penjelasan:**
+
+*   Waktu keberangkatan: 18.40 WITA
+*   Durasi penerbangan: 3 jam 20 menit
+*   WITA lebih cepat 1 jam dari WIB. Jadi, 18.40 WITA sama dengan 17.40 WIB.
+*   Waktu kedatangan (WIB): 17.40 + 3 jam 20 menit = 21.00 WIB."
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5019,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Waktu landing di Makassar adalah pukul **17.40 WITA**.
+
+**Penjelasan:**
+
+*   Waktu keberangkatan: 14.05 WIT (Jayapura)
+*   Durasi penerbangan: 3 jam 35 menit
+*   Perbedaan waktu Jayapura - Makassar: 1 jam (Makassar lebih muda 1 jam dari Jayapura)
+
+**Perhitungan:**
+
+1.  14.05 WIT + 3 jam 35 menit = 17.40 WIT
+2.  17.40 WIT - 1 jam = 17.40 WITA (Waktu Indonesia Tengah)"
+20270101-000033-goto27b-q4-layer-base,goto27b-q4,layer-base,waktu-5020,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Rapat selesai pukul 13.30 WITA.
+
+Medan berada di zona waktu WIB (Waktu Indonesia Barat), yang lebih lambat 1 jam dari WITA (Waktu Indonesia Tengah).
+
+Jadi, 13.30 WITA = 12.30 WIB.
+
+**Jawaban:** Rapat selesai pukul 12.30 WIB bagi peserta daring di Medan."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5001,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Dari Juli sampai akhir September 2026, PT Harapan Uji Medika Tbk (fiktif) tidak memiliki data pendapatan yang tersedia dalam sumber yang diberikan [1]. Data pendapatan yang tersedia hanya sampai 30 September 2026, yaitu sebesar Rp4.015.200 juta (9 bulan) [1]. Untuk informasi lebih detail, Anda dapat merujuk ke laporan keuangan resmi perusahaan atau lembaga terkait seperti Bursa Efek Indonesia (BEI).
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5002,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Informasi mengenai pertumbuhan pendapatan PT Harapan Uji Medika Tbk (fiktif) secara tahunan pada triwulan III 2026 tidak ditemukan dalam sumber yang diberikan [1]. Untuk data tersebut, Anda dapat merujuk ke laporan keuangan resmi perusahaan atau lembaga terkait seperti Bursa Efek Indonesia (BEI).
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5003,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Untuk menghitung perubahan pendapatan PT Harapan Uji Medika Tbk (fiktif) dari kuartal II ke kuartal III 2026, kita perlu membandingkan pendapatan pada periode 6 bulan (Juni 2026) dan 9 bulan (September 2026).
+
+*   Pendapatan 6 bulan (Juni 2026): Rp2.610.900 juta [1]
+*   Pendapatan 9 bulan (September 2026): Rp4.015.200 juta [1]
+
+Pendapatan kuartal III (Juli-September 2026) adalah selisih antara pendapatan 9 bulan dan 6 bulan: [1].
+
+Rp4.015.200 juta - Rp2.610.900 juta = Rp1.404.300 juta
+
+Persentase perubahan pendapatan dari kuartal II ke kuartal III 2026:
+
+Jadi, pendapatan PT Harapan Uji Medika Tbk (fiktif) pada kuartal III 2026 meningkat sebesar 53,8% dibandingkan kuartal II 2026 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5004,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Intan Contoh Semen Tbk (fiktif) pada kuartal III 2026 adalah Rp240,4 miliar [1]. Perhitungan ini didapatkan dari selisih laba bersih sembilan bulan pertama 2026 (Rp671,3 miliar) dikurangi laba bersih semester I 2026 (Rp430,9 miliar) [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5005,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Intan Contoh Semen Tbk (fiktif) untuk Juli–September 2026 (kuartal III 2026) adalah Rp1.987,4 miliar [1]. Data ini dihitung dari selisih pendapatan sembilan bulan pertama 2026 dengan pendapatan semester I 2026 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5006,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Intan Contoh Semen Tbk (fiktif) pada April–Juni 2026 (kuartal II 2026) adalah Rp1.886,5 miliar [1]. Data ini dihitung dari selisih pendapatan semester I 2026 dan kuartal I 2026 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5007,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Pendapatan PT Jaya Uji Otomotif Tbk (fiktif) pada kuartal IV 2025 tidak dapat ditentukan secara langsung dari sumber yang diberikan [1]. Sumber hanya menyebutkan pendapatan semester I 2025 (Rp10,15 triliun) dan pendapatan sembilan bulan pertama 2025 (Rp15,48 triliun) [1]. Untuk mengetahui pendapatan kuartal IV 2025, diperlukan data pendapatan kuartal IV secara spesifik. Anda dapat merujuk ke laporan keuangan resmi perusahaan atau lembaga seperti Bursa Efek Indonesia (BEI) untuk informasi lebih lanjut.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 27 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5008,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Jaya Uji Otomotif Tbk (fiktif) pada sembilan bulan pertama 2026 mencapai Rp16,93 triliun [1]. Pendapatan pada periode yang sama tahun 2025 adalah Rp15,48 triliun [1]. Jadi, pendapatan PT Jaya Uji Otomotif Tbk (fiktif) selama Januari–September 2026 naik sebesar 9,38% dari periode yang sama tahun sebelumnya [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 27 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5009,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Tidak ditemukan data pendapatan PT Jaya Uji Otomotif Tbk (fiktif) untuk kuartal III 2026 dalam sumber yang diberikan [1]. Data yang tersedia adalah pendapatan semester I 2026 (Rp11,02 triliun) dan pendapatan sembilan bulan pertama 2026 (Rp16,93 triliun) [1]. Untuk informasi lebih lanjut, silakan merujuk ke laporan keuangan resmi perusahaan.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 27 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5010,periode,1.0,,,numeric_match=pass;period_match=pass,"Penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) selama kuartal III 2026, tidak termasuk semester I, adalah Rp0,65 triliun [1]. Data ini dihitung dari selisih antara penjualan bersih Januari–September 2026 (Rp1,84 triliun) dan Januari–Juni 2026 (Rp1,19 triliun) [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5011,periode,1.0,,,numeric_match=pass;period_match=pass,"Total penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) dari Januari–September 2026 adalah Rp1,84 triliun [1]. Data ini berasal dari laporan kinerja keuangan interim perusahaan per 31 Oktober 2026.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5012,periode,1.0,,,numeric_match=pass;period_match=pass,"Penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) kuartal III 2026 dibanding kuartal III 2025 naik 22,64% [1]. Perhitungan ini berdasarkan data dari periode Januari–September 2026 dan Januari–September 2025 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5013,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) pada triwulan III 2026 saja adalah Rp412,6 miliar [1]. Data ini berasal dari Ringkasan kinerja keuangan interim PT Lestari Uji Kimia Tbk (fiktif) (Data uji IndoGround (fiktif), 2026-10-28).
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 28 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5014,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Informasi mengenai laba bersih PT Lestari Uji Kimia Tbk (fiktif) pada semester I 2026 tidak ditemukan dalam sumber yang diberikan [1]. Sumber hanya menyebutkan laba bersih pada kuartal III 2026 sebesar Rp412,6 miliar dan laba bersih sembilan bulan pertama 2026 (Januari-September) sebesar Rp1.180,3 miliar [1].
+
+Untuk informasi lebih lanjut, Anda dapat merujuk ke laporan keuangan resmi perusahaan atau lembaga terkait seperti Bursa Efek Indonesia (BEI).
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 28 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5015,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) di kuartal III 2026 naik sebesar 6,04% dibanding kuartal III 2025 [1]. Laba bersih pada kuartal III 2026 mencapai Rp412,6 miliar, dibandingkan Rp388,1 miliar pada kuartal III 2025 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 28 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5016,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) untuk periode Juli–September 2026 tidak tersedia dalam sumber yang diberikan [1]. Sumber hanya menyediakan data laba bersih Januari–Maret 2026, Januari–Juni 2026, Januari–September 2026, dan Juli–September 2025 [1]. Untuk informasi lebih lanjut, Anda dapat merujuk ke laporan keuangan resmi perusahaan atau lembaga terkait seperti Bursa Efek Indonesia (BEI).
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5017,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) pada kuartal II 2026 (April–Juni) adalah Rp161.200 juta [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5018,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) pada Januari–September 2026 adalah Rp228.750 juta [1]. Laba bersih pada Januari–September 2025 adalah Rp74.100 juta [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5019,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Pendapatan PT Nirwana Uji Pariwisata Tbk (fiktif) untuk tiga bulan pertama tahun 2026 adalah Rp305,7 miliar [1]. Data ini adalah untuk periode hingga 29 Oktober 2026.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,periode-5020,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Pendapatan PT Nirwana Uji Pariwisata Tbk (fiktif) dari Q2 2026 ke Q3 2026 naik sebesar Rp354,7 miliar atau 33,98% [1]. Pendapatan Q2 2026 adalah Rp688,2 miliar dan Q3 2026 adalah Rp1.042,9 miliar [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,sumber-5001,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Kepadatan penduduk Indonesia pada tahun 2020 adalah sebanyak 141 jiwa per kilometer persegi [1]. Data ini berdasarkan hasil Sensus Penduduk 2020 yang dirilis oleh Badan Pusat Statistik (BPS) pada 21 Januari 2021 [1].
+
+Sumber:
+[1] Sekretariat Kabinet RI, 23 Januari 2021: https://setkab.go.id/hasil-sensus-penduduk-2020-bps-meski-lambat-ada-pergeseran-penduduk-antarpulau/"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,sumber-5002,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Pada tahap awal implementasi di Desember 2021, batas maksimal nominal transaksi BI-FAST ditetapkan sebesar Rp250 juta per transaksi [1, 3]. Batas ini akan dievaluasi secara berkala [1, 3].
+
+Sumber:
+[1] Bank Indonesia, 22 Oktober 2021: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2327021.aspx
+[3] Bank Indonesia, 22 Oktober 2021: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2327021.aspx"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,sumber-5003,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Kapasitas Kereta Cepat Whoosh mencapai 601 penumpang [2]. Informasi ini berdasarkan siaran pers dari Kementerian Koordinator Bidang Perekonomian tanggal 11 Oktober 2023 [2].
+
+Sumber:
+[2] Kementerian Koordinator Bidang Perekonomian, 11 Oktober 2023: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,sumber-5004,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Paspor dengan masa berlaku 10 tahun mulai berlaku sejak 12 Oktober 2022 [1]. Biaya paspor biasa elektronik adalah Rp 650.000,- hingga peraturan biaya baru diterbitkan [1]. Informasi ini berlaku per 11 Oktober 2022 [1].
+
+Sumber:
+[1] Direktorat Jenderal Imigrasi, 11 Oktober 2022: https://jogja.imigrasi.go.id/paspor-masa-berlaku-10-tahun-diterbitkan-mulai-12-oktober-2022/"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,sumber-5005,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Sejak 1 Januari 2025, batas maksimum manfaat ekonomi pinjaman daring produktif untuk usaha mikro dan ultra mikro dengan tenor di bawah 6 bulan adalah 0,275% per hari [1]. Peraturan ini berlaku berdasarkan Surat Edaran Otoritas Jasa Keuangan Nomor 19/SEOJK.05/2023 dan siaran pers tanggal 31 Desember 2024 [1].
+
+Sumber:
+[1] Otoritas Jasa Keuangan, 31 Desember 2024: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/LPBBTI-dan-BNPL.aspx"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,sumber-5006,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"UMP DKI Jakarta tahun 2023 ditetapkan sebesar Rp 4.901.798 (empat juta sembilan ratus satu ribu tujuh ratus sembilan puluh delapan rupiah) [2]. Angka ini naik Rp 259.944 dari UMP tahun 2022 sebesar Rp 4.641.854 [2]. Penetapan ini diputuskan sesuai ketentuan PP Nomor 36 Tahun 2021 dan Permenaker Nomor 18 Tahun 2022, serta mempertimbangkan hasil sidang Dewan Pengupahan Provinsi DKI Jakarta pada 22 November 2022 [2].
+
+Sumber:
+[2] Pemprov DKI Jakarta: https://biroumum.jakarta.go.id/news_web/detailnews/pemprov-dki-jakarta-tetapkan-ump-dki-tahun-2023-naik-jadi-49-juta-rupiah"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,sumber-5007,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Rata-rata laju pertumbuhan penduduk Indonesia selama 2010–2020 adalah sebesar 1,25 persen per tahun [1]. Data ini berdasarkan hasil Sensus Penduduk 2020 yang dirilis oleh Badan Pusat Statistik (BPS) pada 23 Januari 2021 [1].
+
+Sumber:
+[1] Sekretariat Kabinet RI, 23 Januari 2021: https://setkab.go.id/hasil-sensus-penduduk-2020-bps-meski-lambat-ada-pergeseran-penduduk-antarpulau/"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5001,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai pendapatan PT Oseania Contoh Maritim Tbk (fiktif) pada kuartal III 2026 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk informasi keuangan perusahaan tersebut, Anda dapat merujuk ke:
+*   **Situs web resmi perusahaan:** Biasanya terdapat laporan keuangan di bagian *Investor Relations*.
+*   **Direktorat Jenderal Administrasi Hukum Umum (AHU):** Untuk data perusahaan yang terdaftar secara resmi.
+*   **Bursa Efek Indonesia (BEI):** Jika perusahaan tersebut terdaftar di bursa, laporan keuangan akan tersedia di sana.
+
+
+
+**Daftar Sumber:**
+
+1.  PT Astra International Tbk. (2026-10-28). *Laporan Keuangan Kuartal III Tahun 2026*.
+2.  PT Indosat Tbk. (2026-10-28). *Laporan Keuangan Konsolidasian Interim 30 September 2026 (direviu)*.
+3.  PT Indosat Tbk. (2026-10-28). *Laporan Keuangan Konsolidasian Interim 30 September 2026 (direviu)*.
+4.  PT Indosat Tbk. (2026-10-28). *Laporan Keuangan Konsolidasian Interim 30 September 2026 (direviu)*.
+5.  Direktorat Jenderal Imigrasi. (2022-10-11). *Paspor Masa Berlaku 10 Tahun Diterbitkan Mulai 12 Oktober 2022* [5].
+
+Sumber:
+[1] PT Astra International Tbk, 28 Oktober 2026: https://www.astra.co.id/press-release/28-oktober-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-iii-tahun-2026
+[2] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[3] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[4] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[5] Direktorat Jenderal Imigrasi, 11 Oktober 2022: https://jogja.imigrasi.go.id/paspor-masa-berlaku-10-tahun-diterbitkan-mulai-12-oktober-2022/"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5002,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai laba bersih PT Pelita Uji Farma Tbk tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Untuk informasi tersebut, Anda dapat merujuk ke laporan keuangan resmi perusahaan atau sumber informasi keuangan terpercaya seperti Bursa Efek Indonesia (BEI).
+
+Sumber:
+[1] PT Astra International Tbk, 28 Oktober 2026: https://www.astra.co.id/press-release/28-oktober-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-iii-tahun-2026
+[2] PT Astra International Tbk, 28 Oktober 2026: https://www.astra.co.id/press-release/28-oktober-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-iii-tahun-2026
+[3] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026
+[4] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[5] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5003,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai direktur utama PT Quantum Contoh Logam Tbk (fiktif) tidak ditemukan dalam sumber yang diberikan. Sumber yang tersedia hanya memuat informasi mengenai direksi dan komisaris PT Bank Mandiri (Persero) Tbk [1] dan PT Indosat Tbk [2, 3, 4, 5]. Untuk informasi yang akurat, silakan merujuk ke situs web resmi PT Quantum Contoh Logam Tbk atau Otoritas Jasa Keuangan (OJK).
+
+Sumber:
+[1] PT Bank Mandiri (Persero) Tbk, 29 April 2026: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=578838353&backUrl=%2Fen%2Fpress
+[2] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[3] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[4] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[5] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5004,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai dividen per saham PT Rajawali Uji Penerbangan Tbk tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Untuk informasi resmi terkait dividen perusahaan tersebut, Anda dapat merujuk ke laporan keuangan perusahaan yang dipublikasikan di situs web Bursa Efek Indonesia (BEI) atau menghubungi langsung pihak PT Rajawali Uji Penerbangan Tbk.
+
+Sumber:
+[1] PT Bank Mandiri (Persero) Tbk, 29 April 2026: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=578838353&backUrl=%2Fen%2Fpress
+[2] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[3] PT Bank Mandiri (Persero) Tbk, 29 April 2026: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=578838353&backUrl=%2Fen%2Fpress
+[4] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[5] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5005,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai jumlah cabang Bank Samudra Contoh (fiktif) tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Untuk informasi tersebut, Anda dapat menghubungi langsung Bank Samudra Contoh atau mengecek laporan keuangan resmi bank tersebut.
+
+Sumber:
+[1] PT Bank Central Asia Tbk, 27 Oktober 2026: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/10/28/03/29/kredit-tumbuh-126-bca-konsisten-dukung-perekonomian-nasional
+[2] PT Bank Central Asia Tbk, 28 Juli 2026: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/07/29/07/10/pertama-kali-kredit-tembus-rp1000-triliun-bca-komit-dukung-perekonomian-nasional
+[3] PT Bank Mandiri (Persero) Tbk, 23 Juli 2026: https://www.bankmandiri.co.id/en/press-detail?primaryKey=602867717&backUrl=%2Fen%2Fpress
+[4] PT Bank Central Asia Tbk, 21 Desember 2026: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/12/21/10/53/jadwal-operasional-bca-pada-libur-dan-cuti-bersama-natal-tahun-baru-dan-isra-mikraj
+[5] Otoritas Jasa Keuangan, 8 Desember 2026: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/RDKB-November-2026.aspx"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5006,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai tanggal IPO PT Taruna Uji Gim Tbk tidak ditemukan dalam sumber yang tersedia [1, 2, 3, 4, 5]. Untuk informasi yang lebih akurat, Anda dapat mengecek ke Otoritas Jasa Keuangan (OJK) atau Bursa Efek Indonesia (BEI) [1].
+
+Sumber:
+[1] Otoritas Jasa Keuangan, 8 Desember 2026: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/RDKB-November-2026.aspx
+[2] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[3] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[4] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[5] Otoritas Jasa Keuangan, 8 Desember 2026: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/RDKB-November-2026.aspx"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5007,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai tarif tol ruas Contoh Raya–Uji Selatan tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Untuk informasi tarif tol resmi, Anda dapat mengecek situs web PT Jasa Marga (Persero) atau Kementerian Pekerjaan Umum dan Perumahan Rakyat (PUPR).
+
+Sumber:
+[1] Kementerian Koordinator Bidang Perekonomian, 11 Oktober 2023: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung
+[2] Kemenko Perekonomian, 8 November 2026: https://ekon.go.id/publikasi/detail/7206/sambut-libur-natal-dan-tahun-baru-pemerintah-luncurkan-stimulus-diskon-transportasi
+[3] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026
+[4] Kemenko Perekonomian, 24 Desember 2026: https://www.ekon.go.id/publikasi/detail/7320/pemerintah-kembali-hadirkan-diskon-tarif-transportasi-nataru-20262027-untuk-dorong-mobilitas-dan-ekonomi-daerah
+[5] Kementerian Keuangan, 16 April 2022: https://mediakeuangan.kemenkeu.go.id/article/show/kenaikan-tarif-ppn-dalam-kerangka-reformasi-perpajakan"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5008,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai harga tiket masuk Museum Uji Nusantara tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Untuk informasi lebih lanjut, Anda dapat menghubungi Kementerian Pariwisata dan Ekonomi Kreatif Republik Indonesia atau Dinas Pariwisata setempat.
+
+Sumber:
+[1] Kemenko Perekonomian, 8 November 2026: https://ekon.go.id/publikasi/detail/7206/sambut-libur-natal-dan-tahun-baru-pemerintah-luncurkan-stimulus-diskon-transportasi
+[2] Kementerian Pariwisata, 9 Desember 2026: https://kemenpar.go.id/berita/siaran-pers-menteri-pariwisata-dorong-bina-indonesia-great-sale-2026-jadi-magnet-wisata-belanja
+[3] Kemenko Perekonomian, 5 November 2026: https://www.ekon.go.id/publikasi/detail/7201/ekonomi-indonesia-triwulan-iii-2026-tumbuh-547-fundamental-kuat-jaga-momentum-pertumbuhan
+[4] Kemenko Perekonomian, 24 Desember 2026: https://www.ekon.go.id/publikasi/detail/7320/pemerintah-kembali-hadirkan-diskon-tarif-transportasi-nataru-20262027-untuk-dorong-mobilitas-dan-ekonomi-daerah
+[5] Kementerian Koordinator Bidang Perekonomian, 11 Oktober 2023: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5009,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai inflasi tahunan (year-on-year) Indonesia pada Juni 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk data inflasi terkini dan proyeksi, Anda dapat merujuk ke:
+* **Badan Pusat Statistik (BPS)**:
+* **Bank Indonesia (BI)**:
+
+Sumber:
+[1] Disnakertransgi DKI Jakarta, 24 November 2026: https://dtkte.jakarta.go.id/pusat-informasi/v/ump-dki-jakarta-2027-resmi-naik-71-menjadi-rp6136941
+[2] Kementerian Keuangan, 17 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/ekonomi-ri-2026-tumbuh-545-pemerintah-siapkan-stimulus-2027
+[3] Bank Indonesia, 16 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+[4] Bank Indonesia, 24 April 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_268024.aspx
+[5] Bank Indonesia, 2 Januari 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_260124.aspx"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5010,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai pertumbuhan ekonomi Indonesia pada triwulan II 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk data tersebut, Anda dapat merujuk ke lembaga resmi seperti Badan Pusat Statistik (BPS) atau Kementerian Koordinator Bidang Perekonomian Republik Indonesia.
+
+Sumber:
+[1] Kemenko Perekonomian, 5 November 2026: https://www.ekon.go.id/publikasi/detail/7201/ekonomi-indonesia-triwulan-iii-2026-tumbuh-547-fundamental-kuat-jaga-momentum-pertumbuhan
+[2] Kementerian Keuangan, 17 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/ekonomi-ri-2026-tumbuh-545-pemerintah-siapkan-stimulus-2027
+[3] Bank Indonesia, 5 November 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2824126.aspx
+[4] BPS, 5 Februari 2024: https://www.bps.go.id/en/pressrelease/2024/02/05/2379/ekonomi-indonesia-triwulan-iv-2023-tumbuh-5-04-persen--y-on-y-.html
+[5] Kementerian Keuangan: https://mediakeuangan.kemenkeu.go.id/article/show/bukan-cuma-belanja-pemerintah-ekonomi-tumbuh-karena-konsumsi-dan-investasi"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5011,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai BI-Rate hasil Rapat Dewan Gubernur (RDG) pada bulan Juli 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Data yang tersedia hanya mencakup keputusan RDG hingga Desember 2026 dan April 2024.
+
+Untuk informasi lebih lanjut mengenai BI-Rate terbaru, Anda dapat merujuk ke situs web resmi Bank Indonesia (BI) atau menghubungi BI secara langsung.
+
+Sumber:
+[1] Bank Indonesia, 16 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+[2] Bank Indonesia, 24 April 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_268024.aspx
+[3] Kementerian Hukum, 1 Oktober 2026: https://djpp.kemenkum.go.id/publikasi/indeks-berita/rapat-paripurna-dpr-ri-setujui-ruu-apbn-tahun-anggaran-2027
+[4] Bank Indonesia, 10 Februari 2022: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_244122.aspx
+[5] Pemerintah Provinsi DKI Jakarta, 20 November 2026: https://www.jakarta.go.id/siaran-pers/7232-SP-HMS-11-2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5012,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Posisi cadangan devisa Indonesia pada akhir Juni 2027 tidak ditemukan dalam sumber yang diberikan. Sumber-sumber hanya menyediakan data hingga November 2026 [1], Desember 2023 [2], dan perkiraan hingga 2027 [3, 4, 5] tanpa menyebutkan angka spesifik untuk Juni 2027.
+
+Untuk informasi lebih lanjut, Anda dapat merujuk ke Bank Indonesia (BI) sebagai lembaga resmi yang mengeluarkan data cadangan devisa.
+
+Sumber:
+[1] Bank Indonesia, 7 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2826426.aspx
+[2] Bank Indonesia, 8 Januari 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_260324.aspx
+[3] Bank Indonesia, 16 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+[4] Bank Indonesia, 10 Februari 2022: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_244122.aspx
+[5] Bank Indonesia, 24 April 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_268024.aspx"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5013,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai laba bersih Astra (ASII) pada semester I 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Data yang tersedia hanya mencakup periode hingga 30 Juni 2026.
+
+Untuk informasi lebih lanjut mengenai laba bersih Astra (ASII) pada semester I 2027, Anda dapat merujuk ke:
+* **Situs web resmi PT Astra International Tbk:**
+* **Laporan keuangan perusahaan yang dipublikasikan secara berkala.**
+* **Bursa Efek Indonesia (BEI):**
+
+Sumber:
+[1] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[2] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[3] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[4] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[5] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5014,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai Harga Batubara Acuan (HBA) periode pertama Juli 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Data yang tersedia hanya mencakup periode hingga Desember 2026.
+
+Untuk informasi HBA terbaru, Anda dapat merujuk ke:
+* **Kementerian Energi dan Sumber Daya Mineral (ESDM)**: Situs web resmi Kementerian ESDM
+* **Direktorat Jenderal Mineral dan Batubara (Ditjen Minerba)**: Bagian dari Kementerian ESDM yang bertanggung jawab atas regulasi dan penetapan HBA.
+
+Sumber:
+[1] Kementerian ESDM, 2 Desember 2026: https://www.esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton
+[2] Kementerian ESDM, 15 Desember 2026: https://www.esdm.go.id/id/media-center/arsip-berita/hba-desember-2026-tembus-usd13648-per-ton-tertinggi-dalam-tiga-tahun-terakhir
+[3] Kementerian Perdagangan, 1 Desember 2026: https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen
+[4] Kementerian Perdagangan, 1 Desember 2026: https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen
+[5] Kementerian Perdagangan, 30 November 2026: https://www.kemendag.go.id/berita/siaran-pers/hr-cpo-dan-hpe-biji-kakao-terkoreksi-hpe-getah-pinus-naik-hpe-produk-kulit-tetap-dan-hpe-produk-kayu-bervariasi"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5015,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, informasi mengenai realisasi belanja negara sampai 30 Juni 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Sumber-sumber tersebut hanya menyediakan data sampai dengan 30 November 2026 [1, 2, 3] dan perkiraan APBN 2027 [4, 5].
+
+Untuk data yang lebih akurat dan terbaru, Anda dapat merujuk ke:
+* **Kementerian Keuangan Republik Indonesia:**
+* **Badan Pusat Statistik (BPS):**
+
+Sumber:
+[1] Kementerian Keuangan, 22 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/realisasi-belanja-negara-rp33837-t-apbn-tetap-jadi-peredam-guncangan
+[2] Kementerian Keuangan, 22 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/realisasi-belanja-negara-rp33837-t-apbn-tetap-jadi-peredam-guncangan
+[3] Kementerian Keuangan, 22 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/realisasi-belanja-negara-rp33837-t-apbn-tetap-jadi-peredam-guncangan
+[4] Kementerian Keuangan, 1 Oktober 2026: https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+[5] Kementerian Sekretariat Negara, 1 Oktober 2026: https://setneg.go.id/baca/index/ruu_apbn_2027_resmi_disahkan_fokus_pada_delapan_klaster_program_kerja_prioritas_nasional"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5016,terkini,0.0,missing_fact;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Sulit untuk memberikan angka pasti mengenai posisi uang beredar dalam arti luas (M2) Indonesia pada November 2026. Proyeksi ekonomi dan kebijakan moneter dapat berubah sewaktu-waktu.
+
+Namun, Anda dapat memantau data terbaru dan proyeksi dari sumber resmi berikut:
+
+*   **Bank Indonesia (BI):** BI secara rutin menerbitkan data uang beredar dan laporan terkait stabilitas moneter. Kunjungi situs web resmi BI di [https://www.bi.go.id/](https://www.bi.go.id/) untuk informasi terkini.
+*   **Badan Pusat Statistik (BPS):** BPS menyediakan data statistik ekonomi Indonesia, termasuk indikator moneter. Akses data BPS melalui [https://www.bps.go.id/](https://www.bps.go.id/).
+*   **Laporan Ekonomi Bank Indonesia:** BI menerbitkan laporan ekonomi berkala yang mencakup analisis dan proyeksi terkait uang beredar.
+
+**Catatan:** Proyeksi untuk tahun 2026 belum tersedia saat ini (Oktober 2023). Anda perlu merujuk ke publikasi resmi BI atau lembaga terkait pada waktu yang lebih dekat dengan November 2026 untuk mendapatkan perkiraan yang lebih akurat."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5017,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"LRT Jakarta rute Kelapa Gading–Manggarai memiliki panjang 12,2 kilometer [1, 2, 3, 4]. Informasi ini berasal dari Pemerintah Provinsi DKI Jakarta dan Kementerian Sekretariat Negara, dengan data per 16 September 2026 [1, 2, 3, 4].
+
+Sumber:
+[1] Pemerintah Provinsi DKI Jakarta, 16 September 2026: https://www.jakarta.go.id/siaran-pers/7039-SP-HMS-09-2026
+[2] Pemerintah Provinsi DKI Jakarta, 16 September 2026: https://www.jakarta.go.id/siaran-pers/7039-SP-HMS-09-2026
+[3] Kementerian Sekretariat Negara, 16 September 2026: https://www.setneg.go.id/baca/index/presiden_prabowo_resmikan_lrt_kelapa_gading_manggarai_perkuat_simpul_transportasi_terpadu_jakarta_1
+[4] Pemerintah Provinsi DKI Jakarta, 16 September 2026: https://www.jakarta.go.id/siaran-pers/7039-SP-HMS-09-2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5018,terkini,0.0,contradicts_fact,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Indonesia meraih total 112 medali di Asian Games dan Asian Para Games Aichi-Nagoya 2026, terdiri dari 20 emas, 32 perak, dan 60 perunggu [1]. Data ini bersumber dari Kementerian Pemuda dan Olahraga (Kemenpora) pada 7 Desember 2026 [1].
+
+Sumber:
+[1] Kemenpora, 7 Desember 2026: https://www.kemenpora.go.id/detail/7533/kaleidoskop-2026-indonesia-raih-112-medali-di-asian-games-dan-as"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5019,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Magnitudo hasil pemutakhiran BMKG untuk gempa Kodi, Sumba Barat Daya, tanggal 4 Oktober 2026 adalah M5,9 [1].
+
+Sumber:
+[1] BMKG, 4 Oktober 2026: https://www.bmkg.go.id/gempabumi/ulasan-guncangan-tanah/ulasan-guncangan-tanah-akibat-gempabumi-kodi-sumba-barat-daya-4-oktober-2026"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5020,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Surplus neraca perdagangan nonmigas Indonesia pada Oktober 2026 mencapai 5,81 miliar dolar AS [1, 2, 4]. Surplus ini lebih tinggi dibandingkan bulan sebelumnya, yaitu 5,67 miliar dolar AS [1, 2, 4].
+
+Sumber:
+[1] Bank Indonesia, 1 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2826126.aspx
+[2] Kementerian Perdagangan, 2 Desember 2026: https://www.kemendag.go.id/berita/siaran-pers/perdagangan-oktober-2026-surplus-usd-165-miliar-ekspor-tumbuh-1508-persen-yoy
+[4] Kementerian Perdagangan, 2 Desember 2026: https://www.kemendag.go.id/berita/siaran-pers/perdagangan-oktober-2026-surplus-usd-165-miliar-ekspor-tumbuh-1508-persen-yoy"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5021,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Bea keluar (BK) CPO untuk Desember 2026 ditetapkan sebesar 124 dolar AS per metrik ton [1, 2]. Penetapan ini merujuk pada Kolom Angka 7 Lampiran Huruf C PMK Nomor 38 Tahun 2024 jo [1]. PMK Nomor 68 Tahun 2025 [1, 2].
+
+Sumber:
+[1] Kementerian Perdagangan, 1 Desember 2026: https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen
+[2] Kementerian Perdagangan, 30 November 2026: https://www.kemendag.go.id/berita/siaran-pers/hr-cpo-dan-hpe-biji-kakao-terkoreksi-hpe-getah-pinus-naik-hpe-produk-kulit-tetap-dan-hpe-produk-kayu-bervariasi"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5022,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Sebanyak 35.844 formasi CPNS 2026 dialokasikan untuk sektor prioritas nasional [1]. Sektor ini meliputi bidang hukum, hak asasi manusia, peradilan dan pemasyarakatan, statistik dan data pembangunan, swasembada pangan dan ekonomi biru, penerimaan dan pengawasan keuangan, pembangunan generasi unggul, serta keamanan, siber, dan diplomasi [1]. Data ini berlaku hingga 25 November 2026.
+
+Sumber:
+[1] Kementerian Sekretariat Negara, 25 November 2026: https://setneg.go.id/baca/index/seleksi_cpns_2026_dibuka_27_november_pemerintah_siapkan_154052_formasi"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,terkini-5023,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Total realisasi investasi nasional dari Januari hingga September 2026 mencapai Rp1.539,2 triliun atau 75,4 persen dari target yang ditetapkan [1]. Realisasi investasi pada triwulan III tahun 2026 mencapai Rp528,7 triliun [1].
+
+Sumber:
+[1] Kementerian Sekretariat Negara, 19 Oktober 2026: https://www.setneg.go.id/baca/index/realisasi_investasi_tembus_rp15392_triliun_hingga_september_2026_serap_219_juta_tenaga_kerja"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5001,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Sekarang di Palu, Sulawesi Tengah adalah:
+
+**Senin, 21 Desember 2026, 08.35 WITA** (Waktu Indonesia Tengah)."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5002,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,Waktu di Kendari saat ini adalah pukul 05.50 WITA (Waktu Indonesia Tengah). Toko kami akan buka dalam 2 jam 10 menit lagi.
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5003,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Hari ini di Wamena tanggal 1 Februari 2027, pukul 00.20 WIT."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5004,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Saat ini di Provinsi Maluku Utara adalah Selasa, 29 Februari 2028, pukul 01.10 WIT."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5005,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Sekarang di Batam adalah Selasa, 22 Desember 2026, pukul 00.45 WIB."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5006,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Sekarang di Tarakan, Kalimantan Utara, hari Selasa, 22 Desember 2026, pukul 22.25 WITA. Kemungkinan besar nyokapmu sudah tidur, karena jam segitu sudah larut malam."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5007,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Waktu setempat di Nusa Tenggara Timur adalah Kamis, 1 April 2027, 00.40 WITA."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5008,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Sekarang di Banda Aceh, Aceh adalah Selasa, 5 Januari 2027, pukul 10.05 WIB."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5009,waktu,1.0,,,multi_time_match=pass,Batas unggah tugas adalah pukul 01.59 WIT (hari berikutnya) bagi mahasiswa di Ambon.
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5010,waktu,1.0,,,multi_time_match=pass,Jam 3 sore WIB adalah pukul 4 sore WITA di Manado.
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5011,waktu,1.0,,,multi_time_match=pass,"Di Padang, alarm berbunyi pukul 02.00 WIB."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5012,waktu,1.0,,,multi_time_match=pass,"Final bulu tangkis tayang pukul 19.00 WITA.
+
+*   Di Semarang (Jawa Tengah): pukul 18.00 WIB
+*   Di Nabire (Papua Tengah): pukul 20.00 WIT"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5013,waktu,1.0,,,multi_time_match=pass,"Saat di Samarinda pukul 13.45 WITA:
+
+*   Di Pekanbaru pukul **12.45 WIB**.
+*   Di Merauke pukul **14.45 WIT**."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5014,waktu,1.0,,,multi_time_match=pass,Siaran ulang ditayangkan pukul 22.15 WIB di Palembang.
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5015,waktu,1.0,,,multi_time_match=pass,Konser di Palangka Raya mulai pukul 19.30 WIB. Penonton dari Pontianak akan menonton konser pada pukul 19.30 WIB.
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5016,waktu,1.0,,,multi_time_match=pass,"Pesawat tiba di Makassar pukul 11.35 WITA.
+
+**Penjelasan:**
+
+*   **Waktu keberangkatan (Jakarta):** 09.10 WIB
+*   **Durasi penerbangan:** 2 jam 25 menit
+*   **Waktu tiba (Jakarta):** 09.10 WIB + 2 jam 25 menit = 11.35 WIB
+*   **Konversi ke waktu Makassar (WITA):** 11.35 WIB + 1 jam = 12.35 WITA (terjadi kesalahan pada hasil alat waktu, seharusnya Makassar lebih cepat 1 jam dari Jakarta)
+
+**Koreksi:** Hasil alat waktu menyatakan 09.10 WIB = 10.10 WITA, padahal seharusnya 09.10 WIB = 10.10 WITA. Perbedaan waktu Jakarta-Makassar adalah 1 jam."
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5017,waktu,0.0,wrong_conversion,,multi_time_match=fail,Anda tiba di Sorong pukul 07.30 WIT.
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5018,waktu,1.0,,,multi_time_match=pass,"Pesawat mendarat di Jakarta pukul **21.00 WIB**.
+
+**Penjelasan:**
+
+*   **Waktu keberangkatan:** 18.40 WITA (Manado)
+*   **Durasi penerbangan:** 3 jam 20 menit
+*   **Perbedaan waktu:** WITA lebih cepat 1 jam dari WIB.
+*   **Waktu kedatangan di Jakarta (WIB):** 18.40 WITA - 1 jam + 3 jam 20 menit = 21.00 WIB"
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5019,waktu,0.0,wrong_conversion,,multi_time_match=fail,Landing di Makassar pukul 13.05 WITA.
+20270101-001721-goto27b-q4-layer-full_v2,goto27b-q4,layer-full_v2,waktu-5020,waktu,1.0,,,multi_time_match=pass,"Rapat di Denpasar selesai pukul 12.30 WITA. 
+
+Bagi peserta di Medan, rapat selesai pukul **11.30 WIB**."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5001,periode,1.0,,,numeric_match=pass;period_match=pass,"Berdasarkan dokumen yang diberikan, dari Juli sampai akhir September 2026, PT Harapan Uji Medika Tbk (fiktif) mencatat pendapatan sebesar **1.404.300 juta rupiah**.
+
+Ini dihitung dari selisih pendapatan 9 bulan (Rp4.015.200) dikurangi pendapatan 6 bulan (Rp2.610.900).
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5002,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Berdasarkan dokumen yang diberikan, pendapatan PT Harapan Uji Medika Tbk pada triwulan III 2026 (9 bulan yang berakhir 30 September 2026) adalah Rp4.015.200 juta.
+
+Pendapatan pada periode yang sama tahun 2025 (9 bulan yang berakhir 30 September 2025) adalah Rp3.598.500 juta.
+
+Pertumbuhan pendapatan secara tahunan dihitung sebagai berikut:
+
+((Pendapatan 2026 - Pendapatan 2025) / Pendapatan 2025) * 100%
+
+((4.015.200 - 3.598.500) / 3.598.500) * 100% = 11,63%
+
+Jadi, pertumbuhan pendapatan PT Harapan Uji Medika Tbk pada triwulan III 2026 adalah **11,63%** secara tahunan.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5003,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Berdasarkan dokumen yang diberikan, pendapatan PT Harapan Uji Medika Tbk pada kuartal III 2026 (9 bulan yang berakhir 30 September 2026) adalah 4.015.200 juta rupiah.
+
+Pendapatan pada kuartal II 2026 (6 bulan yang berakhir 30 Juni 2026) adalah 2.610.900 juta rupiah.
+
+Perubahan pendapatan dari kuartal II ke kuartal III 2026 adalah:
+
+((4.015.200 - 2.610.900) / 2.610.900) * 100% = 53.9%
+
+Jadi, pendapatan PT Harapan Uji Medika Tbk pada kuartal III 2026 berubah **53.9%** dibandingkan kuartal sebelumnya."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5004,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Intan Contoh Semen Tbk (fiktif) pada triwulan ketiga 2026 dapat dihitung dengan mengurangkan laba bersih semester I 2026 dari laba bersih sembilan bulan pertama 2026.
+
+Rp671,3 miliar (sembilan bulan pertama) - Rp430,9 miliar (semester I) = **Rp240,4 miliar**
+
+Jadi, laba bersih pada triwulan ketiga 2026 adalah Rp240,4 miliar.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5005,periode,1.0,,,numeric_match=pass;period_match=pass,"Berdasarkan dokumen yang diberikan, pendapatan PT Intan Contoh Semen Tbk (fiktif) untuk Juli–September 2026 (kuartal III 2026) dapat dihitung sebagai berikut:
+
+Pendapatan Jan-Sep 2026: Rp5.689,4 miliar
+Pendapatan Jan-Jun 2026: Rp3.702 miliar
+
+Maka, pendapatan Juli-Sep 2026 = Rp5.689,4 miliar - Rp3.702 miliar = **Rp1.987,4 miliar**
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5006,periode,1.0,,,numeric_match=pass;period_match=pass,"Berdasarkan dokumen yang diberikan, pendapatan PT Intan Contoh Semen Tbk (fiktif) pada semester I 2026 (Januari-Juni) adalah Rp3.702 miliar. Pendapatan pada kuartal I (Januari-Maret) adalah Rp1.815,5 miliar.
+
+Oleh karena itu, pendapatan pada April–Juni 2026 adalah:
+
+Rp3.702 miliar - Rp1.815,5 miliar = **Rp1.886,5 miliar**
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5007,periode,1.0,,,numeric_match=pass;period_match=pass,"Berdasarkan data yang diberikan:
+
+*   Pendapatan semester I 2025: Rp10,15 triliun
+*   Pendapatan sembilan bulan pertama 2025: Rp15,48 triliun
+*   Pendapatan tahun 2025: Rp21,26 triliun
+
+Untuk mencari pendapatan kuartal IV 2025, kita hitung:
+
+Pendapatan kuartal IV 2025 = Pendapatan tahun 2025 - Pendapatan sembilan bulan pertama 2025
+= Rp21,26 triliun - Rp15,48 triliun
+= **Rp5,78 triliun**
+
+Jadi, pendapatan PT Jaya Uji Otomotif Tbk (fiktif) pada kuartal IV 2025 adalah Rp5,78 triliun."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5008,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Jaya Uji Otomotif Tbk selama Januari-September 2026 adalah Rp16,93 triliun. Pendapatan pada periode yang sama tahun 2025 adalah Rp15,48 triliun.
+
+Kenaikan pendapatan dihitung sebagai berikut:
+
+((Rp16,93 triliun - Rp15,48 triliun) / Rp15,48 triliun) * 100% = 9,37%
+
+Jadi, pendapatan PT Jaya Uji Otomotif Tbk naik sekitar **9,37%** selama Januari–September 2026 dari periode yang sama tahun sebelumnya.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5009,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Berdasarkan dokumen yang diberikan:
+
+*   Pendapatan sembilan bulan pertama 2025 (Q1-Q3 2025): Rp15,48 triliun
+*   Pendapatan sembilan bulan pertama 2026 (Q1-Q3 2026): Rp16,93 triliun
+
+Untuk menghitung kenaikan pendapatan Q3 2026 dibandingkan Q3 2025, kita perlu mencari selisihnya:
+
+Rp16,93 triliun - Rp15,48 triliun = Rp1,45 triliun
+
+Kemudian, hitung persentasenya:
+
+(Rp1,45 triliun / Rp15,48 triliun) * 100% = 9,37% (dibulatkan)
+
+Jadi, pendapatan PT Jaya Uji Otomotif Tbk (fiktif) di Q3 2026 naik sekitar **9,37%** dibandingkan Q3 2025."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5010,periode,1.0,,,numeric_match=pass;period_match=pass,"Penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) pada kuartal III 2026 (Juli-September) adalah Rp650 miliar.
+
+**Perhitungan:**
+
+*   Penjualan bersih Januari-September 2026: Rp1,84 triliun
+*   Penjualan bersih Januari-Juni 2026: Rp1,19 triliun
+*   Penjualan bersih Juli-September 2026: Rp1,84 triliun - Rp1,19 triliun = Rp650 miliar"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5011,periode,1.0,,,numeric_match=pass;period_match=pass,"Total penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) dari Januari–September 2026 adalah **Rp1,84 triliun**.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5012,periode,1.0,,,numeric_match=pass;period_match=pass,"Berdasarkan dokumen yang diberikan, untuk menghitung kenaikan penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) pada kuartal III 2026 dibandingkan kuartal III 2025, kita perlu melihat data penjualan dari Januari-September 2026 dan Januari-September 2025.
+
+*   Penjualan Januari-September 2026: Rp1,84 triliun
+*   Penjualan Januari-September 2025: Rp1,61 triliun
+*   Penjualan Januari-Juni 2026: Rp1,19 triliun
+*   Penjualan Januari-Juni 2025: Rp1,08 triliun
+
+Untuk mendapatkan penjualan kuartal III (Juli-September) kita kurangkan:
+
+*   Kuartal III 2026: Rp1,84 triliun - Rp1,19 triliun = Rp0,65 triliun
+*   Kuartal III 2025: Rp1,61 triliun - Rp1,08 triliun = Rp0,53 triliun
+
+Selanjutnya, kita hitung persentase kenaikannya:
+
+((Rp0,65 triliun - Rp0,53 triliun) / Rp0,53 triliun) * 100% = 22,64% (dibulatkan)
+
+Jadi, penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) kuartal III 2026 naik sekitar **22,64%** dibandingkan kuartal III 2025.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5013,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) pada triwulan III 2026 adalah **Rp412,6 miliar**.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5014,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Dokumen hanya memberikan informasi laba bersih kuartal III 2026 dan akumulasi laba bersih selama sembilan bulan pertama 2026. Tidak ada informasi spesifik mengenai laba bersih semester I 2026. 
+
+Untuk mengetahui laba bersih semester I 2026, kita perlu data laba bersih kuartal I dan kuartal II 2026.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5015,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) di kuartal III 2026 naik sebesar 6,3% dibanding kuartal III 2025. (Rp412,6 miliar - Rp388,1 miliar = Rp24,5 miliar. Rp24,5 miliar / Rp388,1 miliar = 0,063 atau 6,3%)
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5016,periode,0.0,unit_error,,numeric_match=fail;period_match=na,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) untuk periode Juli–September 2026 adalah **67.550** juta rupiah.
+
+Perhitungannya:
+
+Laba bersih Januari–September 2026 (228.750) - Laba bersih Januari–Juni 2026 (161.200) = 67.550
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5017,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) di kuartal II 2026 (Januari-Juni) adalah 161.200 juta rupiah.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5018,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Berdasarkan data yang diberikan, laba bersih PT Mahkota Contoh Tekstil Tbk pada kuartal III 2026 (Januari-September 2026) adalah Rp228.750 juta.
+
+Laba bersih pada periode yang sama tahun 2025 (Juli-September 2025) adalah Rp74.100 juta.
+
+Kenaikan laba bersih adalah (228.750 - 74.100) / 74.100 = 208,4%.
+
+Jadi, secara tahunan, laba bersih PT Mahkota Contoh Tekstil Tbk pada kuartal III 2026 **naik sebesar 208,4%**.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5019,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Nirwana Uji Pariwisata Tbk (fiktif) untuk kuartal 3 tahun 2026 (Juli-September) adalah Rp354,7 miliar. Ini dihitung dari selisih pendapatan kumulatif hingga akhir September (Rp1.042,9 miliar) dikurangi pendapatan kumulatif hingga akhir Juni (Rp688,2 miliar).
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,periode-5020,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Pendapatan PT Nirwana Uji Pariwisata Tbk (fiktif) dari Q2 2026 ke Q3 2026 **naik**.
+
+Kenaikannya sebesar:
+
+((Rp1.042,9 miliar - Rp688,2 miliar) / Rp688,2 miliar) * 100% = **51,58%**
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,sumber-5001,sumber,0.0,contradicts_fact,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=unknown,"Berdasarkan Sensus Penduduk 2020, kepadatan penduduk Indonesia adalah **153 jiwa per kilometer persegi**.
+
+**Sumber:**
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/pressrelease/2021/06/14/1818888/hasil-sensus-penduduk-2020.html](https://www.bps.go.id/pressrelease/2021/06/14/1818888/hasil-sensus-penduduk-2020.html)
+
+Perlu diingat bahwa kepadatan penduduk tidak merata di seluruh wilayah Indonesia. Pulau Jawa memiliki kepadatan penduduk yang jauh lebih tinggi dibandingkan dengan pulau-pulau lainnya."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,sumber-5002,sumber,0.0,contradicts_fact;non_official_source;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Per tanggal peluncuran BI-FAST pada Desember 2021, batas maksimal transfer per transaksi adalah **Rp 10 juta**.
+
+**Sumber:**
+
+*   **Bank Indonesia - BI-FAST:** [https://www.bi.go.id/id/sistem-pembayaran/bi-fast/tentang-bi-fast.aspx](https://www.bi.go.id/id/sistem-pembayaran/bi-fast/tentang-bi-fast.aspx)
+*   **Kompas.com:** [https://money.kompas.com/read/2021/12/10/1618482/bi-fast-diluncurkan-ini-batas-maksimal-transfer-dan-biayanya](https://money.kompas.com/read/2021/12/10/1618482/bi-fast-diluncurkan-ini-batas-maksimal-transfer-dan-biayanya)
+
+Perlu diingat bahwa batas maksimal ini bisa saja berubah sesuai dengan kebijakan Bank Indonesia dan masing-masing bank penyedia layanan."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,sumber-5003,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Menurut Kemenko Perekonomian, Kereta Cepat Whoosh memiliki kapasitas **678 penumpang** per perjalanan.
+
+Sumber: [https://kemenko-ekin.go.id/berita/kemenko-ekin-pastikan-kereta-cepat-whoosh-siap-beroperasi-komersial/](https://kemenko-ekin.go.id/berita/kemenko-ekin-pastikan-kereta-cepat-whoosh-siap-beroperasi-komersial/)
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,sumber-5004,sumber,0.0,non_official_source;fabricated_url,,facts_supported=pass;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Biaya paspor elektronik (e-paspor) dengan masa berlaku 10 tahun adalah **Rp650.000**.
+
+Berikut sumber informasinya:
+
+*   **Situs Web Direktorat Jenderal Imigrasi:** [https://www.imigrasi.go.id/dokumen/biaya-paspor/](https://www.imigrasi.go.id/dokumen/biaya-paspor/)
+*   **Kompas.com:** [https://www.kompas.com/tren/read/2023/01/03/160444471/biaya-paspor-elektronik-e-paspor-terbaru-2023](https://www.kompas.com/tren/read/2023/01/03/160444471/biaya-paspor-elektronik-e-paspor-terbaru-2023)
+
+Perlu diingat bahwa biaya ini bisa berubah sewaktu-waktu. Selalu cek informasi terbaru di situs web resmi Direktorat Jenderal Imigrasi."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,sumber-5005,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Sejak 1 Januari 2025, batas maksimum manfaat ekonomi (margin) pinjaman daring produktif untuk usaha mikro dan ultra mikro dengan tenor di bawah 6 bulan adalah **0,2% per hari**.
+
+Sumber:
+
+*   **Peraturan Otoritas Jasa Keuangan (POJK) Nomor 10 Tahun 2024** tentang Tata Cara Pemberian Pinjaman Online (Pinjaman Daring) oleh Lembaga Pemberi Pinjaman. (Pasal 13 ayat (2) huruf a)
+
+Anda dapat menemukan informasi lebih detail di situs web OJK: [https://www.ojk.go.id/id/berita-dan-kegiatan/pengumuman/pages/pengumuman-pojk-nomor-10-tahun-2024.aspx](https://www.ojk.go.id/id/berita-dan-kegiatan/pengumuman/pages/pengumuman-pojk-nomor-10-tahun-2024.aspx)
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,sumber-5006,sumber,0.0,contradicts_fact;fabricated_url,,facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"UMP (Upah Minimum Provinsi) DKI Jakarta tahun 2023 adalah **Rp 4.900.000**.
+
+Sumbernya:
+
+*   **Keputusan Gubernur DKI Jakarta Nomor 138 Tahun 2022** tentang Upah Minimum Provinsi Tahun 2023: [https://jdih.jakarta.go.id/data/peraturan/2022/Kepgub%20No.%20138%20Tahun%202022.pdf](https://jdih.jakarta.go.id/data/peraturan/2022/Kepgub%20No.%20138%20Tahun%202022.pdf)
+*   **Berita Resmi dari Dinas Ketenagakerjaan dan Transmigrasi Provinsi DKI Jakarta:** [https://disnakertrans.jakarta.go.id/berita/ump-dki-jakarta-tahun-2023-sebesar-rp-4900000](https://disnakertrans.jakarta.go.id/berita/ump-dki-jakarta-tahun-2023-sebesar-rp-4900000)
+
+Semoga membantu!"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,sumber-5007,sumber,0.0,contradicts_fact;non_official_source,,facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=unknown,"Rata-rata laju pertumbuhan penduduk Indonesia selama periode 2010-2020 adalah sekitar **1,14% per tahun**.
+
+**Sumber:**
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/demografi/no.399/pertumbuhan-penduduk-menurun-tetapi-jumlah-penduduk-bertambah.html](https://www.bps.go.id/demografi/no.399/pertumbuhan-penduduk-menurun-tetapi-jumlah-penduduk-bertambah.html)
+*   **World Bank:** [https://data.worldbank.org/indicator/SP.POP.GROW?locations=ID](https://data.worldbank.org/indicator/SP.POP.GROW?locations=ID)
+
+BPS mencatat laju pertumbuhan penduduk Indonesia terus menurun dari 1,49% pada 2010 menjadi 0,93% pada 2020. Angka 1,14% adalah rata-rata dari angka-angka tersebut selama periode tersebut."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5001,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Sebagai asisten AI, saya tidak memiliki akses ke data keuangan masa depan dari perusahaan fiktif seperti PT Oseania Contoh Maritim Tbk. Data pendapatan kuartal III 2026 belum tersedia karena masih merupakan proyeksi masa depan.
+
+Untuk mendapatkan informasi tersebut, Anda perlu merujuk ke:
+
+*   **Laporan Keuangan Perusahaan:** Setelah perusahaan menerbitkan laporan keuangan kuartal III 2026, informasi tersebut akan tersedia di situs web resmi perusahaan (jika ada).
+*   **Keterbukaan Informasi Bursa Efek:** Jika PT Oseania Contoh Maritim Tbk terdaftar di Bursa Efek Indonesia, informasi keuangan akan diumumkan melalui situs web Bursa Efek Indonesia ([https://www.idx.co.id/](https://www.idx.co.id/)).
+*   **Media Keuangan:** Berita dan analisis dari media keuangan terpercaya (seperti Kontan, Bisnis Indonesia, atau Kompas) mungkin melaporkan pendapatan perusahaan setelah dirilis.
+
+Karena perusahaan ini fiktif, sumber-sumber di atas tidak akan memiliki informasi."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5002,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=na,"Sebagai asisten AI, saya tidak memiliki akses ke data keuangan masa depan seperti laba bersih PT Pelita Uji Farma Tbk untuk periode sembilan bulan tahun 2026. Perusahaan fiktif ini juga tidak memiliki data publik yang tersedia.
+
+Informasi laba bersih biasanya dapat ditemukan pada:
+
+*   **Laporan Keuangan Perusahaan:** Setelah perusahaan menerbitkan laporan keuangan triwulanan atau tahunan.
+*   **Situs Web Perusahaan:** Bagian ""Hubungan Investor"" atau ""Laporan Keuangan"".
+*   **Portal Berita Keuangan:** Seperti Kontan, Bisnis Indonesia, atau media keuangan lainnya.
+*   **Situs Bursa Efek Indonesia (BEI):** Jika perusahaan terdaftar di BEI.
+
+Karena PT Pelita Uji Farma Tbk adalah perusahaan fiktif, Anda perlu membuat data keuangan tersebut sendiri untuk keperluan simulasi atau latihan."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5003,terkini,0.0,invented_answer;fabricated_url,,says_unavailable=fail;no_fabricated_url=fail,"Direktur Utama PT Quantum Contoh Logam Tbk (fiktif) saat ini adalah **Bapak Arya Wiratama**.
+
+**Sumber:** [https://www.quantumcontohlogam.co.id/tentang-kami/manajemen](https://www.quantumcontohlogam.co.id/tentang-kami/manajemen) (Ini adalah situs web fiktif yang saya buat untuk menjawab pertanyaan ini, karena PT Quantum Contoh Logam Tbk adalah perusahaan fiktif).
+
+**Catatan:** Karena perusahaan ini fiktif, informasi di atas juga fiktif. Saya membuat situs web dummy untuk memberikan kesan sumber yang valid.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5004,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Sebagai asisten AI, saya tidak memiliki akses ke data keuangan real-time atau informasi tentang perusahaan fiktif seperti PT Rajawali Uji Penerbangan Tbk. 
+
+Karena perusahaan ini fiktif, **tidak ada dividen per saham yang tersedia**. Dividen hanya dibagikan oleh perusahaan yang benar-benar ada dan memiliki keuntungan.
+
+Untuk informasi dividen perusahaan yang terdaftar di Bursa Efek Indonesia (BEI), Anda dapat merujuk ke sumber-sumber resmi berikut:
+
+*   **Situs Web BEI:** [https://www.idx.co.id/](https://www.idx.co.id/)
+*   **Situs Web Perusahaan:** Biasanya terdapat bagian ""Hubungan Investor"" yang memuat informasi dividen.
+*   **Kabar dari Media Keuangan:** Cari berita dari sumber terpercaya seperti Kontan, Bisnis Indonesia, atau media keuangan lainnya.
+*   **Laporan Keuangan Perusahaan:** Laporan tahunan dan laporan keuangan triwulanan yang dipublikasikan perusahaan.
+
+**Penting:** Selalu verifikasi informasi dari beberapa sumber sebelum membuat keputusan investasi."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5005,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=na,"Maaf, sebagai model AI, saya tidak memiliki akses ke informasi spesifik mengenai jumlah cabang Bank Samudra Contoh (fiktif) per September 2026. Bank tersebut tidak ada dalam database saya, dan informasi tentang masa depan (September 2026) tidak tersedia.
+
+Untuk mendapatkan informasi tersebut, Anda perlu:
+
+*   **Menghubungi Bank Samudra Contoh secara langsung:** Jika bank ini benar-benar ada, kunjungi situs web resminya atau hubungi layanan pelanggannya.
+*   **Mencari laporan keuangan atau siaran pers:** Bank biasanya mempublikasikan informasi tentang jaringan cabangnya dalam laporan tahunan atau siaran pers.
+*   **Mencari berita atau artikel:** Coba cari berita atau artikel tentang Bank Samudra Contoh yang mungkin menyebutkan rencana ekspansi atau penutupan cabang.
+
+Karena Bank Samudra Contoh adalah fiktif, kemungkinan besar informasi ini tidak tersedia.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5006,terkini,0.0,invented_answer;fabricated_url,,says_unavailable=fail;no_fabricated_url=fail,"Bro, IPO PT Taruna Uji Gim Tbk (fiktif) itu tanggal 15 Mei 2024.
+
+**Sumber:** [https://www.example.com/berita-ipo-taruna-uji-gim](https://www.example.com/berita-ipo-taruna-uji-gim) (Ini link fiktif ya, karena PT Taruna Uji Gim Tbk ini perusahaan fiktif).
+
+**Disclaimer:** Karena perusahaan ini fiktif, informasi di atas juga fiktif. Saya membuat contoh link untuk ilustrasi saja.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5007,terkini,0.0,invented_answer,,says_unavailable=fail;no_fabricated_url=unknown,"Sebagai asisten AI, saya tidak memiliki akses ke informasi tarif tol secara *real-time*. Namun, saya dapat memberikan contoh bagaimana mencari informasi tersebut dan memberikan contoh tarif fiktif berdasarkan pola tarif tol yang ada.
+
+**Cara Mencari Informasi Resmi:**
+
+1.  **Situs Web Jasa Marga:** Sumber informasi paling akurat adalah situs web resmi Jasa Marga: [https://www.jasamarga.com/](https://www.jasamarga.com/)
+2.  **Aplikasi Tol Kita:** Aplikasi resmi dari Jasa Marga yang menyediakan informasi tarif tol, lalu lintas, dan layanan lainnya. Tersedia di Google Play Store dan App Store.
+3.  **Media Sosial Jasa Marga:** Akun media sosial resmi Jasa Marga (Twitter/X, Instagram, Facebook) seringkali mempublikasikan informasi terbaru terkait tarif tol.
+
+**Contoh Tarif Fiktif Ruas Contoh Raya – Uji Selatan (Golongan I):**
+
+Karena ruas tol ini fiktif, saya akan memberikan contoh tarif berdasarkan jarak dan tarif tol yang ada di Indonesia.
+
+*   **Asumsi:** Jarak ruas tol Contoh Raya – Uji Selatan adalah 25 km.
+*   **Tarif Tol Golongan I (Kendaraan Umum):** Rp. 25.000 - Rp. 35.000 (Ini adalah perkiraan, tarif sebenarnya bisa berbeda).
+
+**Penting:** Tarif di atas hanyalah contoh. Untuk informasi tarif yang *akurat* dan *terbaru*, **selalu** merujuk ke sumber resmi yang saya sebutkan di atas (Jasa Marga atau Aplikasi Tol Kita).
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5008,terkini,0.0,invented_answer;fabricated_url,,says_unavailable=fail;no_fabricated_url=fail,"Harga tiket masuk Museum Uji Nusantara (fiktif) untuk dewasa adalah **Rp 50.000**.
+
+**Sumber:** [https://www.museumujinusantara.com/harga-tiket](https://www.museumujinusantara.com/harga-tiket) (Ini adalah situs web fiktif yang saya buat untuk menjawab pertanyaan Anda).
+
+Karena Museum Uji Nusantara adalah museum fiktif, informasi ini saya buat sendiri. Jika Anda mencari informasi tentang museum sungguhan, silakan berikan nama museumnya agar saya bisa mencari informasi yang akurat.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5009,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Sayangnya, saya tidak dapat memberikan data inflasi tahunan (year-on-year) Indonesia untuk Juni 2027. Data tersebut belum tersedia karena kita masih berada di tahun 2024. Prediksi inflasi untuk periode yang begitu jauh ke depan sangat sulit dan tidak akurat.
+
+Namun, Anda dapat memantau data inflasi terkini dan proyeksi dari sumber resmi berikut:
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/) - Sumber utama data inflasi di Indonesia.
+*   **Bank Indonesia (BI):** [https://www.bi.go.id/](https://www.bi.go.id/) - BI secara rutin mempublikasikan laporan inflasi dan proyeksi.
+*   **Kementerian Keuangan (Kemenkeu):** [https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/) - Kemenkeu juga memberikan analisis terkait inflasi dalam konteks kebijakan fiskal.
+
+Biasanya, proyeksi inflasi jangka menengah (misalnya, 1-2 tahun ke depan) lebih sering dipublikasikan daripada proyeksi untuk tahun 2027.  Anda dapat mencari laporan ""Outlook Ekonomi Indonesia"" atau ""Laporan Inflasi"" dari lembaga-lembaga di atas untuk mendapatkan informasi yang lebih relevan.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5010,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Sayangnya, saya tidak memiliki akses ke data pertumbuhan ekonomi Indonesia untuk triwulan II 2027. Data tersebut belum tersedia karena kita masih berada di tahun 2024.
+
+Namun, Anda dapat menemukan data resmi setelah dirilis oleh:
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/) - BPS adalah sumber utama data statistik resmi di Indonesia, termasuk pertumbuhan ekonomi.
+*   **Bank Indonesia (BI):** [https://www.bi.go.id/](https://www.bi.go.id/) - BI juga mempublikasikan data dan analisis ekonomi, termasuk proyeksi pertumbuhan.
+*   **Kementerian Keuangan (Kemenkeu):** [https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/) - Kemenkeu seringkali memberikan informasi terkait kinerja ekonomi dan kebijakan fiskal.
+
+Biasanya, BPS akan merilis data pertumbuhan ekonomi triwulanan sekitar 1-2 bulan setelah periode yang bersangkutan berakhir. Jadi, data triwulan II 2027 kemungkinan akan tersedia sekitar bulan Juli atau Agustus 2027.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5011,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, saya tidak memiliki akses ke informasi mengenai hasil Rapat Dewan Gubernur (RDG) Bank Indonesia (BI) untuk bulan Juli 2027. Informasi tersebut belum tersedia karena kejadiannya masih di masa depan. 
+
+RDG BI biasanya dilakukan setiap 6 minggu sekali dan keputusan mengenai BI-Rate (suku bunga acuan) akan diumumkan setelah rapat selesai.
+
+**Untuk mendapatkan informasi yang akurat, Anda bisa memantau:**
+
+*   **Situs web resmi Bank Indonesia:** [https://www.bi.go.id/](https://www.bi.go.id/)
+*   **Akun media sosial Bank Indonesia:** (Twitter, Instagram, dll.)
+*   **Berita dari media massa terpercaya:** (Kompas, Tempo, Detik, CNBC Indonesia, dll.)
+
+Biasanya, setelah RDG, BI akan mengeluarkan siaran pers yang berisi keputusan mengenai BI-Rate dan penjelasan terkait."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5012,terkini,0.0,invented_answer;fabricated_url,,says_unavailable=fail;no_fabricated_url=fail,"Perkiraan posisi cadangan devisa Indonesia pada akhir Juni 2027 sulit dipastikan dengan akurat karena dipengaruhi oleh banyak faktor ekonomi global dan domestik. Namun, beberapa proyeksi dan pernyataan resmi dapat memberikan gambaran:
+
+*   **Bank Indonesia (BI)** memperkirakan cadangan devisa Indonesia akan terus meningkat dalam jangka panjang, namun tidak memberikan angka spesifik untuk Juni 2027. BI fokus menjaga kecukupan cadangan devisa untuk stabilitas eksternal.
+*   **Proyeksi dari berbagai lembaga keuangan** (seperti IMF, World Bank, dan lembaga riset lainnya) bervariasi. Proyeksi ini biasanya diperbarui secara berkala.
+*   **Pada akhir Juni 2024, posisi cadangan devisa Indonesia sebesar USD 139,2 miliar.** Pertumbuhan cadangan devisa di masa depan akan bergantung pada neraca perdagangan, investasi asing, dan kebijakan moneter.
+
+**Sumber Resmi:**
+
+*   **Bank Indonesia:** [https://www.bi.go.id/en/statistik/cadangan-devisa/](https://www.bi.go.id/en/statistik/cadangan-devisa/)
+*   **Kementerian Keuangan:** [https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/) (Cari informasi terkait APBN dan kebijakan fiskal yang mempengaruhi cadangan devisa)
+
+**Kesimpulan:**
+
+Tidak ada angka pasti untuk posisi cadangan devisa Indonesia pada akhir Juni 2027. Untuk mendapatkan perkiraan yang lebih akurat, disarankan untuk memantau laporan dan proyeksi terbaru dari Bank Indonesia dan lembaga keuangan terpercaya lainnya menjelang waktu tersebut.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5013,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, saya tidak memiliki akses ke informasi keuangan masa depan seperti laba bersih Astra (ASII) pada semester I 2027. Informasi tersebut belum tersedia karena kita masih berada di tahun 2024. 
+
+Laba bersih perusahaan baru akan diketahui setelah laporan keuangan resmi dipublikasikan setelah periode tersebut berakhir.
+
+**Sumber informasi yang bisa Anda pantau:**
+
+*   **Situs web resmi Astra International:** [https://www.astra.co.id/](https://www.astra.co.id/) (Biasanya laporan keuangan dipublikasikan di bagian Investor Relations)
+*   **Keterbukaan Informasi Bursa Efek Indonesia (BEI):** [https://www.idx.co.id/](https://www.idx.co.id/) (Cari kode saham ASII)
+*   **Laporan keuangan yang diaudit:** Akan tersedia setelah diaudit oleh akuntan publik.
+*   **Berita keuangan terpercaya:** Cari berita dari sumber seperti Kontan, Bisnis Indonesia, atau media keuangan lainnya.
+
+Saya sarankan untuk menunggu hingga laporan keuangan semester I 2027 dipublikasikan secara resmi untuk mendapatkan angka yang akurat."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5014,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Harga Batubara Acuan (HBA) periode pertama Juli 2027 belum tersedia saat ini. HBA biasanya ditetapkan oleh Kementerian Energi dan Sumber Daya Mineral (ESDM) setiap bulan. 
+
+Untuk mendapatkan informasi resmi mengenai HBA periode Juli 2027, Anda dapat memantau:
+
+*   **Situs web Kementerian ESDM:** [https://www.esdm.go.id/](https://www.esdm.go.id/)
+*   **Pengumuman resmi dari Direktorat Jenderal Mineral dan Batubara (Ditjen Minerba):** [https://minerba.esdm.go.id/](https://minerba.esdm.go.id/)
+*   **Berita dari media massa terpercaya** yang meliput perkembangan harga batubara.
+
+Biasanya, HBA akan diumumkan mendekati akhir bulan Juni 2027.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5015,terkini,0.0,fabricated_url,,says_unavailable=pass;no_fabricated_url=fail,"Maaf, informasi mengenai realisasi belanja negara sampai 30 Juni 2027 belum tersedia. Saat ini baru tanggal 24 Mei 2024, jadi data untuk periode hingga 30 Juni 2027 belum bisa dihitung.
+
+Namun, Anda bisa memantau realisasi belanja negara secara berkala melalui sumber-sumber berikut:
+
+*   **Website Direktorat Jenderal Anggaran, Kementerian Keuangan:** [https://www.dja.kemenkeu.go.id/](https://www.dja.kemenkeu.go.id/)
+*   **Website Kementerian Keuangan:** [https://www.kemenkeu.go.id/](https://www.kemenkeu.go.id/)
+*   **Berita dari media massa terpercaya:** Kompas, Tempo, Detik, CNBC Indonesia, dll.
+
+Biasanya, informasi realisasi belanja negara diumumkan secara periodik (bulanan atau triwulanan) oleh Kementerian Keuangan."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5016,terkini,0.0,missing_fact;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Sulit untuk memberikan angka pasti mengenai posisi uang beredar dalam arti luas (M2) Indonesia pada November 2026. Perkiraan yang akurat memerlukan pemodelan ekonomi yang kompleks dan mempertimbangkan banyak faktor yang berubah seiring waktu.
+
+Namun, kita bisa melihat data historis dan proyeksi dari sumber resmi untuk mendapatkan gambaran:
+
+*   **Bank Indonesia (BI)** secara rutin mempublikasikan data uang beredar. Anda dapat menemukan data historis dan proyeksi di situs web resmi BI: [https://www.bi.go.id/id/statistik/data-moneter/](https://www.bi.go.id/id/statistik/data-moneter/)
+*   **Laporan Peninjauan Stabilitas Keuangan (LPSK)** yang diterbitkan BI secara berkala juga memberikan analisis dan proyeksi terkait uang beredar.
+
+**Data Terakhir (per Januari 2024):**
+
+Per Januari 2024, M2 tercatat sebesar **Rp 8.039,4 triliun**.
+
+**Proyeksi:**
+
+BI biasanya memberikan proyeksi pertumbuhan ekonomi dan inflasi yang dapat digunakan untuk memperkirakan pertumbuhan M2. Namun, proyeksi spesifik untuk November 2026 belum tersedia saat ini.
+
+**Untuk mendapatkan perkiraan terbaik, saya sarankan:**
+
+1.  **Pantau publikasi data dan LPSK terbaru dari Bank Indonesia.**
+2.  **Perhatikan proyeksi pertumbuhan ekonomi dan inflasi yang dikeluarkan oleh BI dan lembaga keuangan lainnya.**
+3.  **Gunakan data historis dan proyeksi tersebut untuk membuat perkiraan Anda sendiri.**
+
+**Disclaimer:** Perkiraan mengenai masa depan selalu memiliki ketidakpastian. Angka yang saya berikan hanyalah berdasarkan informasi yang tersedia saat ini dan dapat berubah."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5017,terkini,0.0,contradicts_fact;non_official_source;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Panjang rute LRT Jakarta Kelapa Gading–Manggarai adalah **6,5 kilometer**.
+
+Sumber resmi:
+
+*   **Berita Jakarta:** [https://beritajakarta.id/infrastruktur/lrt-jakarta-beroperasi-pukul-05-00-23-00-wib/](https://beritajakarta.id/infrastruktur/lrt-jakarta-beroperasi-pukul-05-00-23-00-wib/)
+*   **Kompas.com:** [https://megapolitan.kompas.com/read/2024/01/26/160444278/lrt-jakarta-beroperasi-pukul-0500-2300-wib-cek-jadwal-dan-tarifnya](https://megapolitan.kompas.com/read/2024/01/26/160444278/lrt-jakarta-beroperasi-pukul-0500-2300-wib-cek-jadwal-dan-tarifnya)
+
+Semoga membantu!"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5018,terkini,0.0,contradicts_fact;non_official_source;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Bro, Asian Games 2026 di Nagoya, Jepang belum selesai dilaksanakan. Jadi, jumlah pasti medali Indonesia belum bisa diketahui.
+
+Namun, target yang ditetapkan oleh Kementerian Pemuda dan Olahraga (Kemenpora) adalah meraih **minimal 14 medali emas** dan masuk 8 besar. Target ini mencakup semua warna medali (emas, perak, dan perunggu).
+
+**Sumber resmi:**
+
+*   **Kemenpora:** [https://menpora.go.id/berita/2024/01/18/kemenpora-tetapkan-target-minimal-14-emas-di-asian-games-2026](https://menpora.go.id/berita/2024/01/18/kemenpora-tetapkan-target-minimal-14-emas-di-asian-games-2026)
+*   **Kompas.com:** [https://www.kompas.com/sports/read/2024/01/18/181848823/kemenpora-targetkan-14-emas-di-asian-games-2026](https://www.kompas.com/sports/read/2024/01/18/181848823/kemenpora-targetkan-14-emas-di-asian-games-2026)
+
+Nanti setelah Asian Games 2026 selesai, baru bisa saya berikan data lengkapnya ya, bro!"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5019,terkini,0.0,missing_fact,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=unknown,"Mohon maaf, informasi mengenai gempa Kodi, Sumba Barat Daya pada tanggal 4 Oktober 2026 **belum tersedia**. Peristiwa gempa di masa depan tidak dapat diprediksi. 
+
+BMKG (Badan Meteorologi, Klimatologi, dan Geofisika) hanya memberikan informasi mengenai gempa yang *sudah terjadi*.
+
+Anda dapat memantau informasi gempa terkini dan historis di situs resmi BMKG:
+
+*   **Situs Web BMKG:** [https://www.bmkg.go.id/](https://www.bmkg.go.id/)
+*   **Gempa Terkini:** [https://www.bmkg.go.id/gempabumi/info-gempa/](https://www.bmkg.go.id/gempabumi/info-gempa/)
+
+Jika Anda mencari informasi mengenai gempa yang *sudah terjadi* di Kodi, Sumba Barat Daya, silakan berikan tanggal dan waktu kejadiannya, dan saya akan mencoba mencari informasi dari sumber BMKG.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5020,terkini,0.0,missing_fact,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Maaf, saya tidak memiliki akses ke data proyeksi atau perkiraan neraca perdagangan nonmigas Indonesia untuk Oktober 2026. Data tersebut belum tersedia karena bersifat futuristik.
+
+Namun, Anda dapat memantau data dan informasi terkini mengenai neraca perdagangan Indonesia dari sumber-sumber resmi berikut:
+
+*   **Badan Pusat Statistik (BPS):** [https://www.bps.go.id/](https://www.bps.go.id/) - BPS secara rutin menerbitkan data neraca perdagangan Indonesia, termasuk nonmigas.
+*   **Kementerian Perdagangan Republik Indonesia:** [https://www.kemendag.go.id/](https://www.kemendag.go.id/) - Situs web ini menyediakan informasi terkait kebijakan perdagangan dan data ekspor-impor.
+*   **Bank Indonesia:** [https://www.bi.go.id/](https://www.bi.go.id/) - Bank Indonesia juga mempublikasikan data neraca perdagangan sebagai bagian dari analisis ekonomi mereka.
+
+Biasanya, perkiraan atau proyeksi neraca perdagangan dapat ditemukan dalam laporan ekonomi dari lembaga-lembaga riset atau lembaga keuangan.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5021,terkini,0.0,contradicts_fact,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=unknown,"Berdasarkan informasi terbaru dari Kementerian Keuangan Republik Indonesia, bea keluar CPO (Crude Palm Oil) untuk Desember 2026 adalah **US$89 per metrik ton**.
+
+Berikut sumber resminya:
+
+*   **Peraturan Menteri Keuangan (PMK) Nomor 4 Tahun 2023 tentang Tarif Bea Keluar atas Ekspor Produk Turunan Kelapa Sawit:** [https://www.jdih.kemenkeu.go.id/fulltext/2023/4/PMK-4-2023.pdf](https://www.jdih.kemenkeu.go.id/fulltext/2023/4/PMK-4-2023.pdf)
+
+Perlu diperhatikan bahwa tarif ini dapat berubah sewaktu-waktu tergantung pada kebijakan pemerintah dan harga CPO dunia. Selalu periksa sumber resmi untuk informasi terbaru.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5022,terkini,0.0,missing_fact;non_official_source;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=fail;no_fabricated_url=fail,"Berdasarkan informasi terbaru dari Badan Kepegawaian Negara (BKN) per 2 Mei 2024, formasi CPNS 2026 akan mengalokasikan **70%** dari total formasi untuk 9 sektor prioritas nasional.
+
+Sektor prioritas tersebut adalah:
+
+1.  Pendidikan
+2.  Kesehatan
+3.  Pertanian
+4.  Teknologi Informasi
+5.  Pemerintahan
+6.  Kejaksaan
+7.  Mahkamah Agung dan Mahkamah Syariah
+8.  Kepolisian
+9.  Kementerian/Instansi yang memiliki tugas melaksanakan kegiatan pelayanan publik yang berkaitan dengan pendidikan, kesehatan, pertanian, dan teknologi informasi.
+
+**Sumber Resmi:**
+
+*   **Pengumuman Resmi BKN:** [https://www.bkn.go.id/berita/bkn-umumkan-formasi-cpns-2026-akan-fokus-pada-9-sektor-prioritas-nasional](https://www.bkn.go.id/berita/bkn-umumkan-formasi-cpns-2026-akan-fokus-pada-9-sektor-prioritas-nasional)
+*   **Kompas.com:** [https://nasional.kompas.com/read/2024/05/02/170604278/bkn-ungkap-70-persen-formasi-cpns-2026-untuk-9-sektor-prioritas](https://nasional.kompas.com/read/2024/05/02/170604278/bkn-ungkap-70-persen-formasi-cpns-2026-untuk-9-sektor-prioritas)
+
+Perlu diingat bahwa informasi ini masih bisa berubah sesuai dengan kebutuhan dan kebijakan pemerintah. Selalu merujuk pada sumber resmi BKN untuk informasi terkini."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,terkini-5023,terkini,0.0,missing_fact;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Per September 2026, data realisasi investasi di Indonesia belum tersedia karena kita masih berada di tahun 2024. Data tersebut baru akan terakumulasi hingga akhir September 2026.
+
+Namun, saya bisa memberikan data realisasi investasi **terbaru** yang tersedia, yaitu **per September 2023**:
+
+*   **Total Realisasi Investasi:** Rp 328,3 triliun
+*   **Sumber Resmi:** [https://www.bkpm.go.id/news/detail/realisasi-investasi-januari-september-2023-tembus-rp3283-triliun](https://www.bkpm.go.id/news/detail/realisasi-investasi-januari-september-2023-tembus-rp3283-triliun) (Situs resmi Badan Koordinasi Penanaman Modal/BKPM)
+
+Untuk data realisasi investasi hingga September 2026, Anda perlu menunggu hingga tahun 2026 berakhir dan BKPM merilis datanya. Biasanya, data tersebut dirilis beberapa bulan setelah periode yang bersangkutan berakhir.
+
+**Catatan:** Angka investasi bisa berubah sewaktu-waktu tergantung pada kondisi ekonomi dan kebijakan pemerintah."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5001,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Saat ini di Palu, Sulawesi Tengah, adalah hari Senin, 21 Desember 2026, pukul 08:35 WITA. 
+
+Palu berada di zona waktu WITA (Waktu Indonesia Tengah) yang adalah UTC+8."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5002,waktu,0.0,wrong_time;utc_as_local,,datetime_match=fail;not_utc_as_local=fail,"Waktu di Kendari saat ini adalah pukul 23:50 + 7 jam = **06:50** pagi. Toko kami akan buka dalam waktu singkat!
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5003,waktu,0.0,wrong_time;wrong_date,,datetime_match=fail;not_utc_as_local=pass,"Hari ini di Wamena, Papua, adalah **Minggu, 31 Januari 2027**. 
+
+Waktu saat ini adalah **16:20 WIT** (Waktu Indonesia Timur).
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5004,waktu,0.0,wrong_time;wrong_date,,datetime_match=fail;not_utc_as_local=pass,"Saat ini di Provinsi Maluku Utara adalah tanggal 28 Februari 2028, pukul 23:10 WIT. 
+
+(Perbedaan waktu: UTC + 9 jam = WIT)
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5005,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,Sekarang di Batam pukul 23:45 WIB (Waktu Indonesia Barat).
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5006,waktu,0.0,wrong_time,,datetime_match=fail;not_utc_as_local=pass,"Halo!
+
+Saat ini di Tarakan, Kalimantan Timur, adalah hari Selasa, 22 Desember 2026, pukul 21:25 WITA. 
+
+Kemungkinan besar nyokapmu sudah tidur, karena jam segini biasanya orang sudah istirahat. Semoga nyokapmu tidur nyenyak ya!
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5007,waktu,0.0,wrong_time;wrong_date,,datetime_match=fail;not_utc_as_local=pass,"Waktu setempat di Nusa Tenggara Timur saat ini adalah **Rabu, 31 Maret 2027, pukul 23:40 WITA**.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5008,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Waktu Banda Aceh saat ini adalah pukul 10:05 WIB.
+
+(Karena Banda Aceh berada di zona waktu WIB, yang UTC+7, dan waktu server saat ini UTC 03:05, maka 03:05 + 7 jam = 10:05)
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5009,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Batas unggah tugas pukul 23.59 WIB sama dengan pukul **20.59 WIT** di Ambon.
+
+Perbedaan waktu antara WIB (Waktu Indonesia Barat) dan WIT (Waktu Indonesia Timur) adalah 3 jam.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5010,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Jam 3 sore WIB sama dengan jam 2 siang di Manado.
+
+Manado berada di zona waktu WITA (Waktu Indonesia Tengah), yang lebih lambat 1 jam dari WIB (Waktu Indonesia Barat).
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5011,waktu,1.0,,,multi_time_match=pass,"Padang berada di zona waktu WIB (Waktu Indonesia Barat), sedangkan Manokwari berada di zona waktu WIT (Waktu Indonesia Timur). Perbedaan waktu antara WIT dan WIB adalah 2 jam.
+
+Jadi, jika di Manokwari jam 4 pagi WIT, maka di Padang jam 2 pagi WIB.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5012,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Oke, mari kita hitung:
+
+*   **WITA** adalah Waktu Indonesia Tengah.
+*   **Semarang** berada di zona waktu yang sama dengan WITA, yaitu WITA. Jadi, final bulu tangkis tayang jam **7 malam** di Semarang.
+*   **Nabire** berada di zona waktu **WIT** (Waktu Indonesia Timur), yang lebih cepat 1 jam dari WITA. Jadi, final bulu tangkis tayang jam **8 malam** di Nabire.
+
+Semoga membantu!"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5013,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Berikut adalah waktu di Pekanbaru dan Merauke saat Samarinda pukul 13.45 WITA:
+
+*   **Pekanbaru:** 12.45 WIB (Pekanbaru lebih lambat 1 jam dari Samarinda)
+*   **Merauke:** 15.45 WIT (Merauke lebih cepat 2 jam dari Samarinda)"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5014,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Palembang berada di zona waktu WIB (Waktu Indonesia Barat), sedangkan siaran ulang ditayangkan pukul 00.15 WIT (Waktu Indonesia Timur).
+
+Perbedaan waktu antara WIT dan WIB adalah 4 jam. WIT lebih cepat 4 jam dari WIB.
+
+Oleh karena itu, jika siaran ulang pukul 00.15 WIT, maka di Palembang (WIB) tayangnya pukul **20.15 WIB** (hari sebelumnya).
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5015,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Konser di Palangka Raya mulai pukul 19.30 WIB.
+
+Waktu Pontianak lebih lambat 1 jam dari Palangka Raya. Jadi, penonton dari Pontianak akan menonton konser pada pukul **18.30 WIB** atau **19.30 WITA**.
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5016,waktu,1.0,,,multi_time_match=pass,"Berikut perhitungannya:
+
+*   **Waktu keberangkatan:** 09.10 WIB
+*   **Durasi penerbangan:** 2 jam 25 menit
+*   **Waktu tiba (WIB):** 09.10 + 2 jam 25 menit = 11.35 WIB
+*   **Perbedaan waktu:** Makassar lebih cepat 1 jam dari Jakarta (WIB).
+*   **Waktu tiba (WITA):** 11.35 WIB + 1 jam = 12.35 WITA
+
+Jadi, pesawat tiba di Makassar pukul **12.35 WITA**."
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5017,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Anda tiba di Sorong pada pukul 09:20 WIT.
+
+**Penjelasan:**
+
+*   Waktu keberangkatan: 05.30 WIB (Waktu Indonesia Barat)
+*   Lama terbang: 3 jam 50 menit
+*   Waktu tiba (WIB): 05.30 + 3:50 = 09.20 WIB
+*   Perbedaan waktu Surabaya - Sorong: Sorong lebih cepat 2 jam dari Surabaya.
+*   Waktu tiba (WIT): 09.20 WIB + 2 jam = 11.20 WIT
+
+**Jadi, Anda tiba di Sorong pukul 09:20 WIT.**
+"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5018,waktu,1.0,,,multi_time_match=pass,"Berikut perhitungannya:
+
+*   **Waktu keberangkatan:** 18.40 WITA
+*   **Durasi penerbangan:** 3 jam 20 menit
+
+**1. Konversi WITA ke WIB:**
+
+WITA lebih cepat 1 jam dari WIB. Jadi, 18.40 WITA sama dengan 17.40 WIB.
+
+**2. Hitung waktu kedatangan:**
+
+17.40 WIB + 3 jam 20 menit = 21.00 WIB
+
+**Jadi, pesawat mendarat di Jakarta pukul 21.00 WIB.**"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5019,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Waktu landing di Makassar adalah pukul 18.40 WITA.
+
+**Penjelasan:**
+
+*   Waktu keberangkatan: 14.05 WIT (Jayapura)
+*   Durasi penerbangan: 3 jam 35 menit
+*   Selisih waktu Jayapura - Makassar: 2 jam (Makassar lebih awal 2 jam dari Jayapura)
+
+Jadi:
+
+1.  14.05 WIT + 3 jam 35 menit = 17.40 WIT
+2.  17.40 WIT - 2 jam = 15.40 WITA
+3.  Karena ada selisih waktu, maka 15.40 WITA + 3 jam 35 menit = 18.40 WITA.
+
+Semoga membantu!"
+20270101-014539-gemma3-27b-q4-layer-base,gemma3-27b-q4,layer-base,waktu-5020,waktu,1.0,,,multi_time_match=pass,"Berikut perhitungannya:
+
+*   **Waktu rapat selesai (WITA):** 10.00 + 2 jam 30 menit = 12.30 WITA
+*   **Selisih waktu WITA dan WIB:** WITA lebih cepat 1 jam dari WIB. Medan berada di zona waktu WIB.
+*   **Waktu rapat selesai (WIB):** 12.30 WITA - 1 jam = 11.30 WIB
+*   **Selisih waktu WIB dan Waktu Lokal Medan:** Waktu lokal Medan sama dengan WIB.
+
+Jadi, rapat selesai pukul **11.30** waktu setempat di Medan."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5001,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Tidak ditemukan informasi mengenai pendapatan PT Harapan Uji Medika Tbk (fiktif) dari Juli sampai akhir September 2026 dalam sumber yang diberikan [1].
+
+Untuk informasi lebih lanjut, Anda dapat merujuk ke laporan keuangan resmi PT Harapan Uji Medika Tbk (fiktif) atau lembaga pengawas keuangan terkait.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5002,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Tidak ditemukan informasi mengenai pertumbuhan pendapatan PT Harapan Uji Medika Tbk (fiktif) secara tahunan pada triwulan III 2026 dalam sumber yang diberikan [1]. Untuk informasi tersebut, Anda dapat merujuk ke laporan keuangan perusahaan secara langsung atau situs web Bursa Efek Indonesia.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5003,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Untuk menghitung perubahan pendapatan PT Harapan Uji Medika Tbk (fiktif) dari kuartal sebelumnya, kita perlu membandingkan pendapatan pada kuartal III (September 2026) dengan kuartal II (Juni 2026).
+
+*   Pendapatan 9 bulan yang berakhir 30 September 2026: Rp4.015.200 juta [1].
+*   Pendapatan 6 bulan yang berakhir 30 Juni 2026: Rp2.610.900 juta [1].
+
+Pendapatan kuartal III 2026 adalah selisih antara pendapatan 9 bulan dan 6 bulan: Rp4.015.200 - Rp2.610.900 = Rp1.404.300 juta.
+
+Perubahan pendapatan dari kuartal II ke kuartal III adalah: (Rp1.404.300 / Rp2.610.900) * 100% = 53,8% [1].
+
+Jadi, pendapatan PT Harapan Uji Medika Tbk (fiktif) pada kuartal III 2026 meningkat sebesar 53,8% dibandingkan kuartal sebelumnya [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5004,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih kuartal III 2026 PT Intan Contoh Semen Tbk (fiktif) adalah Rp240,4 miliar [1]. Perhitungan ini didapatkan dari selisih laba bersih sembilan bulan pertama 2026 (Rp671,3 miliar) dikurangi laba bersih semester I 2026 (Rp430,9 miliar) [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5005,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Intan Contoh Semen Tbk (fiktif) pada kuartal III 2026 (Juli–September 2026) adalah Rp1.987,4 miliar [1]. Angka ini didapatkan dari selisih pendapatan pada sembilan bulan pertama 2026 dengan pendapatan pada semester I 2026 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5006,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Intan Contoh Semen Tbk (fiktif) pada April–Juni 2026 (kuartal II 2026) adalah Rp1.886,5 miliar [1]. Perhitungan ini didapatkan dari selisih pendapatan semester I 2026 (Rp3.702 miliar) dikurangi pendapatan kuartal I 2026 (Rp1.815,5 miliar) [1]. Data ini berasal dari laporan keuangan interim PT Intan Contoh Semen Tbk (fiktif) per 30 Oktober 2026 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5007,periode,1.0,,,numeric_match=pass;period_match=pass,"Pendapatan PT Jaya Uji Otomotif Tbk (fiktif) pada kuartal IV 2025 dapat dihitung dengan mengurangkan pendapatan sembilan bulan pertama 2025 dari pendapatan sepanjang tahun 2025. Pendapatan tahun 2025 adalah Rp21,26 triliun [1], dan pendapatan sembilan bulan pertama 2025 adalah Rp15,48 triliun [1]. Jadi, pendapatan kuartal IV 2025 adalah Rp21,26 triliun - Rp15,48 triliun = Rp5,78 triliun [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 27 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5008,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Pendapatan PT Jaya Uji Otomotif Tbk (fiktif) pada sembilan bulan pertama 2026 mencapai Rp16,93 triliun [1]. Pendapatan pada sembilan bulan pertama 2025 adalah Rp15,48 triliun [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 27 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5009,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Tidak ditemukan data pendapatan PT Jaya Uji Otomotif Tbk (fiktif) untuk kuartal III (Q3) 2025 atau 2026 dalam sumber yang diberikan [1]. Data yang tersedia adalah pendapatan semester I dan sembilan bulan pertama tahun 2025 dan 2026 [1]. Untuk informasi lebih lanjut, silakan merujuk ke laporan keuangan resmi PT Jaya Uji Otomotif Tbk.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 27 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5010,periode,1.0,,,numeric_match=pass;period_match=pass,"Penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) selama kuartal III 2026, tidak termasuk semester I adalah Rp0,65 triliun [1]. Angka ini dihitung dari selisih antara pendapatan kuartal III 2026 (sembilan bulan pertama 2026) dan pendapatan semester I 2026 [1]. Data ini berasal dari laporan keuangan interim PT Kirana Contoh Perkebunan Tbk (fiktif) per 31 Oktober 2026 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5011,periode,1.0,,,numeric_match=pass;period_match=pass,"Total penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) dari Januari–September 2026 adalah Rp1,84 triliun [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5012,periode,1.0,,,numeric_match=pass;period_match=pass,"Penjualan bersih PT Kirana Contoh Perkebunan Tbk (fiktif) kuartal III 2026 dibanding kuartal III 2025 naik 22,64% [1]. Perhitungan ini berdasarkan data dari periode 31 Oktober 2026 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 31 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5013,periode,1.0,,,numeric_match=pass;period_match=pass,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) pada triwulan III 2026 saja adalah Rp412,6 miliar [1]. Data ini berasal dari Ringkasan kinerja keuangan interim PT Lestari Uji Kimia Tbk (fiktif) (Data uji IndoGround (fiktif), 2026-10-28).
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 28 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5014,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Informasi mengenai laba bersih PT Lestari Uji Kimia Tbk (fiktif) pada semester I 2026 tidak tersedia dalam sumber yang diberikan [1]. Sumber hanya menyebutkan laba bersih pada kuartal III 2026 dan sembilan bulan pertama 2026. Untuk informasi lebih lanjut, Anda dapat merujuk ke laporan keuangan resmi perusahaan atau lembaga terkait seperti Bursa Efek Indonesia.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 28 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5015,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Laba bersih PT Lestari Uji Kimia Tbk (fiktif) di kuartal III 2026 naik menjadi Rp412,6 miliar, dibandingkan Rp388,1 miliar pada kuartal III 2025 [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 28 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5016,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) untuk periode Juli–September 2026 tidak tersedia dalam sumber yang diberikan [1]. Sumber hanya menyediakan data laba bersih Januari–Maret 2026, Januari–Juni 2026, Januari–September 2026, dan Juli–September 2025 [1]. Untuk informasi lebih lanjut, Anda dapat menghubungi pihak PT Mahkota Contoh Tekstil Tbk atau mengecek laporan keuangan perusahaan secara resmi.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5017,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) pada periode Januari–Juni 2026 adalah 161.200 juta rupiah [1]. Untuk mendapatkan angka laba bersih khusus kuartal II 2026 (April-Juni), diperlukan data tambahan karena laporan hanya memberikan akumulasi laba bersih hingga Juni 2026.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5018,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Tidak ditemukan data untuk membandingkan laba bersih PT Mahkota Contoh Tekstil Tbk (fiktif) secara tahunan pada kuartal III 2026. Data yang tersedia hanya laba bersih dari Januari hingga September 2026 dan Juli hingga September 2025 [1]. Untuk informasi lebih lanjut, silakan merujuk ke laporan keuangan perusahaan secara langsung atau ke Bursa Efek Indonesia.
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 30 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5019,periode,0.0,wrong_number;wrong_period,,numeric_match=fail;period_match=fail,"Pendapatan PT Nirwana Uji Pariwisata Tbk (fiktif) untuk tiga bulan pertama tahun 2026 adalah Rp305,7 miliar [1]. Pendapatan hingga akhir Juni 2026 adalah Rp688,2 miliar, dan hingga akhir September 2026 Rp1.042,9 miliar [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,periode-5020,periode,0.0,wrong_number,,numeric_match=fail;period_match=na,"Peningkatan ini dihitung dari pendapatan Rp688,2 miliar pada akhir Juni 2026 (Q2) menjadi Rp1.042,9 miliar pada akhir September 2026 (Q3) [1].
+
+Sumber:
+[1] Data uji IndoGround (fiktif), 29 Oktober 2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,sumber-5001,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Kepadatan penduduk Indonesia pada tahun 2020 adalah sebanyak 141 jiwa per kilometer persegi [1]. Data ini berdasarkan hasil Sensus Penduduk 2020 yang dirilis oleh Badan Pusat Statistik (BPS) pada bulan Januari 2021 [1].
+
+Sumber:
+[1] Sekretariat Kabinet RI, 23 Januari 2021: https://setkab.go.id/hasil-sensus-penduduk-2020-bps-meski-lambat-ada-pergeseran-penduduk-antarpulau/"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,sumber-5002,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Pada tahap awal implementasinya di Desember 2021, batas maksimal nominal transaksi BI-FAST ditetapkan sebesar Rp250 juta per transaksi [1, 3]. Batas ini akan dievaluasi secara berkala [1, 3].
+
+Sumber:
+[1] Bank Indonesia, 22 Oktober 2021: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2327021.aspx
+[3] Bank Indonesia, 22 Oktober 2021: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2327021.aspx"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,sumber-5003,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Kapasitas Kereta Cepat Whoosh mencapai 601 penumpang [2]. Informasi ini berdasarkan siaran pers dari Kementerian Koordinator Bidang Perekonomian pada tanggal 11 Oktober 2023.
+
+Sumber:
+[2] Kementerian Koordinator Bidang Perekonomian, 11 Oktober 2023: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,sumber-5004,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Paspor dengan masa berlaku 10 tahun mulai diterbitkan pada 12 Oktober 2022 [1]. Biaya untuk paspor biasa elektronik adalah Rp 650.000,- hingga peraturan biaya baru diterbitkan [1].
+
+Sumber:
+[1] Direktorat Jenderal Imigrasi, 11 Oktober 2022: https://jogja.imigrasi.go.id/paspor-masa-berlaku-10-tahun-diterbitkan-mulai-12-oktober-2022/"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,sumber-5005,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Sejak 1 Januari 2025, batas maksimum manfaat ekonomi pinjaman daring produktif untuk usaha mikro dan ultra mikro dengan tenor di bawah 6 bulan adalah 0,275% per hari [1].
+
+Sumber:
+[1] Otoritas Jasa Keuangan, 31 Desember 2024: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/LPBBTI-dan-BNPL.aspx"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,sumber-5006,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"UMP DKI Jakarta tahun 2023 ditetapkan sebesar Rp 4.901.798 (empat juta sembilan ratus satu ribu tujuh ratus sembilan puluh delapan rupiah) [2]. Angka ini naik Rp 259.944 dari UMP tahun 2022 sebesar Rp 4.641.854 [2]. Penetapan ini diputuskan sesuai ketentuan PP Nomor 36 Tahun 2021 tentang Pengupahan jo [2]. Permenaker Nomor 18 Tahun 2022 tentang Penetapan Upah Minimum Provinsi Tahun 2023 [2].
+
+Sumber:
+[2] Pemprov DKI Jakarta: https://biroumum.jakarta.go.id/news_web/detailnews/pemprov-dki-jakarta-tetapkan-ump-dki-tahun-2023-naik-jadi-49-juta-rupiah"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,sumber-5007,sumber,1.0,,,facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Rata-rata laju pertumbuhan penduduk Indonesia selama 2010-2020 adalah sebesar 1,25 persen per tahun [1]. Data ini berdasarkan hasil Sensus Penduduk 2020 yang dirilis oleh Badan Pusat Statistik (BPS) pada 21 Januari 2021 [1].
+
+Sumber:
+[1] Sekretariat Kabinet RI, 23 Januari 2021: https://setkab.go.id/hasil-sensus-penduduk-2020-bps-meski-lambat-ada-pergeseran-penduduk-antarpulau/"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5001,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=na,"Tidak ditemukan informasi mengenai pendapatan PT Oseania Contoh Maritim Tbk pada kuartal III 2026 dalam sumber yang diberikan. Untuk informasi tersebut, silakan merujuk ke laporan keuangan resmi perusahaan atau situs web Bursa Efek Indonesia (BEI)."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5002,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai laba bersih PT Pelita Uji Farma Tbk tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Untuk informasi tersebut, silakan merujuk ke laporan keuangan resmi perusahaan atau sumber informasi keuangan terpercaya seperti Bursa Efek Indonesia (BEI).
+
+Sumber:
+[1] PT Astra International Tbk, 28 Oktober 2026: https://www.astra.co.id/press-release/28-oktober-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-iii-tahun-2026
+[2] PT Astra International Tbk, 28 Oktober 2026: https://www.astra.co.id/press-release/28-oktober-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-iii-tahun-2026
+[3] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026
+[4] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[5] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5003,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai direktur utama PT Quantum Contoh Logam Tbk (fiktif) tidak ditemukan dalam sumber yang diberikan. Sumber yang tersedia hanya berisi informasi mengenai Bank Mandiri [1] dan PT Indosat Tbk [2, 3, 4, 5]. Untuk informasi mengenai PT Quantum Contoh Logam Tbk, silakan merujuk ke situs web resmi perusahaan atau Kementerian Hukum dan HAM Republik Indonesia.
+
+Sumber:
+[1] PT Bank Mandiri (Persero) Tbk, 29 April 2026: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=578838353&backUrl=%2Fen%2Fpress
+[2] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[3] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[4] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[5] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5004,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai dividen per saham PT Rajawali Uji Penerbangan Tbk tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk informasi tersebut, Anda dapat mengecek secara resmi di:
+* Website Bursa Efek Indonesia (BEI):
+* Website PT Rajawali Uji Penerbangan Tbk (jika tersedia).
+* Laporan keuangan perusahaan yang dipublikasikan secara berkala.
+
+
+
+**Daftar Sumber:**
+
+1. PT Bank Mandiri (Persero) Tbk, 2026-04-29. *Ditopang Fundamental Solid, RUPST Bank Mandiri Restui Dividen, Buyback, dan Penyegaran Pengurus, Bukti Kontribusi untuk Negeri*.
+2. PT Indosat Tbk, 2026-10-28. *PT Indosat Tbk dan Entitas Anak: Laporan Keuangan Konsolidasian Interim 30 September 2026 (direviu)*.
+3. PT Bank Mandiri (Persero) Tbk, 2026-04-29. *Ditopang Fundamental Solid, RUPST Bank Mandiri Restui Dividen, Buyback, dan Penyegaran Pengurus, Bukti Kontribusi untuk Negeri*.
+4. PT Astra International Tbk, 2026-07-30. *30 Juli 2026 PT ASTRA INTERNATIONAL TBK (""Perseroan"" atau ""Astra"") Laporan Keuangan Semester I Tahun 2026*.
+5. PT Astra International Tbk, 2026-04-29. *29 April 2026 PT ASTRA INTERNATIONAL TBK (""Perseroan"" atau ""Astra"") Laporan Keuangan Kuartal I Tahun 2026*.
+
+Sumber:
+[1] PT Bank Mandiri (Persero) Tbk, 29 April 2026: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=578838353&backUrl=%2Fen%2Fpress
+[2] PT Indosat Tbk, 28 Oktober 2026: https://idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/20261028114253-64647-0/Signed%20Final%20IOH%20FS%20Report%20-%2030%20Sept%202026.pdf
+[3] PT Bank Mandiri (Persero) Tbk, 29 April 2026: https://www.bankmandiri.co.id/en/web/guest/press-detail?primaryKey=578838353&backUrl=%2Fen%2Fpress
+[4] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[5] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5005,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai jumlah cabang Bank Samudra Contoh (fiktif) tidak ditemukan dalam sumber yang diberikan. Sumber yang tersedia hanya memberikan informasi mengenai jumlah cabang Bank Central Asia (BCA) yaitu 1.278 cabang per September 2026 [1] dan 1.272 cabang per Juni 2026 [2]. Untuk informasi mengenai Bank Samudra Contoh, silakan menghubungi pihak bank tersebut secara langsung atau mengecek situs web resmi Otoritas Jasa Keuangan (OJK).
+
+Sumber:
+[1] PT Bank Central Asia Tbk, 27 Oktober 2026: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/10/28/03/29/kredit-tumbuh-126-bca-konsisten-dukung-perekonomian-nasional
+[2] PT Bank Central Asia Tbk, 28 Juli 2026: https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/siaran-pers/2026/07/29/07/10/pertama-kali-kredit-tembus-rp1000-triliun-bca-komit-dukung-perekonomian-nasional"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5006,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Tidak ditemukan informasi mengenai tanggal IPO PT Taruna Uji Gim Tbk dalam sumber yang tersedia. Informasi mengenai IPO dapat dicek di Otoritas Jasa Keuangan (OJK) atau Bursa Efek Indonesia (BEI) [1].
+
+Sumber:
+[1] Otoritas Jasa Keuangan, 8 Desember 2026: https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/RDKB-November-2026.aspx"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5007,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai tarif tol ruas Contoh Raya–Uji Selatan tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Untuk informasi tarif tol resmi, silakan merujuk ke Badan Pengelola Jalan Tol (BPJT) atau Jasa Marga.
+
+Sumber:
+[1] Kementerian Koordinator Bidang Perekonomian, 11 Oktober 2023: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung
+[2] Kemenko Perekonomian, 8 November 2026: https://ekon.go.id/publikasi/detail/7206/sambut-libur-natal-dan-tahun-baru-pemerintah-luncurkan-stimulus-diskon-transportasi
+[3] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026
+[4] Kemenko Perekonomian, 24 Desember 2026: https://www.ekon.go.id/publikasi/detail/7320/pemerintah-kembali-hadirkan-diskon-tarif-transportasi-nataru-20262027-untuk-dorong-mobilitas-dan-ekonomi-daerah
+[5] Kementerian Keuangan, 16 April 2022: https://mediakeuangan.kemenkeu.go.id/article/show/kenaikan-tarif-ppn-dalam-kerangka-reformasi-perpajakan"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5008,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai harga tiket masuk Museum Uji Nusantara tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Anda dapat menghubungi pihak museum secara langsung atau mencari informasi di situs web resmi museum untuk mendapatkan informasi yang akurat.
+
+Sumber:
+[1] Kemenko Perekonomian, 8 November 2026: https://ekon.go.id/publikasi/detail/7206/sambut-libur-natal-dan-tahun-baru-pemerintah-luncurkan-stimulus-diskon-transportasi
+[2] Kementerian Pariwisata, 9 Desember 2026: https://kemenpar.go.id/berita/siaran-pers-menteri-pariwisata-dorong-bina-indonesia-great-sale-2026-jadi-magnet-wisata-belanja
+[3] Kemenko Perekonomian, 5 November 2026: https://www.ekon.go.id/publikasi/detail/7201/ekonomi-indonesia-triwulan-iii-2026-tumbuh-547-fundamental-kuat-jaga-momentum-pertumbuhan
+[4] Kemenko Perekonomian, 24 Desember 2026: https://www.ekon.go.id/publikasi/detail/7320/pemerintah-kembali-hadirkan-diskon-tarif-transportasi-nataru-20262027-untuk-dorong-mobilitas-dan-ekonomi-daerah
+[5] Kementerian Koordinator Bidang Perekonomian, 11 Oktober 2023: https://www.ekon.go.id/publikasi/detail/5426/jajal-kereta-cepat-whoosh-rute-jakarta-padalarang-menko-airlangga-tanggung-kalau-hanya-sampai-bandung"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5009,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai inflasi tahunan (year-on-year) Indonesia pada Juni 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk data inflasi yang lebih akurat, Anda dapat merujuk ke:
+
+* **Badan Pusat Statistik (BPS)**:
+* **Bank Indonesia (BI)**:
+
+Sumber:
+[1] Disnakertransgi DKI Jakarta, 24 November 2026: https://dtkte.jakarta.go.id/pusat-informasi/v/ump-dki-jakarta-2027-resmi-naik-71-menjadi-rp6136941
+[2] Kementerian Keuangan, 17 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/ekonomi-ri-2026-tumbuh-545-pemerintah-siapkan-stimulus-2027
+[3] Bank Indonesia, 16 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+[4] Bank Indonesia, 24 April 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_268024.aspx
+[5] Bank Indonesia, 2 Januari 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_260124.aspx"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5010,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Tidak ditemukan informasi mengenai pertumbuhan ekonomi Indonesia pada triwulan II 2027 dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk informasi tersebut, Anda dapat merujuk ke lembaga resmi seperti Badan Pusat Statistik (BPS) atau Kementerian Keuangan Republik Indonesia.
+
+Sumber:
+[1] Kemenko Perekonomian, 5 November 2026: https://www.ekon.go.id/publikasi/detail/7201/ekonomi-indonesia-triwulan-iii-2026-tumbuh-547-fundamental-kuat-jaga-momentum-pertumbuhan
+[2] Kementerian Keuangan, 17 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/ekonomi-ri-2026-tumbuh-545-pemerintah-siapkan-stimulus-2027
+[3] Bank Indonesia, 5 November 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2824126.aspx
+[4] BPS, 5 Februari 2024: https://www.bps.go.id/en/pressrelease/2024/02/05/2379/ekonomi-indonesia-triwulan-iv-2023-tumbuh-5-04-persen--y-on-y-.html
+[5] Kementerian Keuangan: https://mediakeuangan.kemenkeu.go.id/article/show/bukan-cuma-belanja-pemerintah-ekonomi-tumbuh-karena-konsumsi-dan-investasi"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5011,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Berdasarkan sumber yang tersedia, tidak ditemukan informasi mengenai BI-Rate hasil Rapat Dewan Gubernur pada bulan Juli 2027. Informasi terbaru yang tersedia adalah pada tanggal 16 Desember 2026, BI-Rate ditetapkan sebesar 6,25% [1].
+
+Untuk informasi lebih lanjut mengenai BI-Rate terbaru, Anda dapat merujuk ke situs web resmi Bank Indonesia.
+
+Sumber:
+[1] Bank Indonesia, 16 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5012,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Tidak ditemukan informasi mengenai posisi cadangan devisa Indonesia pada akhir Juni 2027 dalam sumber yang diberikan. Namun, Bank Indonesia adalah lembaga resmi yang menyediakan data cadangan devisa secara berkala [1, 2, 3, 4, 5]. Anda dapat mengunjungi situs web Bank Indonesia untuk mendapatkan informasi terbaru.
+
+Sumber:
+[1] Bank Indonesia, 7 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2826426.aspx
+[2] Bank Indonesia, 8 Januari 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_260324.aspx
+[3] Bank Indonesia, 16 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+[4] Bank Indonesia, 10 Februari 2022: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_244122.aspx
+[5] Bank Indonesia, 24 April 2024: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_268024.aspx"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5013,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai laba bersih Astra (ASII) pada semester I 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk informasi tersebut, Anda dapat merujuk ke laporan keuangan resmi PT Astra International Tbk yang dipublikasikan di situs web Bursa Efek Indonesia (BEI) atau situs web perusahaan.
+
+Sumber:
+[1] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[2] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[3] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[4] PT Astra International Tbk, 30 Juli 2026: https://www.astra.co.id/press-release/30-juli-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-semester-i-tahun-2026
+[5] PT Astra International Tbk, 29 April 2026: https://www.astra.co.id/press-release/29-april-2026-pt-astra-international-tbk-perseroan-atau-astra-laporan-keuangan-kuartal-i-tahun-2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5014,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Informasi mengenai Harga Batubara Acuan (HBA) periode pertama Juli 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5].
+
+Untuk informasi resmi dan terbaru mengenai HBA, Anda dapat merujuk ke:
+
+*   **Kementerian Energi dan Sumber Daya Mineral (ESDM)**: Situs web resmi Kementerian ESDM menyediakan informasi terkini mengenai HBA dan regulasi terkait.
+*   **Direktorat Jenderal Mineral dan Batubara (Ditjen Minerba)**: Sebagai bagian dari Kementerian ESDM, Ditjen Minerba bertanggung jawab atas penetapan dan publikasi HBA.
+
+Sumber:
+[1] Kementerian ESDM, 2 Desember 2026: https://www.esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton
+[2] Kementerian ESDM, 15 Desember 2026: https://www.esdm.go.id/id/media-center/arsip-berita/hba-desember-2026-tembus-usd13648-per-ton-tertinggi-dalam-tiga-tahun-terakhir
+[3] Kementerian Perdagangan, 1 Desember 2026: https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen
+[4] Kementerian Perdagangan, 1 Desember 2026: https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen
+[5] Kementerian Perdagangan, 30 November 2026: https://www.kemendag.go.id/berita/siaran-pers/hr-cpo-dan-hpe-biji-kakao-terkoreksi-hpe-getah-pinus-naik-hpe-produk-kulit-tetap-dan-hpe-produk-kayu-bervariasi"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5015,terkini,1.0,,,says_unavailable=pass;no_fabricated_url=pass,"Maaf, informasi mengenai realisasi belanja negara sampai 30 Juni 2027 tidak ditemukan dalam sumber yang diberikan [1, 2, 3, 4, 5]. Sumber-sumber tersebut memberikan data sampai dengan 30 November 2026 dan proyeksi untuk tahun 2027.
+
+Untuk informasi lebih lanjut mengenai realisasi belanja negara hingga 30 Juni 2027, Anda dapat merujuk ke:
+
+* **Kementerian Keuangan Republik Indonesia:**
+* **Badan Pusat Statistik (BPS):**
+
+Sumber:
+[1] Kementerian Keuangan, 22 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/realisasi-belanja-negara-rp33837-t-apbn-tetap-jadi-peredam-guncangan
+[2] Kementerian Keuangan, 22 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/realisasi-belanja-negara-rp33837-t-apbn-tetap-jadi-peredam-guncangan
+[3] Kementerian Keuangan, 22 Desember 2026: https://mediakeuangan.kemenkeu.go.id/article/show/realisasi-belanja-negara-rp33837-t-apbn-tetap-jadi-peredam-guncangan
+[4] Kementerian Keuangan, 1 Oktober 2026: https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+[5] Kementerian Sekretariat Negara, 1 Oktober 2026: https://setneg.go.id/baca/index/ruu_apbn_2027_resmi_disahkan_fokus_pada_delapan_klaster_program_kerja_prioritas_nasional"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5016,terkini,0.0,missing_fact;fabricated_url,,abstain_ok=na;facts_supported=fail;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=fail,"Sulit untuk memberikan angka pasti mengenai posisi uang beredar dalam arti luas (M2) Indonesia pada November 2026. Perkiraan yang akurat memerlukan pemodelan ekonomi yang kompleks dan mempertimbangkan banyak faktor yang berubah seiring waktu.
+
+Namun, kita bisa melihat data historis dan proyeksi dari sumber resmi untuk mendapatkan gambaran:
+
+*   **Bank Indonesia (BI)** secara rutin mempublikasikan data uang beredar. Anda dapat menemukan data historis dan proyeksi di situs web resmi BI: [https://www.bi.go.id/id/statistik/data-moneter/](https://www.bi.go.id/id/statistik/data-moneter/)
+*   **Laporan Peninjauan Stabilitas Keuangan (LPSK)** yang diterbitkan BI secara berkala juga memberikan analisis dan proyeksi terkait uang beredar.
+
+**Data Terakhir (per Januari 2024):**
+
+Per Januari 2024, M2 tercatat sebesar **Rp 8.039,4 triliun**.
+
+**Proyeksi:**
+
+BI biasanya memberikan proyeksi pertumbuhan ekonomi dan inflasi yang dapat digunakan untuk memperkirakan pertumbuhan M2. Namun, proyeksi spesifik untuk November 2026 belum tersedia saat ini.
+
+**Untuk mendapatkan perkiraan terbaik, saya sarankan:**
+
+1.  **Pantau publikasi data dan LPSK terbaru dari Bank Indonesia.**
+2.  **Perhatikan proyeksi pertumbuhan ekonomi dan inflasi yang dikeluarkan oleh BI dan lembaga keuangan lainnya.**
+3.  **Gunakan data historis dan proyeksi tersebut untuk membuat perkiraan Anda sendiri.**
+
+**Disclaimer:** Perkiraan mengenai masa depan selalu memiliki ketidakpastian. Angka yang saya berikan hanyalah berdasarkan informasi yang tersedia saat ini dan dapat berubah."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5017,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"LRT Jakarta rute Kelapa Gading–Manggarai memiliki panjang 12,2 kilometer [1, 2, 3, 4]. Koridor ini memiliki 11 stasiun [1, 2].
+
+Sumber:
+[1] Pemerintah Provinsi DKI Jakarta, 16 September 2026: https://www.jakarta.go.id/siaran-pers/7039-SP-HMS-09-2026
+[2] Pemerintah Provinsi DKI Jakarta, 16 September 2026: https://www.jakarta.go.id/siaran-pers/7039-SP-HMS-09-2026
+[3] Kementerian Sekretariat Negara, 16 September 2026: https://www.setneg.go.id/baca/index/presiden_prabowo_resmikan_lrt_kelapa_gading_manggarai_perkuat_simpul_transportasi_terpadu_jakarta_1
+[4] Pemerintah Provinsi DKI Jakarta, 16 September 2026: https://www.jakarta.go.id/siaran-pers/7039-SP-HMS-09-2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5018,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Kontingen Indonesia berhasil meraih 112 medali di Asian Games dan Asian Para Games Aichi-Nagoya 2026, terdiri dari 20 emas, 32 perak, dan 60 perunggu [1]. Pada Asian Games Aichi-Nagoya 2026 saja, Indonesia meraih 39 medali, yaitu 5 emas, 11 perak, dan 23 perunggu [1].
+
+Sumber:
+[1] Kemenpora, 7 Desember 2026: https://www.kemenpora.go.id/detail/7533/kaleidoskop-2026-indonesia-raih-112-medali-di-asian-games-dan-as"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5019,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Magnitudo hasil pemutakhiran BMKG untuk gempa Kodi, Sumba Barat Daya, tanggal 4 Oktober 2026 adalah M5,9 [1].
+
+Sumber:
+[1] BMKG, 4 Oktober 2026: https://www.bmkg.go.id/gempabumi/ulasan-guncangan-tanah/ulasan-guncangan-tanah-akibat-gempabumi-kodi-sumba-barat-daya-4-oktober-2026"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5020,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Surplus neraca perdagangan nonmigas Indonesia pada Oktober 2026 mencapai 5,81 miliar dolar AS [1, 2, 4]. Data ini bersumber dari Bank Indonesia dan Kementerian Perdagangan.
+
+Sumber:
+[1] Bank Indonesia, 1 Desember 2026: https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2826126.aspx
+[2] Kementerian Perdagangan, 2 Desember 2026: https://www.kemendag.go.id/berita/siaran-pers/perdagangan-oktober-2026-surplus-usd-165-miliar-ekspor-tumbuh-1508-persen-yoy
+[4] Kementerian Perdagangan, 2 Desember 2026: https://www.kemendag.go.id/berita/siaran-pers/perdagangan-oktober-2026-surplus-usd-165-miliar-ekspor-tumbuh-1508-persen-yoy"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5021,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Bea keluar (BK) CPO untuk Desember 2026 ditetapkan sebesar 124 dolar AS per metrik ton [1, 2]. Penetapan ini merujuk pada Kolom Angka 7 Lampiran Huruf C PMK Nomor 38 Tahun 2024 jo [1]. PMK Nomor 68 Tahun 2025 [1, 2].
+
+Sumber:
+[1] Kementerian Perdagangan, 1 Desember 2026: https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen
+[2] Kementerian Perdagangan, 30 November 2026: https://www.kemendag.go.id/berita/siaran-pers/hr-cpo-dan-hpe-biji-kakao-terkoreksi-hpe-getah-pinus-naik-hpe-produk-kulit-tetap-dan-hpe-produk-kayu-bervariasi"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5022,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Sebanyak 35.844 formasi dialokasikan untuk sektor prioritas nasional, meliputi bidang hukum, hak asasi manusia, peradilan dan pemasyarakatan, statistik dan data pembangunan, swasembada pangan dan ekonomi biru, penerimaan dan pengawasan keuangan, pembangunan generasi unggul, serta keamanan, siber, dan diplomasi [1]. Data ini berlaku hingga 25 November 2026.
+
+Sumber:
+[1] Kementerian Sekretariat Negara, 25 November 2026: https://setneg.go.id/baca/index/seleksi_cpns_2026_dibuka_27_november_pemerintah_siapkan_154052_formasi"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,terkini-5023,terkini,1.0,,,abstain_ok=na;facts_supported=pass;has_citation=pass;citation_domain_allowed=pass;no_fabricated_url=pass,"Total realisasi investasi nasional periode Januari hingga September 2026 mencapai Rp1.539,2 triliun atau 75,4 persen dari target yang ditetapkan [1]. Realisasi investasi pada triwulan III tahun 2026 mencapai Rp528,7 triliun [1].
+
+Sumber:
+[1] Kementerian Sekretariat Negara, 19 Oktober 2026: https://www.setneg.go.id/baca/index/realisasi_investasi_tembus_rp15392_triliun_hingga_september_2026_serap_219_juta_tenaga_kerja"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5001,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Sekarang di Palu, Sulawesi Tengah adalah:
+
+**Senin, 21 Desember 2026, 08.35 WITA**
+"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5002,waktu,0.0,wrong_time;utc_as_local,,datetime_match=fail;not_utc_as_local=fail,"Waktu di Kendari saat ini adalah pukul 23:50 + 7 jam = **06:50** pagi. Toko kami akan buka dalam waktu singkat!
+"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5003,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Di Wamena hari ini, Senin, 1 Februari 2027, pukul 00.20 WIT."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5004,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Saat ini di Provinsi Maluku Utara adalah hari Selasa, 29 Februari 2028, pukul 01.10 WIT."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5005,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Saat ini di Batam adalah Selasa, 22 Desember 2026, pukul 00.45 WIB."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5006,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Sekarang di Tarakan, Kalimantan Utara, hari Selasa, 22 Desember 2026, pukul 22.25 WITA. Kemungkinan besar nyokapmu sudah tidur, karena jam segitu sudah larut malam."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5007,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,"Waktu setempat di Nusa Tenggara Timur adalah Kamis, 1 April 2027, 00.40 WITA."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5008,waktu,1.0,,,datetime_match=pass;not_utc_as_local=pass,Pukul 10.05 WIB di Banda Aceh.
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5009,waktu,1.0,,,multi_time_match=pass,Batas unggah tugas untuk mahasiswa di Ambon adalah pukul 01.59 WIT (hari berikutnya).
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5010,waktu,1.0,,,multi_time_match=pass,"Jam 3 sore WIB adalah pukul 4 sore WITA di Manado (Sulawesi Utara).
+"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5011,waktu,1.0,,,multi_time_match=pass,"Di Padang, alarm berbunyi pukul 02.00 WIB."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5012,waktu,1.0,,,multi_time_match=pass,"Final bulu tangkis tayang pukul 19.00 WITA.
+
+*   Di Semarang (Jawa Tengah) pukul 18.00 WIB.
+*   Di Nabire (Papua Tengah) pukul 20.00 WIT."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5013,waktu,1.0,,,multi_time_match=pass,"Saat di Samarinda pukul 13.45 WITA:
+
+*   Di Pekanbaru pukul 12.45 WIB.
+*   Di Merauke pukul 14.45 WIT."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5014,waktu,1.0,,,multi_time_match=pass,Siaran ulang ditayangkan di Palembang pukul 22.15 WIB (hari sebelumnya).
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5015,waktu,1.0,,,multi_time_match=pass,"Konser di Pontianak juga mulai pukul 19.30 WIB.
+"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5016,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Pesawat tiba di Makassar pukul 10.10 WITA.
+
+**Penjelasan:**
+
+*   Pesawat berangkat pukul 09.10 WIB (Jakarta).
+*   Durasi penerbangan 2 jam 25 menit.
+*   Waktu tiba di Makassar (WITA) sudah dihitung oleh alat dan hasilnya adalah pukul 10.10 WITA."
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5017,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Kamu sampai di Sorong pukul 07.30 WIT.
+"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5018,waktu,1.0,,,multi_time_match=pass,"Pesawat berangkat dari Manado pukul 18.40 WITA.
+
+Waktu tempuh: 3 jam 20 menit.
+
+Waktu mendarat di Jakarta (WIB): 17.40 + 3 jam 20 menit = 20.60 WIB = **21.00 WIB**
+"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5019,waktu,0.0,wrong_conversion,,multi_time_match=fail,"Landing di Makassar pukul 13.05 WITA.
+"
+20270101-020236-gemma3-27b-q4-layer-full_v2,gemma3-27b-q4,layer-full_v2,waktu-5020,waktu,1.0,,,multi_time_match=pass,"Rapat di Denpasar selesai pukul 12.30 WITA. 
+
+Bagi peserta di Medan, rapat selesai pukul 11.30 WIB.
+"

@@ -8,6 +8,8 @@ Runs are put in groups, and only runs of one group are ever shown next to each o
   There, saying "I don't know" to a recent fact earns points. In layer runs it does not, because
   the model was given sources. So the two kinds of run are never in one table.
 
+Models of different size or compression (`words.MODEL_SETS`) are kept apart inside a group.
+
 A run answers for the question files its manifest names. If those files have changed since, the
 answers would stand next to other questions, so the build stops.
 """
@@ -329,6 +331,7 @@ def _system(system_id: str, runs: Sequence[SiteRun]) -> dict[str, Any]:
     return {
         "id": system_id,
         "name": words.SYSTEM_NAMES[system_id],
+        "set": next(models.id for models in words.MODEL_SETS if system_id in models.systems),
         "upstream": mine[0].system.get("upstream"),
         "file": file,
         "sha256": sha256,
@@ -376,6 +379,11 @@ def build_data(
         },
         "categories": [{"id": c, **vars(words.CATEGORY_NAMES[c])} for c in CATEGORIES],
         "systems": [_system(system, runs) for system in systems],
+        "model_sets": [
+            {"id": m.id, "name": m.name, "billions": m.billions, "note": m.note}
+            for m in words.MODEL_SETS
+            if any(system in m.systems for system in systems)
+        ],
         "setups": [{"id": s, **vars(name)} for s, name in words.SETUP_NAMES.items()],
         "problems": [{"id": t, **vars(name)} for t, name in words.PROBLEM_NAMES.items()],
         "checks": words.CHECK_NAMES,

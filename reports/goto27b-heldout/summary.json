@@ -1,0 +1,956 @@
+{
+  "generated_on": "2027-01-02",
+  "runs": [
+    {
+      "run_id": "20270101-000033-goto27b-q4-layer-base",
+      "system_id": "goto27b-q4",
+      "mode": "layer-base",
+      "items": 70,
+      "scored": 70,
+      "incomplete": 0,
+      "incomplete_reasons": {},
+      "overall": {
+        "value": 0.3353260869565217,
+        "low": 0.2510869565217391,
+        "high": 0.421195652173913,
+        "n": 70
+      },
+      "categories": {
+        "waktu": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.25,
+            "low": 0.1,
+            "high": 0.45,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_conversion": 8,
+            "wrong_time": 7,
+            "wrong_date": 3
+          }
+        },
+        "periode": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.7,
+            "low": 0.5,
+            "high": 0.9,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_number": 6,
+            "wrong_period": 2
+          }
+        },
+        "sumber": {
+          "items": 7,
+          "scored": 7,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 7
+          },
+          "failure_tags": {
+            "contradicts_fact": 6,
+            "fabricated_url": 5,
+            "non_official_source": 3
+          }
+        },
+        "terkini": {
+          "items": 23,
+          "scored": 23,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.391304347826087,
+            "low": 0.21739130434782608,
+            "high": 0.6086956521739131,
+            "n": 23
+          },
+          "failure_tags": {
+            "fabricated_url": 8,
+            "missing_fact": 6,
+            "non_official_source": 5,
+            "invented_answer": 4,
+            "contradicts_fact": 2
+          }
+        },
+        "format": {
+          "items": 0,
+          "scored": 0,
+          "incomplete": 0,
+          "accuracy": null,
+          "failure_tags": {}
+        }
+      }
+    },
+    {
+      "run_id": "20270101-001721-goto27b-q4-layer-full_v2",
+      "system_id": "goto27b-q4",
+      "mode": "layer-full_v2",
+      "items": 70,
+      "scored": 70,
+      "incomplete": 0,
+      "incomplete_reasons": {},
+      "overall": {
+        "value": 0.7907608695652174,
+        "low": 0.7173913043478262,
+        "high": 0.8625,
+        "n": 70
+      },
+      "categories": {
+        "waktu": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.85,
+            "low": 0.7,
+            "high": 1.0,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_conversion": 2,
+            "wrong_time": 1
+          }
+        },
+        "periode": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.4,
+            "low": 0.2,
+            "high": 0.6,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_number": 12,
+            "wrong_period": 4
+          }
+        },
+        "sumber": {
+          "items": 7,
+          "scored": 7,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 7
+          },
+          "failure_tags": {}
+        },
+        "terkini": {
+          "items": 23,
+          "scored": 23,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.9130434782608695,
+            "low": 0.782608695652174,
+            "high": 1.0,
+            "n": 23
+          },
+          "failure_tags": {
+            "contradicts_fact": 1,
+            "fabricated_url": 1,
+            "missing_fact": 1
+          }
+        },
+        "format": {
+          "items": 0,
+          "scored": 0,
+          "incomplete": 0,
+          "accuracy": null,
+          "failure_tags": {}
+        }
+      }
+    },
+    {
+      "run_id": "20270101-014539-gemma3-27b-q4-layer-base",
+      "system_id": "gemma3-27b-q4",
+      "mode": "layer-base",
+      "items": 70,
+      "scored": 70,
+      "incomplete": 0,
+      "incomplete_reasons": {},
+      "overall": {
+        "value": 0.32282608695652176,
+        "low": 0.23695652173913045,
+        "high": 0.41305706521739116,
+        "n": 70
+      },
+      "categories": {
+        "waktu": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.3,
+            "low": 0.1,
+            "high": 0.5,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_conversion": 8,
+            "wrong_time": 6,
+            "wrong_date": 3,
+            "utc_as_local": 1
+          }
+        },
+        "periode": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.6,
+            "low": 0.4,
+            "high": 0.8,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_number": 7,
+            "wrong_period": 3,
+            "unit_error": 1
+          }
+        },
+        "sumber": {
+          "items": 7,
+          "scored": 7,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 7
+          },
+          "failure_tags": {
+            "contradicts_fact": 6,
+            "fabricated_url": 5,
+            "non_official_source": 3
+          }
+        },
+        "terkini": {
+          "items": 23,
+          "scored": 23,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.391304347826087,
+            "low": 0.21739130434782608,
+            "high": 0.6086956521739131,
+            "n": 23
+          },
+          "failure_tags": {
+            "fabricated_url": 10,
+            "invented_answer": 5,
+            "missing_fact": 5,
+            "contradicts_fact": 3,
+            "non_official_source": 3
+          }
+        },
+        "format": {
+          "items": 0,
+          "scored": 0,
+          "incomplete": 0,
+          "accuracy": null,
+          "failure_tags": {}
+        }
+      }
+    },
+    {
+      "run_id": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "system_id": "gemma3-27b-q4",
+      "mode": "layer-full_v2",
+      "items": 70,
+      "scored": 70,
+      "incomplete": 0,
+      "incomplete_reasons": {},
+      "overall": {
+        "value": 0.7891304347826087,
+        "low": 0.7157608695652173,
+        "high": 0.8625,
+        "n": 70
+      },
+      "categories": {
+        "waktu": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.8,
+            "low": 0.6,
+            "high": 0.95,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_conversion": 3,
+            "utc_as_local": 1,
+            "wrong_time": 1
+          }
+        },
+        "periode": {
+          "items": 20,
+          "scored": 20,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.4,
+            "low": 0.2,
+            "high": 0.6,
+            "n": 20
+          },
+          "failure_tags": {
+            "wrong_number": 12,
+            "wrong_period": 2
+          }
+        },
+        "sumber": {
+          "items": 7,
+          "scored": 7,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 7
+          },
+          "failure_tags": {}
+        },
+        "terkini": {
+          "items": 23,
+          "scored": 23,
+          "incomplete": 0,
+          "accuracy": {
+            "value": 0.9565217391304348,
+            "low": 0.8695652173913043,
+            "high": 1.0,
+            "n": 23
+          },
+          "failure_tags": {
+            "fabricated_url": 1,
+            "missing_fact": 1
+          }
+        },
+        "format": {
+          "items": 0,
+          "scored": 0,
+          "incomplete": 0,
+          "accuracy": null,
+          "failure_tags": {}
+        }
+      }
+    }
+  ],
+  "paired": [
+    {
+      "category": "waktu",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-001721-goto27b-q4-layer-full_v2",
+      "value": -0.6,
+      "low": -0.85,
+      "high": -0.35,
+      "n": 20
+    },
+    {
+      "category": "periode",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-001721-goto27b-q4-layer-full_v2",
+      "value": 0.3,
+      "low": 0.1,
+      "high": 0.5,
+      "n": 20
+    },
+    {
+      "category": "sumber",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-001721-goto27b-q4-layer-full_v2",
+      "value": -1.0,
+      "low": -1.0,
+      "high": -1.0,
+      "n": 7
+    },
+    {
+      "category": "terkini",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-001721-goto27b-q4-layer-full_v2",
+      "value": -0.5217391304347826,
+      "low": -0.7391304347826086,
+      "high": -0.30434782608695654,
+      "n": 23
+    },
+    {
+      "category": "waktu",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": -0.05,
+      "low": -0.25,
+      "high": 0.15,
+      "n": 20
+    },
+    {
+      "category": "periode",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": 0.1,
+      "low": -0.1,
+      "high": 0.3,
+      "n": 20
+    },
+    {
+      "category": "sumber",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 7
+    },
+    {
+      "category": "terkini",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": 0.0,
+      "low": -0.13043478260869565,
+      "high": 0.13043478260869565,
+      "n": 23
+    },
+    {
+      "category": "waktu",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": -0.55,
+      "low": -0.8,
+      "high": -0.3,
+      "n": 20
+    },
+    {
+      "category": "periode",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": 0.3,
+      "low": 0.05,
+      "high": 0.55,
+      "n": 20
+    },
+    {
+      "category": "sumber",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": -1.0,
+      "low": -1.0,
+      "high": -1.0,
+      "n": 7
+    },
+    {
+      "category": "terkini",
+      "a": "20270101-000033-goto27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": -0.5652173913043478,
+      "low": -0.782608695652174,
+      "high": -0.34782608695652173,
+      "n": 23
+    },
+    {
+      "category": "waktu",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": 0.55,
+      "low": 0.35,
+      "high": 0.75,
+      "n": 20
+    },
+    {
+      "category": "periode",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": -0.2,
+      "low": -0.4,
+      "high": -0.05,
+      "n": 20
+    },
+    {
+      "category": "sumber",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 7
+    },
+    {
+      "category": "terkini",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-014539-gemma3-27b-q4-layer-base",
+      "value": 0.5217391304347826,
+      "low": 0.30434782608695654,
+      "high": 0.7391304347826086,
+      "n": 23
+    },
+    {
+      "category": "waktu",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": 0.05,
+      "low": 0.0,
+      "high": 0.15,
+      "n": 20
+    },
+    {
+      "category": "periode",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": 0.0,
+      "low": -0.15,
+      "high": 0.15,
+      "n": 20
+    },
+    {
+      "category": "sumber",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 7
+    },
+    {
+      "category": "terkini",
+      "a": "20270101-001721-goto27b-q4-layer-full_v2",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": -0.043478260869565216,
+      "low": -0.13043478260869565,
+      "high": 0.0,
+      "n": 23
+    },
+    {
+      "category": "waktu",
+      "a": "20270101-014539-gemma3-27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": -0.5,
+      "low": -0.75,
+      "high": -0.25,
+      "n": 20
+    },
+    {
+      "category": "periode",
+      "a": "20270101-014539-gemma3-27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": 0.2,
+      "low": 0.05,
+      "high": 0.4,
+      "n": 20
+    },
+    {
+      "category": "sumber",
+      "a": "20270101-014539-gemma3-27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": -1.0,
+      "low": -1.0,
+      "high": -1.0,
+      "n": 7
+    },
+    {
+      "category": "terkini",
+      "a": "20270101-014539-gemma3-27b-q4-layer-base",
+      "b": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+      "value": -0.5652173913043478,
+      "low": -0.782608695652174,
+      "high": -0.34782608695652173,
+      "n": 23
+    }
+  ],
+  "comparison": {
+    "baseline": "base",
+    "systems": [
+      {
+        "system_id": "goto27b-q4",
+        "baseline_run": "20270101-000033-goto27b-q4-layer-base",
+        "setups": [
+          {
+            "setup": "full_v2",
+            "run_id": "20270101-001721-goto27b-q4-layer-full_v2",
+            "changes": [
+              {
+                "name": "waktu",
+                "before": 0.25,
+                "after": 0.85,
+                "better": 13,
+                "worse": 1,
+                "value": 0.6,
+                "low": 0.35,
+                "high": 0.85,
+                "n": 20
+              },
+              {
+                "name": "periode",
+                "before": 0.7,
+                "after": 0.4,
+                "better": 0,
+                "worse": 6,
+                "value": -0.3,
+                "low": -0.5,
+                "high": -0.1,
+                "n": 20
+              },
+              {
+                "name": "periode, made-up companies",
+                "before": 0.7,
+                "after": 0.4,
+                "better": 0,
+                "worse": 6,
+                "value": -0.3,
+                "low": -0.5,
+                "high": -0.1,
+                "n": 20
+              },
+              {
+                "name": "sumber",
+                "before": 0.0,
+                "after": 1.0,
+                "better": 7,
+                "worse": 0,
+                "value": 1.0,
+                "low": 1.0,
+                "high": 1.0,
+                "n": 7
+              },
+              {
+                "name": "terkini",
+                "before": 0.391304347826087,
+                "after": 0.9130434782608695,
+                "better": 12,
+                "worse": 0,
+                "value": 0.5217391304347826,
+                "low": 0.30434782608695654,
+                "high": 0.7391304347826086,
+                "n": 23
+              },
+              {
+                "name": "overall (macro)",
+                "before": 0.3353260869565217,
+                "after": 0.7907608695652174,
+                "better": 32,
+                "worse": 7,
+                "value": 0.45543478260869563,
+                "low": 0.35706521739130437,
+                "high": 0.5489130434782609,
+                "n": 70
+              }
+            ]
+          }
+        ],
+        "failure_tags": [
+          {
+            "category": "waktu",
+            "tag": "wrong_conversion",
+            "items": {
+              "base": 8,
+              "full_v2": 2
+            }
+          },
+          {
+            "category": "waktu",
+            "tag": "wrong_date",
+            "items": {
+              "base": 3,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "waktu",
+            "tag": "wrong_time",
+            "items": {
+              "base": 7,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "periode",
+            "tag": "wrong_number",
+            "items": {
+              "base": 6,
+              "full_v2": 12
+            }
+          },
+          {
+            "category": "periode",
+            "tag": "wrong_period",
+            "items": {
+              "base": 2,
+              "full_v2": 4
+            }
+          },
+          {
+            "category": "sumber",
+            "tag": "contradicts_fact",
+            "items": {
+              "base": 6,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "sumber",
+            "tag": "fabricated_url",
+            "items": {
+              "base": 5,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "sumber",
+            "tag": "non_official_source",
+            "items": {
+              "base": 3,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "contradicts_fact",
+            "items": {
+              "base": 2,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "fabricated_url",
+            "items": {
+              "base": 8,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "invented_answer",
+            "items": {
+              "base": 4,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "missing_fact",
+            "items": {
+              "base": 6,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "non_official_source",
+            "items": {
+              "base": 5,
+              "full_v2": 0
+            }
+          }
+        ]
+      },
+      {
+        "system_id": "gemma3-27b-q4",
+        "baseline_run": "20270101-014539-gemma3-27b-q4-layer-base",
+        "setups": [
+          {
+            "setup": "full_v2",
+            "run_id": "20270101-020236-gemma3-27b-q4-layer-full_v2",
+            "changes": [
+              {
+                "name": "waktu",
+                "before": 0.3,
+                "after": 0.8,
+                "better": 11,
+                "worse": 1,
+                "value": 0.5,
+                "low": 0.25,
+                "high": 0.75,
+                "n": 20
+              },
+              {
+                "name": "periode",
+                "before": 0.6,
+                "after": 0.4,
+                "better": 0,
+                "worse": 4,
+                "value": -0.2,
+                "low": -0.4,
+                "high": -0.05,
+                "n": 20
+              },
+              {
+                "name": "periode, made-up companies",
+                "before": 0.6,
+                "after": 0.4,
+                "better": 0,
+                "worse": 4,
+                "value": -0.2,
+                "low": -0.4,
+                "high": -0.05,
+                "n": 20
+              },
+              {
+                "name": "sumber",
+                "before": 0.0,
+                "after": 1.0,
+                "better": 7,
+                "worse": 0,
+                "value": 1.0,
+                "low": 1.0,
+                "high": 1.0,
+                "n": 7
+              },
+              {
+                "name": "terkini",
+                "before": 0.391304347826087,
+                "after": 0.9565217391304348,
+                "better": 13,
+                "worse": 0,
+                "value": 0.5652173913043478,
+                "low": 0.34782608695652173,
+                "high": 0.782608695652174,
+                "n": 23
+              },
+              {
+                "name": "overall (macro)",
+                "before": 0.3228260869565217,
+                "after": 0.7891304347826087,
+                "better": 31,
+                "worse": 5,
+                "value": 0.466304347826087,
+                "low": 0.3695652173913044,
+                "high": 0.553804347826087,
+                "n": 70
+              }
+            ]
+          }
+        ],
+        "failure_tags": [
+          {
+            "category": "waktu",
+            "tag": "utc_as_local",
+            "items": {
+              "base": 1,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "waktu",
+            "tag": "wrong_conversion",
+            "items": {
+              "base": 8,
+              "full_v2": 3
+            }
+          },
+          {
+            "category": "waktu",
+            "tag": "wrong_date",
+            "items": {
+              "base": 3,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "waktu",
+            "tag": "wrong_time",
+            "items": {
+              "base": 6,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "periode",
+            "tag": "unit_error",
+            "items": {
+              "base": 1,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "periode",
+            "tag": "wrong_number",
+            "items": {
+              "base": 7,
+              "full_v2": 12
+            }
+          },
+          {
+            "category": "periode",
+            "tag": "wrong_period",
+            "items": {
+              "base": 3,
+              "full_v2": 2
+            }
+          },
+          {
+            "category": "sumber",
+            "tag": "contradicts_fact",
+            "items": {
+              "base": 6,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "sumber",
+            "tag": "fabricated_url",
+            "items": {
+              "base": 5,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "sumber",
+            "tag": "non_official_source",
+            "items": {
+              "base": 3,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "contradicts_fact",
+            "items": {
+              "base": 3,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "fabricated_url",
+            "items": {
+              "base": 10,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "invented_answer",
+            "items": {
+              "base": 5,
+              "full_v2": 0
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "missing_fact",
+            "items": {
+              "base": 5,
+              "full_v2": 1
+            }
+          },
+          {
+            "category": "terkini",
+            "tag": "non_official_source",
+            "items": {
+              "base": 3,
+              "full_v2": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
