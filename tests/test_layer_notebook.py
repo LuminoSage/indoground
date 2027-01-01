@@ -62,7 +62,7 @@ def test_parameters_name_real_configs_and_a_short_trial() -> None:
     assert all((LAYERS_DIR / f"{s}.yaml").is_file() for names in setups.values() for s in names)
     assert all((REPO_ROOT / folder).is_dir() for folder in setups)
     assert parameters["EMBEDDER"] == INDEX_EMBEDDER
-    assert parameters["TRIAL"] == 3
+    assert parameters["TRIAL"] == 3 and parameters["CATEGORY"] is None
     assert re.fullmatch(r"[0-9a-f]{64}", parameters["PASSAGES_SHA256"])
 
 
@@ -218,6 +218,13 @@ def test_checker_trial_keeps_its_scores(tmp_path: Path) -> None:
         assert command.startswith("CUDA_VISIBLE_DEVICES= uv run --frozen --extra layer ")
 
 
+def test_every_setup_with_a_checker_is_tried_first(tmp_path: Path) -> None:
+    kaggle = FakeKaggle(tmp_path)
+    kaggle.run("checker", SETUPS={HELDOUT: ["base", "full_v3"], KNOWN: ["full_v3"]})
+    (command,) = kaggle.commands
+    assert "--layer configs/layer/full_v3.yaml" in command
+
+
 # --- The run loop ---------------------------------------------------------------------------
 
 
@@ -267,6 +274,22 @@ def test_known_questions_are_compared_with_the_published_answers(tmp_path: Path)
     ]
 
 
+def test_one_category_of_the_known_questions(tmp_path: Path) -> None:
+    """The trial of layer 0.3: company questions only, next to the published answers of 0.2."""
+    kaggle = FakeKaggle(tmp_path)
+    for name in ("v0.2-layer/1-goto27b_q4-layer-base", "v0.2-layer-27b/2-goto27b_q4-layer-full_v2"):
+        (kaggle.repo / "results" / name).mkdir(parents=True)
+    setups = {HELDOUT: ["full_v3"], KNOWN: ["full_v3"]}
+    kaggle.run("run", TRIAL=None, CATEGORY="periode", SYSTEMS=["goto27b_q4"], SETUPS=setups)
+    assert [c.split("--items ")[1] for c in kaggle.gens()] == [
+        f"{HELDOUT} --category periode",
+        f"{KNOWN} --category periode",
+    ]
+    (same,) = [c.split(" runs same ")[1] for c in kaggle.commands if " runs same " in c]
+    earlier = "results/v0.2-layer-27b/2-goto27b_q4-layer-full_v2"
+    assert same == f"goto27b_q4-full_v3-items {earlier}"
+
+
 def test_errors_get_one_resume_pass_and_then_fail(tmp_path: Path) -> None:
     one = {"SYSTEMS": ["gemma2_9b_q8"], "SETUPS": {KNOWN: ["base"]}}
     (tmp_path / "a").mkdir()
@@ -291,3 +314,5 @@ def test_published_runs_have_the_names_the_notebook_looks_for() -> None:
             "context",
         ]
         assert sum(n.endswith(f"-{system_id}-layer-full") for n in layer) == 1
+    newer = [p.name for p in (REPO_ROOT / "results").glob("v0.2-layer*/*-layer-full_v2")]
+    assert len(newer) == 10  # five models, on both sets of questions

@@ -498,6 +498,34 @@ replies of saved runs, with no language model. It never guesses: an answer whose
 asked again for a new reason, is listed and left open. `--wrong-figures` changes one figure at a time in the sentences
 that were kept and counts how many the figure test still lets through.
 
+### Layer 0.3
+
+`configs/layer/full_v3.yaml` is `full_v2` plus two switches, both about company reports. They are off by default, so
+0.1 and 0.2 stay what they are. Only a question with the intent `finance` can get another prompt.
+
+- `report_reader` replaces the calculator of step 4:
+  - `report_periods.py` knows more names for a period ("dari awal tahun sampai September", "tiga bulan pertama").
+  - `reports.py` reads more styles of report: a unit in the heading, columns, lists, an amount before its period, a
+    measure named one sentence earlier. Each amount is the company's own total, something else (a segment, a target,
+    another measure, a difference), or not clear. What is not clear is counted, never guessed.
+  - `sums.py` treats a period as a sum of quarters and looks for any sum or difference of stated periods that gives
+    the one asked for. Two ways that disagree by more than rounding give no answer.
+  - There are three outcomes (`report_answer.py`). *Solved*: the working goes into the prompt, and the answer must
+    give the result with the right direction of a change. *Gap*: every amount was read and they do not settle the
+    question, so the answer must say that and give no figure that is not in the report. A report from the library is
+    never a gap, because the search shows only some of its passages. *Open*: something was not
+    clear. The prompt then asks for a sum with its figures instead of a quick "tidak ditemukan", and the figure test
+    accepts a worked-out figure as part of the next sum.
+  - When the second attempt still misses a solved figure or a gap, the layer answers in its own words. The trace says
+    so (`own_words`), and results report how often it happened.
+- `second_reader` (`second_reader.py`, `prompts/reader.txt`): when the outcome is open, the model is asked once to
+  copy the figures, one per line, each with a word-for-word quote. It is never asked to calculate. A line counts only
+  if the quote is in the report and holds that amount, that measure and that period; then code tries again. The reply
+  is kept in the trace only for a question's own documents, because it quotes the report.
+
+Layer 0.3 was developed on the 20 known company questions, the first set and made-up texts. It may not be run on
+`data/heldout_companies/` before it is frozen.
+
 ## 12. Corpus
 
 - Sources are listed in `configs/corpus.yaml`: `id`, `title`, `publisher`, `url`, `type` (pdf, html, json), `fetch`
@@ -612,7 +640,8 @@ keywords only), stops if a question is still a draft, and runs `verifier-trial`.
 with `corpus embed`. `SETUPS` names the setups per folder of questions: `base`, `full` and `full_v2` for
 `data/heldout`, `full_v2` for `data/items`. Then per system: pull, `sanity`, and per setup `gen --mode layer` and
 `runs pack`; on `data/items` also `runs same` against the published runs. `TRIAL` asks the first system a few
-questions per category of `data/items`, never a held-out one; `None` runs everything. The NLI model runs on the CPU:
+questions per category of `data/items`, never a held-out one; `None` runs everything. `CATEGORY` asks one category
+only: the trial of layer 0.3 asks the known `periode` questions. The NLI model runs on the CPU:
 the graphics memory stays free for the language model, and the pinned PyTorch no longer supports the P100.
 
 `notebooks/kaggle_score.ipynb` scores those runs without a paid API key. It must be imported into a notebook made
@@ -661,12 +690,12 @@ indoground/
     publish.py  hub.py
     gen/        (item generators: waktu.py, format.py, periode_synthetic.py, heldout.py, heldout_companies.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
-    prompts/    (closed.txt, context.txt, layer.txt, router.txt, extractor.txt, judge.txt)
+    prompts/    (closed.txt, context.txt, layer.txt, reader.txt, router.txt, extractor.txt, judge.txt)
     runner.py
     checks/     (registry.py, time.py, numbers.py, math.py, format.py, citations.py, facts.py, abstain.py)
     layer/      (router.py, clock.py, retrieval.py, period.py, verifier.py, formatter.py, pipeline.py, config.py,
-                 passages.py, sentences.py, evidence.py, number_words.py, company_search.py, trial.py, replay.py,
-                 cli.py)
+                 passages.py, sentences.py, evidence.py, number_words.py, company_search.py, report_periods.py,
+                 reports.py, sums.py, second_reader.py, report_answer.py, trial.py, replay.py, cli.py)
     corpus/     (cli.py, sources.py, fetch.py, extract.py, chunk.py, build.py, embed.py, index.py, evaluate.py)
     site/       (build.py, data.py, trace.py, words.py, templates/)
   tests/  (test_*.py, fixtures/)

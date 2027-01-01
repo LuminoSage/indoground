@@ -14,7 +14,7 @@ calculation, and the model answers from the passages alone.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Literal
@@ -116,12 +116,16 @@ def _quarter_before(period: PeriodKey) -> PeriodKey | None:
     return (f"Q{number - 1}", year) if number > 1 else ("Q4", year - 1)
 
 
-def read_request(question: str) -> PeriodRequest | None:
+def read_request(
+    question: str,
+    periods_in: Callable[[str], list[ParsedPeriod]] = find_periods,
+    metric_of: Callable[[str], str | None] = _metric_of,
+) -> PeriodRequest | None:
     """The measure and period asked for, and the period to compare with. None when either is
     missing: "bukan yang sembilan bulan" names a period the user does not want."""
     text = _NEGATED.sub(" ", normalize_text(question))
-    metric = _metric_of(text)
-    named = find_periods(text)
+    metric = metric_of(text)
+    named = periods_in(text)
     years = [p.year for p in named if p.year]
     if metric is None or not named or not years:
         return None
@@ -177,6 +181,12 @@ def company_of(passage: Passage) -> str:
     named = _LISTED_COMPANY.search(passage.title)
     company = named[1] if named else passage.publisher
     return " ".join(w for w in re.findall(r"[a-z0-9]+", company.lower()) if w not in _LEGAL)
+
+
+def company_words(passage: Passage) -> set[str]:
+    """The words of the company's name and its initials: "BCA" is Bank Central Asia."""
+    name = company_of(passage)
+    return _words(name) | {_initials(name)}
 
 
 def company_match(question: str, company: str) -> int:
@@ -243,8 +253,7 @@ def _blank(text: str, spans: Iterable[tuple[int, int]]) -> str:
 
 
 def read_figures(passage: Passage) -> list[Figure]:
-    name = company_of(passage)
-    company = _words(name) | {_initials(name)}
+    company = company_words(passage)
     figures = []
     for sentence in split_sentences(normalize_text(passage.text)):
         text = sentence.text
@@ -380,6 +389,16 @@ def _working(metric: str, amount: Amount) -> str:
     )
 
 
+def own_passages(question: str, passages: Sequence[Passage]) -> list[Passage]:
+    """The passages of one company only: the one whose name fits the question best."""
+    matches = {name: company_match(question, name) for name in map(company_of, passages)}
+    best = max(matches.values(), default=0)
+    names = [name for name, score in matches.items() if score == best]
+    if best == 0 or len(names) != 1:
+        return []
+    return [p for p in passages if company_of(p) == names[0]]
+
+
 def calculate(
     question: str, passages: Sequence[Passage], request: PeriodRequest | None = None
 ) -> Calculation | None:
@@ -387,13 +406,7 @@ def calculate(
     request = request or read_request(question)
     if request is None:
         return None
-    # One company only: the one whose name fits the question best.
-    matches = {name: company_match(question, name) for name in map(company_of, passages)}
-    best = max(matches.values(), default=0)
-    names = [name for name, score in matches.items() if score == best]
-    if best == 0 or len(names) != 1:
-        return None
-    own = [p for p in passages if company_of(p) == names[0]]
+    own = own_passages(question, passages)
     known = totals((f for p in own for f in read_figures(p)), request.metric)
     amount = _amount(known, request.period)
     if amount is None:

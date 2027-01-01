@@ -1,0 +1,14 @@
+# Layer 0.3: layer 0.2 with a better reader for company reports (SPEC 11, steps 4 and 6).
+layer:
+  clock: true
+  retrieval: true
+  period_guard: true
+  verifier: true
+  formatter: true
+  top_k: 5
+  max_retries: 1
+  evidence: true
+  company_search: true
+  stop_at_sources: true
+  report_reader: true     # more styles of report, sums in any direction, proven gaps
+  second_reader: true     # the model copies figures that code could not read; code proves them

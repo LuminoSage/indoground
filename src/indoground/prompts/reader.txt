@@ -1,0 +1,11 @@
+Salin angka keuangan dari laporan di bawah. Jangan menghitung dan jangan menjawab pertanyaan.
+
+Yang dicari: {metric} seluruh perusahaan. Jangan salin angka segmen, target, atau ukuran lain.
+Tulis satu baris untuk setiap angka, dengan tiga bagian yang dipisah tanda |:
+periode | angka dengan satuannya | kutipan dari laporan, kata demi kata
+Contoh bentuknya:
+semester I 2019 | Rp7,3 triliun | {metric} semester I 2019 sebesar Rp7,3 triliun
+Jika laporan tidak memuat {metric} seluruh perusahaan, tulis: TIDAK ADA
+
+Laporan:
+{report}

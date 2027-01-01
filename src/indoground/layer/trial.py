@@ -17,6 +17,7 @@ from typing import Any
 
 from indoground.checks.facts import key_facts
 from indoground.layer.pipeline import LayerInput, LayerPipeline, Messages
+from indoground.layer.second_reader import READER_TOKENS
 from indoground.layer.verifier import Decision
 from indoground.models.base import ChatResult
 from indoground.schema import Item
@@ -47,6 +48,8 @@ class Trial:
 
 
 def _no_model(messages: Messages, max_tokens: int, *more: Any) -> ChatResult:
+    if max_tokens == READER_TOKENS:  # the second reader: no lines, so the question stays open
+        return ChatResult("", None, None, 0)
     raise ValueError("the trial asks no language model, but the router needed one")
 
 

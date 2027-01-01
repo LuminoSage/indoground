@@ -78,6 +78,7 @@ SETUP_NAMES: dict[str, Name] = {
     "retrieval_verifier": Name("Search and checker", "Official pages, and a check of each figure."),
     "full": Name("Layer 0.1", "Clock, search, period calculator, checker and formatter."),
     "full_v2": Name("Layer 0.2", "Layer 0.1 with the faults of its first runs repaired."),
+    "full_v3": Name("Layer 0.3", "Layer 0.2 with a better reader for company reports."),
 }
 
 PROBLEM_NAMES: dict[str, Name] = {

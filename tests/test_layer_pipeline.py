@@ -35,7 +35,7 @@ def system_of(messages: list[dict[str, str]]) -> str:
 # --- Setups ---------------------------------------------------------------------------------
 
 
-def test_the_six_setups() -> None:
+def test_the_seven_setups() -> None:
     stages = ("clock", "retrieval", "period_guard", "verifier", "formatter")
     setups = {p.stem: load_layer_config(p) for p in LAYERS_DIR.glob("*.yaml")}
     on = {name: [s for s in stages if getattr(c, s)] for name, c in setups.items()}
@@ -46,10 +46,13 @@ def test_the_six_setups() -> None:
         "retrieval_verifier": ["retrieval", "verifier"],
         "full": list(stages),
         "full_v2": list(stages),
+        "full_v3": list(stages),
     }
-    newer = ("evidence", "company_search", "stop_at_sources")
-    assert {name for name, c in setups.items() if any(getattr(c, n) for n in newer)} == {"full_v2"}
-    assert all(getattr(setups["full_v2"], n) for n in newer)
+    second = ("evidence", "company_search", "stop_at_sources")
+    third = ("report_reader", "second_reader")
+    for parts, users in ((second, {"full_v2", "full_v3"}), (third, {"full_v3"})):
+        assert {n for n, c in setups.items() if any(getattr(c, part) for part in parts)} == users
+        assert all(getattr(setups[user], part) for user in users for part in parts)
     assert {(c.top_k, c.max_retries) for c in setups.values()} == {(5, 1)}
 
 

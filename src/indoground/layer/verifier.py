@@ -260,6 +260,7 @@ class Verifier:
     nli: NliModel
     settings: NliSettings
     evidence: bool = False  # layer 0.2: look figures up with `evidence.py`, and correct the marks
+    chains: bool = False  # layer 0.3: a figure that was worked out can be used in the next sum
 
     def _contradicted(self, claim: str, sources: list[Passage]) -> tuple[bool, NliScore | None]:
         words = set(_WORD.findall(claim.lower()))
@@ -297,7 +298,14 @@ class Verifier:
                 in_sources = _Known.of(p.text for p in sources)
                 outside = [n for n in figures(sentence.text) if not in_sources.has(n)]
             better = marks if marks != citations else None
-            unknown = [n for n in outside if not (allowed.has(n) or _worked_out(n, shown))]
+            unknown = []
+            for number in outside:
+                if allowed.has(number):
+                    continue
+                if not _worked_out(number, shown):
+                    unknown.append(number)
+                elif self.chains:
+                    shown.append(number)
             if unknown:
                 names = ", ".join(dict.fromkeys(n.text.strip() for n in unknown))
                 decisions.append(Decision(claim, citations, False, "number", names))

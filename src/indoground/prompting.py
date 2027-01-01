@@ -94,13 +94,18 @@ def layer_system_text(
     clock: Sequence[str] = (),
     calculation: Sequence[str] = (),
     sources: Sequence[str] | None = None,
+    gap: Sequence[str] = (),
+    unsettled: bool = False,
 ) -> str:
     """The layer prompt. Lines tagged `[clock]`, `[sources]`, ... stay only when that part exists;
-    `sources=[]` means the search ran and found nothing."""
+    `sources=[]` means the search ran and found nothing. `gap` is what the reports do say when they
+    do not give the figure; `unsettled` asks the model to work out a figure from the reports."""
     tags = {"now"} if item.now_utc is not None and not clock else set()
     tags |= {"clock"} if clock else set()
     tags |= {"calculation"} if calculation else set()
     tags |= {"sources" if sources else "nothing"} if sources is not None else set()
+    if sources:
+        tags |= {"gap"} if gap else {"open"} if unsettled else {"plain"}
     lines = []
     for line in _template("layer").splitlines():
         tag = _TAG.match(line)
@@ -114,6 +119,7 @@ def layer_system_text(
         channel_line=CHANNEL_LINES[item.channel],
         clock="\n".join(clock),
         calculation="\n".join(calculation),
+        gap="\n".join(gap),
         sources="\n\n".join(sources or ()),
     ).strip()
 

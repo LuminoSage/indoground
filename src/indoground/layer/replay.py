@@ -19,6 +19,7 @@ from typing import Any, Literal
 
 from indoground.layer.evidence import figures, readable
 from indoground.layer.pipeline import (
+    ROUTER_TOKENS,
     LayerInput,
     LayerPipeline,
     Messages,
@@ -86,7 +87,14 @@ class _SavedReplies:
         self.used: list[str] = []
 
     def route(self, messages: Messages, max_tokens: int) -> ChatResult:
-        """The router's question. Only its result was saved, so the matching word is the reply."""
+        """The router's question. Only its result was saved, so the matching word is the reply.
+        A second reading of the reports is saved as it was, when the documents may be published."""
+        if max_tokens != ROUTER_TOKENS:
+            tools = (t for t in self.trace["tools"] if t["tool"] == "second_reader")
+            reply = next(tools, {}).get("reply")
+            if reply is None:
+                raise NeedsModel("no second reading was saved")
+            return ChatResult(reply, None, None, 0)
         intents = self.trace["intents"] if self.trace["routed_by"] == "model" else []
         words = [word for word, intent in MODEL_WORDS.items() if intent in intents]
         return ChatResult(" ".join(words), None, None, 0)
@@ -128,7 +136,10 @@ def replay_one(pipeline: LayerPipeline, item: Item, saved: Generation) -> Replay
     if pipeline.verifier is not None:
         pipeline = replace(pipeline, verifier=replace(pipeline.verifier, nli=scores))
     replies = _SavedReplies(saved)
-    replies.prepared = prepared = pipeline.prepare(LayerInput.of(item), replies.route)
+    try:
+        replies.prepared = prepared = pipeline.prepare(LayerInput.of(item), replies.route)
+    except NeedsModel:
+        return before
     if prepared.saved_messages() != saved.messages:
         return before
     try:
@@ -202,7 +213,10 @@ def try_wrong_figures(
     for item, saved in pairs:
         verifier: Verifier = replace(pipeline.verifier, nli=SavedScores(saved))
         replies = _SavedReplies(saved)
-        prepared = pipeline.prepare(LayerInput.of(item), replies.route)
+        try:
+            prepared = pipeline.prepare(LayerInput.of(item), replies.route)
+        except NeedsModel:
+            continue
         if not (prepared.grounded and prepared.passages) or not saved.trace:
             continue
 

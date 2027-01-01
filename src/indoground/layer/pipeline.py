@@ -32,11 +32,16 @@ from indoground.layer.period import (
     PeriodRequest,
     calculate,
     check_period,
+    own_passages,
     read_request,
 )
+from indoground.layer.report_answer import check_answer, own_words
+from indoground.layer.reports import Stated, mentions
 from indoground.layer.retrieval import Found, Retriever
 from indoground.layer.router import Route, route
+from indoground.layer.second_reader import READER_TOKENS, Copied, read_copied, reader_messages
 from indoground.layer.sentences import cited_numbers, keep_citations
+from indoground.layer.sums import Gap, asked_for, read_report_request, work_out
 from indoground.layer.verifier import (
     Decision,
     NumbersOnly,
@@ -104,6 +109,9 @@ class Prepared:
     grounded: bool = False  # the prompt asks for `[n]` marks
     request: PeriodRequest | None = None
     calculation: Calculation | None = None
+    gap: Gap | None = None  # layer 0.3: the reports were read and do not give the figure
+    copied: tuple[str, Copied] | None = None  # the reply of the second reader, and what counted
+    unsettled: bool = False  # the reports speak of the measure, and code could not settle it
     router_calls: list[ChatResult] = field(default_factory=list)
 
     def saved_messages(self) -> Messages:
@@ -120,7 +128,8 @@ class Prepared:
     @property
     def tool_lines(self) -> list[str]:
         clock = self.clock.lines if self.clock else ()
-        return [*clock, *(self.calculation.lines if self.calculation else ())]
+        found = self.calculation or self.gap
+        return [*clock, *(found.lines if found else ())]
 
 
 @dataclass
@@ -154,7 +163,7 @@ def fingerprint() -> str:
     package = Path(__file__).parent
     files = [
         *(p for p in sorted(package.glob("*.py")) if p.name not in NOT_IN_ANSWERS),
-        *(PROMPTS_DIR / name for name in ("layer.txt", "router.txt")),
+        *(PROMPTS_DIR / name for name in ("layer.txt", "reader.txt", "router.txt")),
         *(package.parent / f"{name}.py" for name in ("format_id", "parse_id", "reference")),
         *sorted(REFERENCE_DIR.glob("*.csv")),
     ]
@@ -235,7 +244,7 @@ class LayerPipeline:
         if self.config.retrieval and (found_route.needs_sources or asked.context_docs):
             assert self.retriever is not None
             company = self.config.company_search and found_route.has("finance")
-            request = read_request(asked.question) if company else None
+            request = self._request(asked.question) if company else None
             prepared.found = self.retriever.search(
                 asked.question, asked.context_docs, self.config.top_k, request
             )
@@ -245,9 +254,50 @@ class LayerPipeline:
             chunks = [document_chunk(doc) for doc in asked.context_docs]
             prepared.passages = [Passage.of(n, chunk) for n, chunk in enumerate(chunks, start=1)]
         if self.config.period_guard and found_route.has("finance"):
-            prepared.request = read_request(asked.question)
-            prepared.calculation = calculate(asked.question, prepared.passages, prepared.request)
-            prepared.grounded = prepared.grounded or prepared.calculation is not None
+            prepared.request = self._request(asked.question)
+            if self.config.report_reader:
+                self._read_reports(prepared, call)
+            else:
+                prepared.calculation = calculate(
+                    asked.question, prepared.passages, prepared.request
+                )
+            known = prepared.calculation or prepared.gap
+            prepared.grounded = prepared.grounded or known is not None
+
+    def _request(self, question: str) -> PeriodRequest | None:
+        wide = self.config.report_reader
+        return read_report_request(question) if wide else read_request(question)
+
+    def _read_reports(self, prepared: Prepared, call: Caller) -> None:
+        """Layer 0.3: code reads first. What it cannot settle, the model copies out, and code works
+        with the lines it can prove."""
+        question, request = prepared.asked.question, prepared.request
+        if request is None:
+            return
+        own = own_passages(question, prepared.passages)
+        # Of a report in the library the search shows some passages only, and a long document may
+        # not fit the prompt: then nobody can say that a figure is missing.
+        documents = [p for p in prepared.passages if p.chunk_id.startswith(DOCUMENT_PREFIX)]
+        whole = len(documents) == len(prepared.asked.context_docs)
+        whole = whole and all(p in documents for p in own)
+
+        def settle(more: Sequence[Stated] = ()) -> Calculation | Gap | None:
+            found = work_out(question, prepared.passages, request, more)
+            return found if whole or not isinstance(found, Gap) else None
+
+        outcome = settle()
+        spoken_of = any(mentions(p.text, request.metric) for p in own)
+        if outcome is None and self.config.second_reader and spoken_of:
+            reply = call(reader_messages(request.metric, own), READER_TOKENS)
+            prepared.router_calls.append(reply)
+            copied = read_copied(reply.text, request.metric, own)
+            prepared.copied = (reply.text, copied)
+            outcome = settle(copied.figures)
+        prepared.unsettled = outcome is None and spoken_of
+        if isinstance(outcome, Gap):
+            prepared.gap = outcome
+        else:
+            prepared.calculation = outcome
 
     def _that_fit(self, question: str, passages: list[Passage]) -> list[Passage]:
         """Leave out the last passages rather than let the server cut off the instructions."""
@@ -272,17 +322,27 @@ class LayerPipeline:
             clock=clock,
             calculation=prepared.calculation.lines if prepared.calculation else (),
             sources=[p.prompt_text() for p in prepared.passages] if prepared.grounded else None,
+            gap=prepared.gap.lines if prepared.gap else (),
+            unsettled=prepared.unsettled,
         )
         return chat_messages(system, asked.question, self.system_role)
+
+    def _about_reports(self, prepared: Prepared) -> bool:
+        return self.config.report_reader and prepared.request is not None
 
     # --- After the model ----------------------------------------------------------------
 
     def _review(self, prepared: Prepared, text: str) -> tuple[list[Decision], list[str]]:
         """What is wrong with an answer, in words the model can act on."""
-        problems = check_period(text, prepared.request, prepared.calculation)
+        if self._about_reports(prepared) and prepared.request:
+            outcome = prepared.calculation or prepared.gap
+            problems = check_answer(text, prepared.request, outcome)
+        else:
+            problems = check_period(text, prepared.request, prepared.calculation)
         if not (self.config.verifier and self.verifier and prepared.passages and prepared.grounded):
             return [], problems
-        decisions = self.verifier.check(
+        verifier = replace(self.verifier, chains=self._about_reports(prepared))
+        decisions = verifier.check(
             text, prepared.passages, prepared.asked.question, prepared.tool_lines
         )
         for decision in decisions:
@@ -313,12 +373,34 @@ class LayerPipeline:
         # The one with the fewest problems; of two equal ones, the corrected one.
         best = min(reversed(attempts), key=lambda a: len(a.problems))
         text, removed = self._clean(prepared, best)
+        trace = self._trace(prepared, attempts, best, removed, text)
+        if self._about_reports(prepared):
+            own = self._in_own_words(prepared, text)
+            trace |= {"own_words": own is not None}
+            if own is not None:
+                text = trace["final_text"] = own
         return LayerResult(
             text=text,
-            trace=self._trace(prepared, attempts, best, removed, text),
+            trace=trace,
             calls=[*prepared.router_calls, *(a.result for a in attempts)],
             finish_reason=finish_reason(best.result),
         )
+
+    def _in_own_words(self, prepared: Prepared, text: str) -> str | None:
+        """Layer 0.3: when the finished answer still leaves out what the reports settle, the layer
+        gives its own result instead. None when the answer is fine, or nothing is settled."""
+        outcome = prepared.calculation or prepared.gap
+        if outcome is None or prepared.request is None:
+            return None
+        body = text.split("\n\nSumber:")[0]  # without the list of `source_list`
+        empty = body.strip() == nothing_supported(prepared.passages)
+        if not empty and not check_answer(body, prepared.request, outcome):
+            return None
+        own = own_words(prepared.request, outcome)
+        cited = [p for p in prepared.passages if p.number in cited_numbers(own)]
+        if self.config.formatter and prepared.asked.channel == "plain_text":
+            own = plain_text(own)
+        return "\n\n".join(part for part in (own, source_list(cited)) if part)
 
     def _clean(self, prepared: Prepared, attempt: Attempt) -> tuple[str, list[str]]:
         text, removed, empty = attempt.text, [], False
@@ -369,6 +451,12 @@ class LayerPipeline:
             about["base"] = "-".join(map(str, asked.base)) if asked.base else None
             output = "\n".join(prepared.calculation.lines)
             tools.append({"tool": "calculator", "input": about, "output": output})
+        if prepared.gap:
+            output = "\n".join(prepared.gap.lines)
+            about = {"asked": asked_for(prepared.gap.request)}
+            tools.append({"tool": "report_check", "input": about, "output": output})
+        if prepared.copied:
+            tools.append(second_reading(prepared))
         return {
             "layer": self.config.name,
             "intents": list(prepared.route.intents) if prepared.route else [],
@@ -399,6 +487,24 @@ class LayerPipeline:
 
     def answer(self, asked: LayerInput, call: Caller) -> LayerResult:
         return self.finish(self.prepare(asked, call), call)
+
+
+def second_reading(prepared: Prepared) -> dict[str, Any]:
+    """The second reader in the trace. Its reply quotes the reports, so it is kept only when those
+    are the question's own documents: runs are published, the library's texts may not be."""
+    assert prepared.copied is not None and prepared.request is not None
+    reply, copied = prepared.copied
+    read = own_passages(prepared.asked.question, prepared.passages)
+    own = all(p.chunk_id.startswith(DOCUMENT_PREFIX) for p in read)
+    figures_found = [
+        f"{'-'.join(map(str, f.period))}: {f.value} [{f.source}]" for f in copied.figures
+    ]
+    return {
+        "tool": "second_reader",
+        "input": {"metric": prepared.request.metric, "refused": list(copied.refused)},
+        "output": "\n".join(figures_found),
+        "reply": reply if own else None,
+    }
 
 
 def with_corrections(messages: Messages, problems: Sequence[str]) -> Messages:
