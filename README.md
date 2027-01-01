@@ -138,6 +138,7 @@ The published runs were made on free Kaggle GPUs with the notebooks in [`noteboo
 | Path | Contents |
 | --- | --- |
 | `data/items/`, `data/heldout/` | The first 161 questions and the 70 new ones, one JSONL file per category |
+| `data/heldout_companies/` | 40 questions about made-up company reports, locked for the next version of the layer. No model has answered them yet |
 | `results/`, `reports/` | Every published answer and score, and the tables made from them |
 | `src/indoground/` | Test harness, checks, scoring, the layer, the document tools, the site builder |
 | `configs/` | Models, layer setups, document list, allowed sources |

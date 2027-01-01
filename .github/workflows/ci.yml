@@ -35,6 +35,7 @@ jobs:
         run: |
           uv run indoground data validate
           uv run indoground data validate --items data/heldout
+          uv run indoground data validate --items data/heldout_companies
 
       # Mock smoke run: no GPU, no network, no API key (the extractor and judge stay off).
       - name: Mock smoke run

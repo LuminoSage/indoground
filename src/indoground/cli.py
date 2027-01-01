@@ -45,6 +45,7 @@ from indoground.models.anthropic import AnthropicModel, SpendGuard, SpendLimitRe
 from indoground.models.kaggle import KaggleModel, missing_variables
 from indoground.paths import (
     ALLOWLIST_FILE,
+    COMPANIES_DIR,
     CORPUS_DIR,
     ENV_FILE,
     EXTRACT_CACHE_FILE,
@@ -212,15 +213,22 @@ def data_generate(
 
 @data_app.command("heldout")
 def data_heldout(
-    out: Annotated[Path, typer.Option("--out", help="Folder to write to.")] = HELDOUT_DIR,
+    companies: Annotated[
+        bool, typer.Option("--companies", help="The second set: made-up company reports.")
+    ] = False,
+    out: Annotated[
+        Path | None, typer.Option("--out", help="Folder to write to. Default: the set's own.")
+    ] = None,
 ) -> None:
     """Write the held-out questions and their checksums. They stay apart from `data/items`."""
-    from indoground.gen.heldout import GENERATOR, generate, write_checksums
+    from indoground.gen import heldout, heldout_companies
 
-    out.mkdir(parents=True, exist_ok=True)
-    report = replace_generated(out, GENERATOR, generate())
-    write_checksums(out)
-    typer.echo(f"{GENERATOR}: wrote {report.written}, replaced {report.removed} in {out}")
+    module = heldout_companies if companies else heldout
+    folder = out or (COMPANIES_DIR if companies else HELDOUT_DIR)
+    folder.mkdir(parents=True, exist_ok=True)
+    report = replace_generated(folder, module.GENERATOR, module.generate())
+    heldout.write_checksums(folder)
+    typer.echo(f"{module.GENERATOR}: wrote {report.written}, replaced {report.removed} in {folder}")
 
 
 # --- gen ------------------------------------------------------------------------------------

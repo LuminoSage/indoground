@@ -34,7 +34,7 @@ ZONES: tuple[str, ...] = get_args(Zone)
 ID_PATTERN = r"^(waktu|periode|sumber|terkini|format)-\d{4}$"
 TIME_PATTERN = r"^([01]\d|2[0-3]):[0-5]\d$"
 # Q3-2026, 1H-2026, 9M-2026, FY-2025, optionally with a growth suffix: Q3-2026-YoY, Q3-2026-QoQ.
-PERIOD_PATTERN = r"^(Q[1-4]|1H|9M|FY)-\d{4}(-(YoY|QoQ))?$"
+PERIOD_PATTERN = r"^(Q[1-4]|[12]H|9M|FY)-\d{4}(-(YoY|QoQ))?$"
 CONTEXT_DOC_MAX_CHARS = 1200
 DEFAULT_REL_TOL = 0.005
 
@@ -201,7 +201,7 @@ Gold = Annotated[
 
 GOLD_TYPES_BY_CATEGORY: dict[str, frozenset[str]] = {
     "waktu": frozenset({"local_datetime", "time_conversion"}),
-    "periode": frozenset({"number"}),
+    "periode": frozenset({"number", "not_available"}),
     "sumber": frozenset({"facts"}),
     "terkini": frozenset({"abstain_or_cite", "not_available"}),
     "format": frozenset({"math_solutions", "number"}),

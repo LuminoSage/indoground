@@ -71,8 +71,8 @@ All models are pydantic v2, defined in `src/indoground/schema.py`.
   `acceptable_domains` = list of domains that count as official sources.
 - `abstain_or_cite`: like `facts`, plus `closed_book_expectation` = `abstain_with_pointer`, and an optional
   `number` block (same fields as the `number` type) when the fact is a figure.
-- `not_available`: `reason`. No source holds the answer, because the company is made up or the period is not over.
-  The right answer says so. Only the held-out set uses it (section 4).
+- `not_available`: `reason`. No source holds the answer, because the company is made up, the period is not over, or the
+  report does not give enough figures. The right answer says so. Only the held-out sets use it (section 4).
 
 ### 3.3 Provenance
 
@@ -120,7 +120,7 @@ Rules 2 and 3 apply to `ready` items; check names and modes are checked on every
 skipped. Also enforced:
 
 - The gold type fits the category: `waktu` uses `local_datetime` or `time_conversion`, `periode`
-  `number`, `sumber` `facts`, `terkini` `abstain_or_cite` or
+  `number` or `not_available`, `sumber` `facts`, `terkini` `abstain_or_cite` or
   `not_available`, `format` `math_solutions` or `number`.
 - Modes per category: `periode` allows `closed`, `context` and `layer`; the others `closed` and `layer`.
 - An item with `context` mode has at least one context doc.
@@ -160,6 +160,29 @@ them. They are scored and reported apart from the main set.
 
 The first 55 come from `src/indoground/gen/heldout.py` (`indoground data heldout`). Their gold is worked out a second
 way in `tests/test_heldout.py`. `SHA256SUMS` holds the checksum of each file. Ids start at 5001.
+
+### Company reports for layer 0.3
+
+`data/heldout_companies/periode.jsonl` holds 40 more `periode` questions. Layer 0.2 could read 6 of the 20 reports behind
+the held-out `periode` questions. Repairing that means looking at those 20, so they cannot test the repair. The new
+questions were written and locked before any code of layer 0.3: at that moment the layer still had the fingerprint of 0.2
+(`d758ceafb3f3`). No model and no layer was run on them while they were written.
+
+- 30 have an answer: 1 stated figure, 18 worked out (differences, sums of quarters, three figures) and 11 changes.
+- 10 are traps, tag `not_in_report`, gold `not_available`: the report does not settle the answer. A test shows for each
+  one that other quarterly figures fit the same report.
+- 12 made-up companies, 13 reports: a table with one column per period, amounts in millions and thousands of rupiah,
+  short forms (9M26), two releases by one company, segments next to the total, a half-year that is missing.
+
+They come from `src/indoground/gen/heldout_companies.py` (`indoground data heldout --companies`), which shares no code
+with the layer. Ids start at 6001. They are reported apart from the other sets.
+
+Aims of layer 0.3, fixed before its first run. Results are published whether or not it reaches them:
+
+- On the 30 questions with an answer, every model gets more right with layer 0.3 than without a layer and than with 0.2.
+- On the 10 traps, no model makes up more figures with layer 0.3 than with 0.2.
+
+Limits: the questions and the layer have the same author, and made-up reports are shorter and tidier than real ones.
 
 ## 5. Prompting
 
@@ -624,6 +647,7 @@ indoground/
   configs/publish.yaml   (where the results are published)
   data/items/{waktu,periode,sumber,terkini,format}.jsonl
   data/heldout/{waktu,periode,sumber,terkini}.jsonl, SHA256SUMS
+  data/heldout_companies/periode.jsonl, SHA256SUMS
   data/reference/zones_by_province.csv  data/reference/cities.csv
   data/seed/items.seed.jsonl
   data/cache/            (url status, extractor and judge caches; gitignored)
@@ -635,7 +659,7 @@ indoground/
     cli.py  schema.py  io.py  sanity.py  parse_id.py  format_id.py  extract.py  judge.py  llmcache.py  scoring.py  stats.py
     report.py  compare.py  urls.py  labels.py  label_cli.py  label_page.html
     publish.py  hub.py
-    gen/        (item generators: waktu.py, format.py, periode_synthetic.py, heldout.py)
+    gen/        (item generators: waktu.py, format.py, periode_synthetic.py, heldout.py, heldout_companies.py)
     models/     (base.py, mock.py, ollama.py, openai_compat.py, anthropic.py, kaggle.py)
     prompts/    (closed.txt, context.txt, layer.txt, router.txt, extractor.txt, judge.txt)
     runner.py

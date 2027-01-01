@@ -284,3 +284,28 @@ internship), a two-minute video script, and a LinkedIn post in English and Indon
 By hand: record the video, export the memo to PDF, send outreach wave 1 to GoTo and Indosat engineers.
 
 Commit: `phase 10: outreach pack`
+
+---
+
+## Phase 11 - Layer 0.3: company figures
+
+Read first: SPEC sections 4 (company reports for layer 0.3) and 11.
+
+Why: with layer 0.2, `periode` got worse on the held-out questions. Where the calculator could read the report, all 30
+answers of the five models are right (18 without a layer). Where it could not, 7 of 70 are (32 without a layer).
+
+Steps, in this order:
+
+1. Questions first: `data/heldout_companies/`, written and locked before any layer code changes.
+2. Build `configs/layer/full_v3.yaml`. Code reads more styles of report. When it cannot, the model copies the figures
+   with the words around them, and code accepts a figure only if those words are in the report. Code does every sum, in
+   any direction. "Not found" is right only when the figures are missing. Every switch is off by default: `full_v2`
+   stays as it is, and a replay shows that answers to other questions do not change.
+3. Trial on Kaggle with known questions only, one 9B and one 27B model. Then freeze the layer.
+4. Run all five models on the new questions (`base`, `full_v2`, `full_v3`) and `full_v3` on the known `periode` questions.
+5. Publish the result, better or worse.
+
+Acceptance checks: the new questions match their checksum and are older than the layer code in git; the replay shows no
+other change; the report shows `base`, 0.2 and 0.3 side by side with 95% CIs, questions with an answer apart from traps.
+
+Commits: `phase 11: 40 new company questions, locked before layer 0.3`, `phase 11: layer 0.3`, `phase 11: results`

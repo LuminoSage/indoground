@@ -47,6 +47,10 @@ do not run that layer on them, or change it because of them, until it is frozen.
 questions: the next version needs new ones. `indoground data heldout` makes the computed part and the checksums; facts
 are verified by hand as above.
 
+`data/heldout_companies/` is the second set, written for layer 0.3 (`indoground data heldout --companies`). Ten of its 40
+questions are traps: the report does not hold the answer. Show that in the tests, not only in `reason`: find another set
+of quarterly figures that fits every figure of the report and gives another answer.
+
 ## Allowed source domains
 
 Kept in `configs/sources_allowlist.yaml`. Start with: `*.go.id` (government and agencies, including bps.go.id,

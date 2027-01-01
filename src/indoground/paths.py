@@ -17,6 +17,7 @@ REPO_ROOT = _find_repo_root()
 DATA_DIR = REPO_ROOT / "data"
 ITEMS_DIR = DATA_DIR / "items"
 HELDOUT_DIR = DATA_DIR / "heldout"
+COMPANIES_DIR = DATA_DIR / "heldout_companies"  # the second held-out set, for layer 0.3
 SEED_FILE = DATA_DIR / "seed" / "items.seed.jsonl"
 REFERENCE_DIR = DATA_DIR / "reference"
 CONFIGS_DIR = REPO_ROOT / "configs"
