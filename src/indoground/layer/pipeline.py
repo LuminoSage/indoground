@@ -112,6 +112,7 @@ class Prepared:
     gap: Gap | None = None  # layer 0.3: the reports were read and do not give the figure
     copied: tuple[str, Copied] | None = None  # the reply of the second reader, and what counted
     unsettled: bool = False  # the reports speak of the measure, and code could not settle it
+    whole: bool = False  # the reports stand in the prompt from the first word to the last
     router_calls: list[ChatResult] = field(default_factory=list)
 
     def saved_messages(self) -> Messages:
@@ -293,7 +294,7 @@ class LayerPipeline:
             copied = read_copied(reply.text, request.metric, own)
             prepared.copied = (reply.text, copied)
             outcome = settle(copied.figures)
-        prepared.unsettled = outcome is None and spoken_of
+        prepared.unsettled, prepared.whole = outcome is None and spoken_of, whole
         if isinstance(outcome, Gap):
             prepared.gap = outcome
         else:
@@ -323,7 +324,8 @@ class LayerPipeline:
             calculation=prepared.calculation.lines if prepared.calculation else (),
             sources=[p.prompt_text() for p in prepared.passages] if prepared.grounded else None,
             gap=prepared.gap.lines if prepared.gap else (),
-            unsettled=prepared.unsettled,
+            # Of a report that is not all there, the other half of the sum may be missing.
+            unsettled=prepared.unsettled and prepared.whole,
         )
         return chat_messages(system, asked.question, self.system_role)
 
@@ -402,6 +404,14 @@ class LayerPipeline:
             own = plain_text(own)
         return "\n\n".join(part for part in (own, source_list(cited)) if part)
 
+    def _lost_its_figures(self, prepared: Prepared, attempt: Attempt, text: str) -> bool:
+        """Layer 0.3: the figures of an unsettled answer were all made up and are gone. What is left
+        speaks about them ("the result is negative") and says nothing true about the report."""
+        if not self._about_reports(prepared) or prepared.calculation or prepared.gap:
+            return False
+        rejected = any(d.reason == "number" and not d.supported for d in attempt.decisions)
+        return rejected and not figures(text)
+
     def _clean(self, prepared: Prepared, attempt: Attempt) -> tuple[str, list[str]]:
         text, removed, empty = attempt.text, [], False
         urls = [p.url for p in prepared.passages if p.url]
@@ -409,6 +419,7 @@ class LayerPipeline:
         if checked:
             text = drop_unsupported(text, attempt.decisions)
             empty = says_nothing(text) and not all(d.supported for d in attempt.decisions)
+            empty = empty or self._lost_its_figures(prepared, attempt, text)
             if empty:
                 text = nothing_supported(prepared.passages)
             text, removed = strip_unknown_urls(text, urls)

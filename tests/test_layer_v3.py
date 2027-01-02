@@ -174,6 +174,16 @@ def test_a_library_report_is_never_called_complete() -> None:
     assert prepared.gap is None and prepared.calculation is None and prepared.unsettled
 
 
+def test_passages_of_a_library_report_do_not_ask_for_a_sum() -> None:
+    """The other half of the sum may stand in a passage that the search left out."""
+    corpus = [chunk("maju-9m", ONLY_NINE, "PT Maju Jaya Tbk")]
+    script = Script("TIDAK ADA", "Pendapatan kuartal III 2030 tidak ditemukan di sumber.")
+    pipeline(corpus=corpus, **V3).answer(LayerInput(QUESTION, "web", NOW), script)
+    prompt = system_of(script, 1)
+    assert "Jika jawabannya tidak ada di sumber" in prompt
+    assert "hitung dari angka lain di sumber" not in prompt
+
+
 # --- Open: the second reader and the model's own sum --------------------------------------------
 
 ODD = (
@@ -216,6 +226,29 @@ def test_a_reader_that_makes_something_up_changes_nothing() -> None:
     result = pipeline(**V3).answer(asked(ODD), script := Script(invented, nothing))
     assert "3,5" not in system_of(script, 1) and "kalkulator" not in system_of(script, 1)
     assert tools(result)["second_reader"]["input"]["refused"] == ["quote"]
+
+
+@pytest.mark.parametrize("library", [True, False])
+def test_nothing_is_left_of_a_sum_that_was_made_up(library: bool) -> None:
+    """Without its figures, the sentence about the result of a sum says something untrue."""
+    made_up = (
+        "Pendapatan kuartal III 2030 tidak tertulis langsung di sumber [1].\n"
+        "Pendapatan kuartal III 2030 = Rp1,1 triliun − Rp2,2 triliun = −Rp1,1 triliun [1].\n"
+        "Hasilnya negatif, jadi data di sumber ini salah."
+    )
+    corpus = [chunk("maju-9m", ODD, "PT Maju Jaya Tbk")] if library else None
+    question = LayerInput(QUESTION, "web", NOW) if library else asked(ODD)
+    script = Script("TIDAK ADA", made_up, made_up)
+    result = pipeline(**({"corpus": corpus} if library else {}), **V3).answer(question, script)
+    assert body(result).startswith("Maaf, saya tidak menemukan jawaban yang didukung")
+    assert "negatif" not in result.text and result.trace["own_words"] is False
+
+
+def test_a_figure_from_the_report_stays_when_the_sum_goes() -> None:
+    kept = "Pendapatan 9M 2030 tercatat Rp9,4 triliun [1]."
+    answer = f"Pendapatan kuartal III 2030 tidak ditemukan. {kept} Perkiraannya Rp2,2 triliun [1]."
+    result = pipeline(**V3).answer(asked(ODD), Script("TIDAK ADA", answer, answer))
+    assert kept in result.text and "2,2" not in result.text
 
 
 def test_a_sum_of_sums_is_followed() -> None:

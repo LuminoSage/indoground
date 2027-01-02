@@ -514,8 +514,10 @@ that were kept and counts how many the figure test still lets through.
     give the result with the right direction of a change. *Gap*: every amount was read and they do not settle the
     question, so the answer must say that and give no figure that is not in the report. A report from the library is
     never a gap, because the search shows only some of its passages. *Open*: something was not
-    clear. The prompt then asks for a sum with its figures instead of a quick "tidak ditemukan", and the figure test
-    accepts a worked-out figure as part of the next sum.
+    clear. When the whole report is in the prompt, the prompt then asks for a sum with its figures instead of a quick
+    "tidak ditemukan", and the figure test accepts a worked-out figure as part of the next sum. With only some
+    passages of a report, the prompt stays the one of 0.2. When every figure of an open answer was rejected, the
+    sentences around them go too, and the answer says that nothing was found.
   - When the second attempt still misses a solved figure or a gap, the layer answers in its own words. The trace says
     so (`own_words`), and results report how often it happened.
 - `second_reader` (`second_reader.py`, `prompts/reader.txt`): when the outcome is open, the model is asked once to
@@ -523,8 +525,9 @@ that were kept and counts how many the figure test still lets through.
   if the quote is in the report and holds that amount, that measure and that period; then code tries again. The reply
   is kept in the trace only for a question's own documents, because it quotes the report.
 
-Layer 0.3 was developed on the 20 known company questions, the first set and made-up texts. It may not be run on
-`data/heldout_companies/` before it is frozen.
+Layer 0.3 was developed on the 20 known company questions, the first set and made-up texts. It was frozen on 2027-01-02
+with the fingerprint `c05f623d00cc`, before any model or layer was run on `data/heldout_companies/`. The manifest
+of every layer run holds the fingerprint, so a run with other layer code can be told apart.
 
 ## 12. Corpus
 
