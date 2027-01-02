@@ -95,7 +95,9 @@ def _measured(place: _Place, amount: Amount) -> str | None:
     inside = measures_in(place.quote)
     before = [m for m in inside if m[1] <= amount.number.start]
     found = before or inside or measures_in(place.before)
-    return found[-1][2] if before or not inside else found[0][2] if found else None
+    if not found:
+        return None
+    return found[-1][2] if before or not inside else found[0][2]
 
 
 def _fits(place: _Place, amounts: Sequence[Amount], at: int, period: tuple[str, int]) -> bool:

@@ -79,6 +79,12 @@ def test_another_measure_does_not_count() -> None:
     assert copied(line, metric="laba bersih") == ["measure"]
 
 
+def test_an_amount_without_any_measure_near_it_does_not_count() -> None:
+    report = passage("Kinerja 9M 2030 tercatat Rp7,4 triliun.")
+    line = "9M 2030 | Rp7,4 triliun | Kinerja 9M 2030 tercatat Rp7,4 triliun"
+    assert copied(line, report=report) == ["measure"]
+
+
 def test_code_has_the_last_word_about_a_period_it_can_read() -> None:
     report = passage(
         "Menutup kuartal III 2030, pendapatan sembilan bulan pertama 2030 mencapai Rp7,4 triliun."
